@@ -76,8 +76,12 @@ SCHEMA = {
     },
 }
 
-REQUIRED_WORDS = re.compile(r"\b(is|are|will be|would be|must be)\s+required\b|\brequires?\s+(mitigation|compensation|"
-                            r"offset\w*|habitat)|\bmust (mitigate|compensate|offset)", re.I)
+# Never claim that mitigation, compensation or offsetting is required (owner's rule). A plain fact such as "an
+# Environmental Preview Report is required" is fine: only "required"/"must" near those words counts (2026-11-28).
+_MIT = r"(mitigat\w*|compensat\w*|offset\w*|habitat (creation|restoration|enhancement))"
+REQUIRED_WORDS = re.compile(rf"\b{_MIT}\b[^.;]{{0,60}}\b(is|are|will be|would be|must be)\s+(required|needed|mandatory)\b"
+                            rf"|\b(requires?|required|needs?|must (provide|include|deliver))\b[^.;]{{0,40}}\b{_MIT}\b"
+                            rf"|\bmust (mitigate|compensate|offset)\b", re.I)
 
 
 def notice_text(row: dict, limit: int = 40000) -> str:
@@ -119,6 +123,8 @@ def why_send(rec: dict, conf: dict, tiers_conf: dict) -> str | None:
         return None
     p = (rec.get("profiles") or {}).get(PROFILE) or {}
     t, s = p.get("tier"), int(p.get("score") or 0)
+    if rec["id"] in set(conf.get("always_check") or []):
+        return "owner's test case"
     if rec.get("needs_check"):
         return "needs a check"
     if t == "strong":
@@ -182,7 +188,9 @@ def apply_saved(rec: dict, row: dict, answers: dict, tiers_conf: dict) -> None:
         for q in rec["profiles"].values():
             q.update(tier="notrel", tier_label=TIER_LABELS["notrel"], score=0, because=why)
         return
-    new = {"exclude": "notrel"}.get(a["rating"], a["rating"])
+    # Only a checked "not marine" answer takes a project off (above). A marine project the AI calls "exclude" (for
+    # example because it is already approved) goes no lower than Weak: the stage cap is the rules' job (2026-11-28).
+    new = {"exclude": "weak"}.get(a["rating"], a["rating"])
     # The stage cap comes last, from the rules or the AI's own reading of the stage.
     stage = (rec.get("win") or {}).get("stage")
     cap = "weak" if stage == "under_construction" or a.get("stage") == "under construction" else \

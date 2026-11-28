@@ -89,6 +89,37 @@ def key_source(conf: dict) -> str:
     return "none"
 
 
+def key_problem(e: Exception) -> str | None:
+    """A plain reason when the key itself is the trouble (expired, revoked, no credit), else None."""
+    name = type(e).__name__
+    msg = str(getattr(e, "message", "") or e).lower()
+    if name == "AuthenticationError" or getattr(e, "status_code", None) == 401:
+        return "the API key was rejected (expired, revoked or mistyped): make a new key in the Console"
+    if name == "PermissionDeniedError" or getattr(e, "status_code", None) == 403:
+        return "the API key is not allowed to make this request"
+    if "credit balance" in msg or "billing" in msg or "spend limit" in msg or "usage limit" in msg:
+        return "the Anthropic account is out of credit or has reached its spend limit"
+    return None
+
+
+def key_warnings(conf: dict, today: date | None = None) -> list[str]:
+    """Warnings for the build output when the key's expiry date (ai.key_expires, copied from the Console) is near."""
+    raw = str(conf.get("key_expires") or "").strip()
+    if not raw or raw.lower() in ("never", "none"):
+        return []
+    try:
+        exp = date.fromisoformat(raw[:10])
+    except ValueError:
+        return [f"WARNING: ai.key_expires is not a date (YYYY-MM-DD): {raw}"]
+    days = (exp - (today or date.today())).days
+    if days < 0:
+        return [f"WARNING: the API key expired on {exp.isoformat()}. AI steps will fail; the rules are used."]
+    if days <= int(conf.get("key_warn_days", 14)):
+        return [f"WARNING: the API key expires on {exp.isoformat()} (in {days} days). Make a new one in the Console "
+                f"and save it in the Keychain under {conf.get('keychain_service')}."]
+    return []
+
+
 def make_client(conf: dict):
     if not conf.get("enabled", True):
         raise NoAI("the AI steps are switched off (ai.enabled: false)")
@@ -303,7 +334,10 @@ def run_job(job: Job, settings: dict, client=None, today: date | None = None, lo
             _send_one_by_one(job, todo, conf, client, ledger, cache, out, log)
     except Exception as e:     # noqa: BLE001  any API trouble: keep what we have, rules for the rest
         out["failed"] += 1
-        out["note"] = f"stopped early: {type(e).__name__}; rules used for the rest."
+        problem = key_problem(e)
+        out["note"] = f"stopped early: {problem or type(e).__name__}; rules used for the rest."
+        if problem:
+            out["warning"] = f"WARNING: {problem}. The site was built with the rules only for anything not saved."
     cache.save()
     return out
 
@@ -411,4 +445,6 @@ def status(settings: dict) -> list[str]:
     return [f"AI steps: {'on' if conf.get('enabled', True) else 'switched off (ai.enabled: false)'}; model {conf['model']}.",
             f"API key: {key_source(conf)}. anthropic package: {pkg}.",
             f"Spent this month: ${ledger.spent:.4f} of the ${ledger.cap:.2f} cap.",
-            f"Batches waiting for results: {len(pend)}."]
+            f"Batches waiting for results: {len(pend)}.",
+            f"Key expiry: {conf.get('key_expires') or 'not recorded (set ai.key_expires from the Console)'}."
+            ] + key_warnings(conf)

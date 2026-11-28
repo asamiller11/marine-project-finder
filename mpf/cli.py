@@ -442,6 +442,44 @@ def _records_for_ai(settings, with_ai: bool):
     return records, rows
 
 
+def _ai_extra(args, settings, conf, ledger):
+    """Step 5 AI parts: cost first; nothing is sent without --go (or the weekly switch for the self-audit)."""
+    from mpf import ai, ai_extras
+    records, rows = _records_for_ai(settings, True)
+    if args.action == "audit":
+        job = ai_extras.audit_job(records, rows, settings)
+    elif args.action == "dupes":
+        job, pairs = ai_extras.dupes_job(records, rows, settings)
+        print(f"Close title pairs (same country and province): {len(pairs)}")
+    else:
+        conn = _open(settings)
+        conn.row_factory = __import__("sqlite3").Row
+        job = ai_extras.translate_job(ai_extras.french_rows(conn), settings)
+    n, usd = ai_extras.estimate(job, settings)
+    print(f"{args.action}: {len(job.items)} requests, {n} not yet saved; cost at most ${usd:.4f} "
+          f"(this month so far ${ledger.spent:.4f} of ${ledger.cap:.2f}).")
+    weekly_ok = args.action == "audit" and args.weekly and (conf.get("self_audit") or {}).get("enabled")
+    if not (args.go or weekly_ok):
+        print("Nothing sent. Add --go to run it.")
+        return 0
+    out = ai.run_job(job, settings, ledger=ledger)
+    print(f"  {job.task}: {out['asked']} sent, {out['answered']} answers kept, {out['rejected']} not used, "
+          f"{out['pending']} waiting, {out['skipped_cap']} skipped (cap). {out['note']}".rstrip())
+    if out.get("warning"):
+        print(out["warning"])
+    if args.action == "audit":
+        res = ai_extras.write_audit(records, settings, ROOT / "review" / "self_audit.csv")
+        print(f"  Self-audit: AI agrees with the site on {res['agree']} of {res['checked']}: review/self_audit.csv")
+    elif args.action == "dupes":
+        print(f"  Pairs answered: {ai_extras.write_dupes(records, rows, settings, ROOT / 'review' / 'duplicate_pairs.csv')}"
+              " in review/duplicate_pairs.csv (nothing merged)")
+    else:
+        print(f"  Full translations (private): {ai_extras.write_private_translations(settings, ROOT / 'private' / 'translations')}"
+              " in private/translations/")
+    print("\n".join(ledger.summary_lines()))
+    return 0
+
+
 def cmd_ai(args, settings):
     """python -m mpf ai status | run | find. Never fails the weekly update."""
     from mpf import ai, ai_search, ai_sort, ai_summary
@@ -450,6 +488,8 @@ def cmd_ai(args, settings):
         return 0
     conf = ai.conf_of(settings)
     ledger = ai.Ledger(ai.data_dir_of(settings), conf)
+    if args.action in ("audit", "dupes", "translate"):
+        return _ai_extra(args, settings, conf, ledger)
     if args.action == "find":
         if not args.allow_sonnet and not ai_search.search_conf(settings).get("enabled") and args.weekly:
             print("Web search is off (ai.web_search.enabled: false).")
@@ -462,6 +502,8 @@ def cmd_ai(args, settings):
               f"for a missing or unseen source link). {res['note']}".strip())
         print("\n".join(ai.Ledger(ai.data_dir_of(settings), conf).summary_lines()))
         return 0
+    for w in ai.key_warnings(conf):
+        print(w)
     records, rows = _records_for_ai(settings, False)
     sort_job, info = ai_sort.build_job(records, rows, settings)
     share = f"{info['sent']} of {info['listed']} listed projects ({100 * info['sent'] // max(1, info['listed'])}%)"
@@ -472,9 +514,14 @@ def cmd_ai(args, settings):
         print(f"  {job.task}: {out['cached']} already saved, {out['asked']} sent, {out['answered']} answers kept, "
               f"{out['rejected']} not used, {out['pending']} waiting in a batch, {out['skipped_cap']} skipped "
               f"(cap). {out['note']}".rstrip())
+        if out.get("warning"):
+            print(out["warning"])
     records, _ = _records_for_ai(settings, True)
     n = ai_sort.write_disagreements(records, ROOT / "review" / "disagreements.csv")
     print(f"  Rules and AI disagree on {n} projects: review/disagreements.csv")
+    from mpf import upkeep
+    nd = upkeep.write_data_check(records, ROOT / "review" / "data_check.csv")
+    print(f"  Dates to check (AI facts and rules differ): {nd} in review/data_check.csv")
     print("\n".join(ledger.summary_lines()))
     return 0
 
@@ -529,7 +576,9 @@ def main(argv=None):
     s.add_argument("--profile", default="hard-structure", help='buyer profile, or "all" for the full list')
     s.add_argument("--save-baseline", action="store_true", help="store this run as the new 'before'")
     s = sub.add_parser("ai", help="Claude API help: status, run (sorting check and summaries), find (web search)")
-    s.add_argument("action", choices=["status", "run", "find"])
+    s.add_argument("action", choices=["status", "run", "find", "audit", "dupes", "translate"])
+    s.add_argument("--go", action="store_true", help="audit/dupes/translate: send (otherwise only the cost estimate)")
+    s.add_argument("--estimate", action="store_true", help="audit/dupes/translate: show the cost only (the default)")
     s.add_argument("--allow-sonnet", action="store_true", help="find: run on Sonnet 5.5 if Haiku cannot search")
     s.add_argument("--weekly", action="store_true", help="find: only if ai.web_search.enabled (weekly update)")
     sub.add_parser("zip-site", help="zip site/ for Netlify Drop")

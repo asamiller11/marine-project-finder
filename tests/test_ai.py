@@ -283,3 +283,110 @@ def test_csv_cells_never_start_a_formula():
     assert ai.safe_cell("-5 m") == "'-5 m"
     assert ai.safe_cell("Breakwater 185 m") == "Breakwater 185 m"
     assert ai.safe_cell(None) == ""
+
+
+def test_summary_facts_kept_only_when_their_words_are_in_the_notice():
+    facts = {"builder": {"value": "Port Morien Harbour Authority", "source": "Harbour Authority of Port Morien"},
+             "structure_type": {"value": "breakwater", "source": "reconstructed breakwater"},
+             "size": {"value": "185 m stem", "source": "measuring approximately 185 m long"},
+             "comment_deadline": {"value": "not stated", "source": ""},
+             "decision_date": {"value": "2026-12-01", "source": "made up date"}}
+    out = ai_summary.check({"summary": "A breakwater is being rebuilt at Port Morien. Its 185 m stem is in the sea.",
+                            "quote": QUOTE, "facts": facts}, NOTICE)
+    assert set(out["facts"]) == {"structure_type", "size"}      # builder and decision words are not in the notice
+
+
+def test_owner_test_cases_are_always_sent():
+    rec = {"id": "qc_ree:3211-04-069", "tier": "weak", "profiles": {"hard-structure": {"tier": "weak", "score": 31}}}
+    assert ai_sort.why_send(rec, {"always_check": ["qc_ree:3211-04-069"]}, {}) == "owner's test case"
+    assert ai_sort.why_send({**rec, "id": "other"}, {"always_check": ["qc_ree:3211-04-069"]}, {}) is None
+
+
+def test_key_problems_are_named_and_expiry_warns():
+    class AuthenticationError(Exception):
+        status_code = 401
+    class BadRequestError(Exception):
+        status_code = 400
+    assert "rejected" in ai.key_problem(AuthenticationError("invalid x-api-key"))
+    assert "credit" in ai.key_problem(BadRequestError("Your credit balance is too low to access the API"))
+    assert ai.key_problem(ValueError("other")) is None
+    assert ai.key_warnings({"key_expires": "2026-12-05"}, date(2026, 11, 28))[0].startswith("WARNING: the API key expires")
+    assert "expired" in ai.key_warnings({"key_expires": "2026-11-01"}, date(2026, 11, 28))[0]
+    assert ai.key_warnings({"key_expires": "2027-06-01"}, date(2026, 11, 28)) == []
+    assert ai.key_warnings({"key_expires": ""}, date(2026, 11, 28)) == []
+
+
+def test_auth_failure_falls_back_to_rules(settings):
+    class AuthenticationError(Exception):
+        status_code = 401
+    class Boom:
+        class messages:
+            @staticmethod
+            def create(**kw):
+                raise AuthenticationError("invalid key")
+    job = ai.Job("sort", "v", lambda d, t: d)
+    job.add("k1", NOTICE, {"model": "claude-haiku-5-5", "max_tokens": 100})
+    out = ai.run_job(job, settings, client=Boom())
+    assert out["warning"].startswith("WARNING: the API key was rejected") and out["answered"] == 0
+
+
+def test_self_audit_sample_is_stable_within_a_week():
+    from mpf import ai_extras
+    recs = [{"id": f"k{i}", "profiles": {"hard-structure": {"tier": "possible"}}} for i in range(50)]
+    a = ai_extras.audit_sample(recs, 20, date(2026, 11, 30))
+    b = ai_extras.audit_sample(recs, 20, date(2026, 12, 4))
+    c = ai_extras.audit_sample(recs, 20, date(2026, 12, 8))
+    assert [r["id"] for r in a] == [r["id"] for r in b] and len(a) == 20
+    assert [r["id"] for r in a] != [r["id"] for r in c]
+
+
+def test_duplicate_answer_needs_a_checked_quote_from_each_notice():
+    from mpf import ai_extras
+    text = "Port Morien breakwater rebuild" + ai_extras.SEP + "Breakwater at Port Morien, Cape Breton"
+    ok = ai_extras._dupes_check({"same": "same", "reason": "r", "quote_a": "Port Morien breakwater",
+                                 "quote_b": "Breakwater at Port Morien"}, text)
+    bad = ai_extras._dupes_check({"same": "same", "reason": "r", "quote_a": "Port Morien breakwater",
+                                  "quote_b": "a quote that is not there"}, text)
+    assert ok["verified"] and not bad["verified"]
+
+
+def test_translation_keeps_only_quotes_found_in_the_french_notice(tmp_path):
+    from mpf import ai_extras
+    fr = "Le projet prévoit la reconstruction du brise-lames de 200 m."
+    out = ai_extras._tr_check({"translation": "The project includes rebuilding the 200 m breakwater.",
+                               "quotes": [{"fr": "la reconstruction du brise-lames de 200 m", "en": "rebuilding the 200 m breakwater"},
+                                          {"fr": "inventé", "en": "made up"}]}, fr)
+    assert [q["en"] for q in out["quotes"]] == ["rebuilding the 200 m breakwater"]
+
+
+def test_full_translations_stay_private(tmp_path, settings):
+    from mpf import ai_extras
+    c = ai.Cache(tmp_path)
+    c.put("translate", "qc_ree:1", "x", "v", {"translation": "Full text", "quotes": []}, "claude-haiku-5-5")
+    c.save()
+    n = ai_extras.write_private_translations(settings, tmp_path / "private" / "translations")
+    assert n == 1 and (tmp_path / "private" / "translations" / "qc_ree_1.md").exists()
+    import inspect
+    from mpf import site
+    assert "translation\"]" not in inspect.getsource(site)     # the site never reads the full translation
+
+
+def test_sentence_count_ignores_abbreviations_and_required_rule_is_narrow():
+    s = ("St. John's Dockyard Limited is proposing upgrades at St. John's Harbour, including new berths. "
+         "The provincial minister has decided that an Environmental Preview Report is required.")
+    assert ai_summary.count_sentences(s) == 2
+    assert ai_summary.count_sentences("One. Two. Three.") == 3
+    assert not ai_sort.REQUIRED_WORDS.search("an Environmental Preview Report is required")
+    assert ai_sort.REQUIRED_WORDS.search("Habitat compensation is required for the infill")
+    assert ai_sort.REQUIRED_WORDS.search("The project requires fish habitat offsetting")
+    assert ai_sort.REQUIRED_WORDS.search("The builder must compensate for lost habitat")
+
+
+def test_ai_exclude_on_a_marine_project_goes_no_lower_than_weak():
+    rec = {"id": "k1", "tier": "possible", "tier_label": "x", "profiles": {"hard-structure": {"tier": "possible", "score": 50}}}
+    row = {"title": "Muir Mhor", "full_text": "The Scottish Ministers granted consent for the offshore wind farm."}
+    ans = {"k1": {"hash": ai.text_hash(ai_sort.notice_text(row)), "v": ai_sort.PROMPT_VERSION, "model": "m",
+                  "answer": {"rating": "exclude", "marine": "yes", "verified": True, "stage": "approved",
+                             "reason": "already approved", "quote": "granted consent for the offshore wind farm"}}}
+    ai_sort.apply_saved(rec, row, ans, {})
+    assert rec["profiles"]["hard-structure"]["tier"] == "weak" and rec["tier"] == "possible"

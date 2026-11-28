@@ -161,6 +161,12 @@ def run_update(settings: dict, upload: bool = True) -> int:
             ai_proc = subprocess.run([_python(), "-W", "ignore", "-m", "mpf", "ai", "run"], cwd=ROOT, text=True,
                                      capture_output=True, timeout=3600)
             print(ai_proc.stdout.rstrip() or "AI step: no output.")
+            if ai_proc.returncode != 0:
+                print(f"WARNING: the AI step failed (exit code {ai_proc.returncode}); the rules were used. "
+                      f"{(ai_proc.stderr or '').strip()[-300:]}")
+            audit = subprocess.run([_python(), "-W", "ignore", "-m", "mpf", "ai", "audit", "--weekly"], cwd=ROOT,
+                                   text=True, capture_output=True, timeout=3600)
+            print(audit.stdout.rstrip())
             find = subprocess.run([_python(), "-W", "ignore", "-m", "mpf", "ai", "find", "--weekly"], cwd=ROOT,
                                   text=True, capture_output=True, timeout=1800)
             print(find.stdout.rstrip())

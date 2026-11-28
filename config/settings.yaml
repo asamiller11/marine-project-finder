@@ -244,6 +244,11 @@ duplicates:
   # How alike two titles must be (0 to 1) to count as the same project.
   min_title_similarity: 0.8
 
+stale:
+  # "Old" label, sorted last within its rating; nothing is removed (owner, 2026-11-28).
+  decided_days: 365       # decided more than this many days ago
+  deadline_days: 540      # comments closed this long ago and no decision found
+
 site:
   title: "MitiMark"
   description: "Early alerts on marine construction projects for companies engaged in marine mitigation"
@@ -299,14 +304,23 @@ ai:
   effort: low
   monthly_cap_usd: 5            # hard cap: no call is made once this month's spending would pass it
   keychain_service: "mitimark-anthropic-api-key"
+  key_expires: ""               # copy the key's expiry date from the Console (YYYY-MM-DD, or "never"); warns 14 days before
+  key_warn_days: 14
   use_batch: true               # Batch API, half price; results not ready in time are collected next run
   batch_wait_minutes: 20
   max_requests_per_run: 400
   max_notice_chars: 40000
+  always_check:                 # always sent to the AI check (owner's test cases, 2026-11-28)
+    - "qc_ree:3211-04-069"      # Matane port expansion: the notice is mostly a document list
   borderline_points: 4          # "borderline Possible" = within this many points of a tier line (about 30% of listed projects sent)
   prices_per_mtok:              # dollars per million tokens [in, out]; prompts over 100K tokens cost more
     claude-haiku-5-5: [0.10, 0.50]
     claude-sonnet-5-5: [2.0, 10.0]
+  self_audit:                   # Step 5: `python -m mpf ai audit --go`; weekly only when enabled (owner OK needed)
+    enabled: false
+    sample: 20
+  dupes:                        # Step 5: `python -m mpf ai dupes --go`; pairs below the rules' 0.8 title match
+    min_similarity: 0.55
   web_search:                   # Step 4: `python -m mpf ai find`; results go to review/candidates_to_review.csv only
     enabled: false              # true = also run it in the weekly update
     max_searches: 10

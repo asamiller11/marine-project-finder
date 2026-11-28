@@ -181,6 +181,22 @@ writes `review/candidates_to_review.csv` (never the site; each candidate needs y
 stops and prints the Sonnet cost; `--allow-sonnet` runs it with at most 4 searches. Off in the weekly update unless
 `ai.web_search.enabled: true`.
 
+Step 5 (owner, 2026-11-28). The summary call also reads five facts (builder, structure, size, comment deadline,
+decision date); a fact is kept only when its source words are in the notice. Rules only, no API: Strong and Possible
+projects whose comment deadline is within the closing-soon window come first in the default order; projects decided
+over a year ago (or whose comments closed 18 months ago with no decision) get an "Old" label and sort last in their
+rating (`stale:` in settings); `review/data_check.csv` lists AI dates that differ from the rules' dates. AI parts
+print their cost and send nothing without `--go`:
+
+```bash
+./.venv/bin/python -m mpf ai audit       # 20 random listed projects, a second look (weekly if ai.self_audit.enabled)
+./.venv/bin/python -m mpf ai dupes       # close title pairs: same project? -> review/duplicate_pairs.csv (nothing merged)
+./.venv/bin/python -m mpf ai translate   # French notices only: English quotes on the site, full text in private/translations/
+```
+
+If the key is rejected or the account is out of credit, the run prints a WARNING line and the site uses the rules.
+Put the key's expiry date from the Console in `ai.key_expires` (YYYY-MM-DD) to get a warning 14 days before.
+
 ## Optional LLM summaries
 
 ```bash

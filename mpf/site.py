@@ -496,6 +496,7 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
     sort_answers = {} if settings.get("_no_ai") else settings.get("_ai_sort", None)
     if sort_answers is None:
         sort_answers = _ai.load_answers(settings, ai_sort.TASK) if settings.get("data_dir") else {}
+    tr_answers = {} if settings.get("_no_ai") else _ai.load_answers(settings, "translate") if settings.get("data_dir") else {}
     summary_answers = {} if settings.get("_no_ai") else settings.get("_ai_summary", None)
     if summary_answers is None:
         summary_answers = _ai.load_answers(settings, ai_summary.TASK) if settings.get("data_dir") else {}
@@ -515,6 +516,8 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             apply_assessment(rec, r, scoring, tiers_conf)
             ai_sort.apply_saved(rec, r, sort_answers, tiers_conf)
             ai_summary.apply_saved(rec, r, summary_answers)
+            if r.get("language") == "fr" and (tr_answers.get(r["key"]) or {}).get("answer", {}).get("quotes"):
+                rec["quotes_en"] = tr_answers[r["key"]]["answer"]["quotes"]   # short quotes only, never the full text
             records[r["key"]] = rec
     # "All marine mitigation work" is the best fit for any kind of habitat work (owner, 2026-11-27): its score is
     # the higher of the general score and every buyer-profile score that lists the project, and its tier is the
@@ -573,6 +576,10 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             rec["stage_kind"] = stage_kind(rec, today) if rec.get("stage_kind") not in ("decided", "withdrawn") \
                 else rec["stage_kind"]
             records[key] = rec
+    from mpf.upkeep import mark_stale
+    for rec in records.values():
+        rec.pop("stale", None)
+    mark_stale(list(records.values()), today, settings.get("stale"))
     return sorted(records.values(), key=_sort_key), skipped
 
 
@@ -738,6 +745,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .t-weak,.t-watch,.t-none{color:var(--weak-text);background:var(--weak-bg)}
 .stage-badge{font-weight:500;color:var(--text);background:none;border:1px solid var(--line-strong)}
 .badge.score{display:inline;padding:0;background:none;color:var(--text);font-size:inherit;font-weight:700;white-space:normal}
+.badge.old{background:var(--tint);color:var(--text);font-weight:500;margin-left:8px}
+ul.facts{margin:.4rem 0 0;padding-left:1.2rem;font-size:.95rem}
 .deadline{color:var(--coral-text);font-weight:700}
 .center{text-align:center;margin:28px 0 0}
 
@@ -1226,6 +1235,9 @@ JS = r"""
   // "Open for comment only": closing soonest first, in one list (unless another sort or grouping is chosen).
   function sortMode(){ return fo.checked && fsort.value === 'default' ? 'deadline' : fsort.value; }
   function groupMode(){ return fo.checked && fgroup.value === 'country' && fsort.value === 'default' ? 'none' : fgroup.value; }
+  function soonFit(c){ var t = tierOf(c);
+    return (t === 'strong' || t === 'possible') && c.getAttribute('data-stage-now') === 'open' &&
+      c._days !== null && c._days >= 0 && c._days <= SOON; }
   function cmp(a, b){
     var s = sortMode(), sa = scoreOf(a), sb = scoreOf(b);
     if (s === 'deadline') { var da = a._days === null ? 1e9 : (a._days < 0 ? 1e8 - a._days : a._days),
@@ -1234,9 +1246,15 @@ JS = r"""
     if (s === 'score') return sb - sa;
     if (s === 'newest') return (b.getAttribute('data-first') || '').localeCompare(a.getAttribute('data-first') || '') || sb - sa;
     if (s === 'title') return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
+    // Strong and Possible fits whose public comment deadline is within the closing-soon window come first, soonest
+    // first (owner, 2026-11-28). Old projects (decided long ago) go last within their rating.
+    var sa2 = soonFit(a), sb2 = soonFit(b);
+    if (sa2 !== sb2) return sa2 ? -1 : 1;
+    if (sa2) return a._days - b._days || sb - sa;
     var first = productView() ? 'decided' : 'open';
     var ao = a.getAttribute('data-stage-now') === first ? 0 : 1, bo = b.getAttribute('data-stage-now') === first ? 0 : 1;
-    return TIERS.indexOf(tierOf(a)) - TIERS.indexOf(tierOf(b)) || ao - bo || sb - sa;
+    var oa = a.getAttribute('data-old') ? 1 : 0, ob = b.getAttribute('data-old') ? 1 : 0;
+    return TIERS.indexOf(tierOf(a)) - TIERS.indexOf(tierOf(b)) || oa - ob || ao - bo || sb - sa;
   }
   function groupOf(c){
     var g = groupMode();
@@ -2047,11 +2065,11 @@ def _card(rec: dict, country_name: str, less_tested: list, country_order: int = 
     return f"""<article class="card linked" id="{anchor}" data-id="{escape(rec['id'])}" data-tier="{rec['tier']}" data-gtier="{rec['tier']}" data-fresh="{'1' if rec.get('freshwater') else ''}" data-source="{escape(rec.get('source') or '')}" data-country="{escape(rec.get('country') or UNKNOWN)}"
  data-country-name="{escape(country_name)}" data-country-order="{country_order}" data-region="{escape(rec['province'])}"
  data-types="{escape('|'.join(types))}" data-stage="{rec['stage_kind']}" data-wstage="{escape(w.get('stage') or '')}" data-deadline="{escape(deadline or '')}"
- data-score="{int(rec['score'])}" data-first="{escape(rec.get('first_listed') or '')}"
+ data-score="{int(rec['score'])}" data-first="{escape(rec.get('first_listed') or '')}" data-old="{'1' if rec.get('stale') else ''}"
  data-changes="{escape('|'.join(rec.get('changes') or []))}" data-title="{escape(rec['title'].lower())}" data-search="{escape(search)}">
 <h4><a href="{title_link}">{_plain(escape(rec['title']))}</a></h4>
 <p class="where">{escape(_place(rec, country_name))}{(" &middot; " + escape(DEVELOPER_ONLY)) if rec.get("developer_only") else ""}{" &middot; Freshwater" if rec.get("freshwater") else ""}</p>
-<p class="status"><span class="badge tier-badge t-{rec['tier']}">{escape(rec['tier_label'])}</span>{_deadline_span(rec)}</p>
+<p class="status"><span class="badge tier-badge t-{rec['tier']}">{escape(rec['tier_label'])}</span>{_deadline_span(rec)}{('<span class="badge old">' + escape(rec['stale']) + '</span>') if rec.get('stale') else ''}</p>
 </article>"""
 
 
@@ -2150,7 +2168,18 @@ def _summary_html(rec: dict) -> str:
     if note == "keywords":
         label = (f' <span class="note">(English summary built from keywords found in the {lang} text. '
                  f'Not a translation.)</span>')
-    return f'<p class="summary">{escape(rec["summary"])}{label}</p>'
+    facts = ""
+    if note == "ai" and rec.get("ai_facts"):
+        from mpf.ai_summary import FACT_LABELS
+        items = "".join(f'<li><strong>{escape(FACT_LABELS[k])}:</strong> {escape(v["value"])}</li>'
+                        for k, v in rec["ai_facts"].items() if k in FACT_LABELS)
+        facts = f'<ul class="facts">{items}</ul>' if items else ""
+    tr = ""
+    if rec.get("quotes_en"):
+        items = "".join(f'<li><q lang="fr">{escape(q["fr"])}</q> <span class="note">In English (AI translation):</span> '
+                        f'<q>{escape(q["en"])}</q></li>' for q in rec["quotes_en"])
+        tr = f'<ul class="quotes-en">{items}</ul>'
+    return f'<p class="summary">{escape(rec["summary"])}{label}</p>{facts}{tr}'
 
 
 def tier_descriptions(tiers: dict) -> dict:
