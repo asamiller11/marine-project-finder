@@ -29,7 +29,7 @@ def _group(conf: dict, points: int) -> dict:
     # French patterns are marked so they count only in French notices (mpf.extract.lang_ok).
     g = {"label": conf["label"], "points": points,
          "patterns": [("(?#fr)" + conf[k]) if k == "fr" else conf[k] for k in LANGS if conf.get(k)]}
-    for key in ("exclude_sentence", "require_sentence", "replaces"):
+    for key in ("exclude_sentence", "require_sentence", "require_text", "exclude_text", "replaces"):
         if conf.get(key):
             g[key] = conf[key]
     return g
@@ -63,13 +63,45 @@ def build_profiles(rules: dict) -> dict:
                     "audience": p.get("audience", "comment"), "exclude_freshwater": bool(p.get("exclude_freshwater")),
                     "rules": r, "habitat_words": set(p.get("habitat_words") or []),
                     "repair": _group(extra["routine_repair"], 0) if p.get("routine_repair_cap") and "routine_repair" in extra else None,
-                    "repair_limits": pr.get("routine_repair") or {}}
+                    "repair_limits": pr.get("routine_repair") or {},
+                    "components": p.get("components") or None}
     return out
+
+
+def _sentences(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.;!?])\s+|\n+", text) if x.strip()]
+
+
+def split_components(text: str, conf: dict) -> tuple[str, bool, list[str]]:
+    """Multi-part projects (owner, 2026-11-28): keep the offshore and near-shore parts, which is where marine
+    structures are. Returns (text to score, other_part, notes).
+    - A sentence about onshore works only (onshore words, no marine words) is left out.
+    - other_part: the notice says the turbines or foundations are covered by a separate referral or application,
+      so wind-farm points do not count for this notice (only its own parts, such as the export cables)."""
+    onshore, marine = re.compile(conf["onshore"], re.I), re.compile(conf["marine"], re.I)
+    sep, sep_what = re.compile(conf["separate_part"], re.I), re.compile(conf["separate_what"], re.I)
+    keep, dropped, other = [], 0, False
+    for x in _sentences(text):
+        if sep.search(x) and sep_what.search(x):
+            other = True
+        if onshore.search(x) and not marine.search(x):
+            dropped += 1
+            continue
+        keep.append(x)
+    if not keep:                      # nothing but onshore wording: score the notice as it is
+        keep, dropped = _sentences(text), 0
+    notes = []
+    if other:
+        notes.append("turbines and foundations are in a separate referral, not counted here")
+    if dropped:
+        notes.append("onshore-only parts not counted")
+    return " ".join(keep), other, notes
 
 
 class ProfileScorer:
     def __init__(self, rules: dict):
         self.profiles = build_profiles(rules)
+        self._cache = {}
         pr = rules.get("profile_rules") or {}
         self.negated = strict_negation(pr)
         doubt, before = pr.get("doubtful_size_sentence"), pr.get("doubtful_size_before")
@@ -90,12 +122,18 @@ class ProfileScorer:
     def score(self, text: str, title: str, key: str, tiers_conf: dict, language: str | None = None) -> dict:
         """{"score", "core", "because", "notes"} for one profile. score 0 = not listed for it."""
         p = self.profiles[key]
-        s = score_text(text, p["rules"], negated=self.negated, size_ok=self.size_ok, language=language)
+        rules, notes = p["rules"], []
+        comp = p.get("components")
+        if comp:
+            text, other, notes = split_components(text, comp)
+            if other:
+                rules = self._without(key, comp.get("separate_drop_groups") or [])
+        s = score_text(text, rules, negated=self.negated, size_ok=self.size_ok, language=language)
         hits = set(s["facts"]["types"]) | set(s["facts"]["habitat_clues"])
         core = hits & p["core"]
         if not core:
-            return {"score": 0, "core": [], "because": "", "notes": []}
-        score, notes = s["score"], []
+            return {"score": 0, "core": [], "because": "", "notes": [], "groups": sorted(hits)}
+        score = s["score"]
         dropped = [x for x in extract_sizes(text) if not self.size_ok(text, x)]
         if dropped:
             notes.append(f"doubtful size reading not counted ({dropped[0]['matched']})")
@@ -110,7 +148,19 @@ class ProfileScorer:
             if repair and small and not (hits & p["habitat_words"]) and score > cap:
                 notes.append("small routine repair, kept at Weak")
                 score = cap
-        return {"score": score, "core": sorted(core), "because": because(s["reasons"], core, notes), "notes": notes}
+        return {"score": score, "core": sorted(core), "because": because(s["reasons"], core, notes), "notes": notes,
+                "groups": sorted(hits)}
+
+    def _without(self, key: str, groups: list[str]) -> dict:
+        """The profile's rules without some groups (cached)."""
+        ck = (key, tuple(groups))
+        if ck not in self._cache:
+            r = copy.deepcopy(self.profiles[key]["rules"])
+            for g in groups:
+                r["project_types"].pop(g, None)
+                r["habitat_clues"].pop(g, None)
+            self._cache[ck] = r
+        return self._cache[ck]
 
 
 def because(reasons: list[dict], core: set, notes: list[str]) -> str:
@@ -167,7 +217,8 @@ def profile_results(row: dict, general_tier: str, scorer: ProfileScorer, tiers_c
     for key in scorer.profiles:
         r = scorer.score(row.get("full_text") or "", row.get("title") or "", key, tiers_conf, row.get("language"))
         tier = profile_tier(row, r["score"], tiers_conf, general_tier)
-        out[key] = {"tier": tier, "tier_label": TIER_LABELS[tier], "score": r["score"], "because": r["because"]}
+        out[key] = {"tier": tier, "tier_label": TIER_LABELS[tier], "score": r["score"], "because": r["because"],
+                    "groups": r.get("groups", [])}
     return out
 
 

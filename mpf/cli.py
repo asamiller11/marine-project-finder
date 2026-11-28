@@ -140,7 +140,15 @@ def cmd_ingest(args, settings):
 
 def cmd_score(args, settings):
     conn = _open(settings)
-    rules = load_scoring()
+    n, rules = score_all(conn, settings)
+    live = conn.execute("SELECT COUNT(*), SUM(flagged) FROM items WHERE is_test_set=0").fetchone()
+    print(f"Scored {n} items. Live sources: {live[0]} items, {live[1] or 0} flagged "
+          f"(score >= {rules['flag_threshold']}).")
+
+
+def score_all(conn, settings, rules: dict | None = None) -> tuple[int, dict]:
+    """Score every item in conn and store the results (also used by `mpf golden` on an in-memory copy)."""
+    rules = rules or load_scoring()
     t = settings.get("timing", {})
     now = today()
     rows = conn.execute("SELECT * FROM items").fetchall()
@@ -171,9 +179,24 @@ def cmd_score(args, settings):
              json.dumps(s["reasons"], ensure_ascii=False), json.dumps(s["facts"], ensure_ascii=False),
              tm["stage"], tm["timing"], tm["days_to_deadline"], int(tm["too_late"]), row["key"]))
     conn.commit()
-    live = conn.execute("SELECT COUNT(*), SUM(flagged) FROM items WHERE is_test_set=0").fetchone()
-    print(f"Scored {len(rows)} items. Live sources: {live[0]} items, {live[1] or 0} flagged "
-          f"(score >= {rules['flag_threshold']}).")
+    return len(rows), rules
+
+
+def cmd_golden(args, settings):
+    from mpf import golden
+    if args.action == "add":
+        if not (args.key and args.rating):
+            print('Usage: python -m mpf golden add KEY RATING "note" [--profile all]')
+            return 2
+        row = golden.add(args.key, args.rating, args.note, args.profile, settings)
+        print(f"Added: {row['key']} ({row['profile']}) should be {row['expected']}. {row['title']}")
+        return 0
+    results = golden.run(settings)
+    print(golden.report(results, golden.load_baseline()))
+    if args.save_baseline:
+        golden.save_baseline(results)
+        print(f"Saved as the baseline: {golden.BASELINE.relative_to(golden.ROOT)}")
+    return 0
 
 
 def _print_item(r):
@@ -450,6 +473,13 @@ def main(argv=None):
     s = sub.add_parser("news", help="fetch news feeds and list marine news items (unverified)")
     s.add_argument("--no-fetch", action="store_true", help="use what is already stored")
     s.add_argument("--limit", type=int, default=40)
+    s = sub.add_parser("golden", help="check the scoring against the hand-checked test set (review/golden.csv)")
+    s.add_argument("action", nargs="?", choices=["run", "add"], default="run")
+    s.add_argument("key", nargs="?", help="add: the project key")
+    s.add_argument("rating", nargs="?", help="add: strong, possible, weak, exclude, listed or weak_or_off")
+    s.add_argument("note", nargs="?", default="", help="add: why this is the right rating")
+    s.add_argument("--profile", default="hard-structure", help='buyer profile, or "all" for the full list')
+    s.add_argument("--save-baseline", action="store_true", help="store this run as the new 'before'")
     sub.add_parser("zip-site", help="zip site/ for Netlify Drop")
     sub.add_parser("check-access", help="check the sources still allow us (no cache)")
     s = sub.add_parser("update", help="fetch, score, review file, publish, upload, check the live site")
@@ -471,7 +501,7 @@ def main(argv=None):
     {"ingest": cmd_ingest, "score": cmd_score, "show": cmd_show, "label-template": cmd_label_template,
      "eval": cmd_eval, "llm": cmd_llm, "review": cmd_review, "publish": cmd_publish,
      "approved-count": cmd_approved_count, "news": cmd_news, "zip-site": cmd_zip_site,
-     "check-access": cmd_check_access, "update": cmd_update,
+     "check-access": cmd_check_access, "update": cmd_update, "golden": cmd_golden,
      **{n: cmd_auto for n in ("auto-check", "auto-install", "auto-uninstall", "auto-status", "auto-pause",
                               "auto-resume", "auto-show-plist", "auto-kick-dry", "auto-kick-upload")},
      **{n: cmd_health for n in ("health", "health-install", "health-uninstall", "health-status")}}[args.cmd](args, settings)

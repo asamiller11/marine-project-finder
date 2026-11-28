@@ -33,6 +33,7 @@ from mpf.models import UNKNOWN
 from mpf.profiles import (ALL, ALL_LABEL, EMPTY_NOTE, PROFILE_ONLY_SOURCES, PROFILE_TIERS, ProfileScorer,
                           is_freshwater, listed_in_profile, profile_results, profile_tier)
 from mpf import winnability
+from mpf.assess import apply_assessment
 from mpf.stakeholders import NOT_NAMED, ROLES, find_stakeholders, summary_line
 from mpf import research as rsrch
 
@@ -496,8 +497,13 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             rec["profiles"] = profile_results(r, rec["tier"], scorer, tiers_conf) if scorer else {}
             rec["freshwater"] = is_freshwater(r, scoring.get("freshwater"))
             rec["stakeholders"] = find_stakeholders(r, _extra(r))
-            add_research(rec, research_projects.get(r["key"]), research_orgs)
-            apply_winnability(rec, r, scoring, tiers_conf, today)
+            res = research_projects.get(r["key"]) or {}
+            add_research(rec, res or None, research_orgs)
+            # Hand-checked research can say a project is under construction when the notice does not (owner, 2026-11-28).
+            wr = {**r, "status_raw": f"{r.get('status_raw') or ''} under construction"} \
+                if str(res.get("stage", "")).lower() == "under construction" and not res.get("developer_only") else r
+            apply_winnability(rec, wr, scoring, tiers_conf, today)
+            apply_assessment(rec, r, scoring, tiers_conf)
             records[r["key"]] = rec
     # "All marine mitigation work" is the best fit for any kind of habitat work (owner, 2026-11-27): its score is
     # the higher of the general score and every buyer-profile score that lists the project, and its tier is the

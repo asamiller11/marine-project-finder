@@ -207,11 +207,14 @@ def find_patterns(text: str, groups: dict, negated=is_negated, language: str | N
     """For each rule group in the scoring config, the first non-negated match and its sentence.
     Optional per-group keys (buyer profiles only): exclude_sentence (skip a match whose sentence matches)
     and require_sentence (count a match only when its sentence also matches). require_text (any scorer):
-    the group counts only when the notice text also matches it somewhere."""
+    the group counts only when the notice text also matches it somewhere. exclude_text (any scorer): the group
+    does not count when the notice text matches it anywhere."""
     hits = {}
     for name, rule in groups.items():
         if rule.get("require_text") and not re.search(rule["require_text"], text, re.IGNORECASE):
             continue
+        if rule.get("exclude_text") and re.search(rule["exclude_text"], text, re.IGNORECASE):
+            continue          # e.g. "floating" wind does not count when the notice names monopiles or jackets
         for pat in rule["patterns"]:
             if not lang_ok(pat, language):
                 continue
@@ -223,7 +226,12 @@ def find_patterns(text: str, groups: dict, negated=is_negated, language: str | N
     return hits
 
 
-def has_marine_context(text: str, patterns: list[str], language: str | None = None) -> dict | None:
+def has_marine_context(text: str, patterns: list[str], language: str | None = None,
+                       ignore: str | None = None) -> dict | None:
+    """The first marine-setting word in the text. ignore: a pattern for place names that only look marine
+    ("City of Orange Cove"); text it matches is blanked out first."""
+    if ignore:
+        text = re.sub(ignore, lambda m: " " * len(m.group(0)), text)
     for pat in patterns:
         if not lang_ok(pat, language):
             continue

@@ -1,0 +1,163 @@
+"""Second pass over every scored project (owner, 2026-11-28), after the keyword score and winnability.
+
+In order, for the general score and every buyer profile:
+1. Marine gate: the work must be in or on the sea, tidal waters or the shoreline. Lakes, inland regions, the
+   St. Lawrence above its tidal limit (Trois-Rivieres) fail, and the project is not listed at all. Notices that never
+   name a marine setting are held under the list by the keyword score (caps.no_marine_context_max). Distance from shore does not matter (offshore wind counts).
+2. Caps, from wording that means little hard structure, or a design already set:
+   - survey only (the title names surveys, sampling or test drilling and no structure): at most Weak;
+   - retroactive approval of works already built: at most Possible;
+   - cables only, with rock "only if the cables cannot be buried": at most Possible;
+   - a change to an already approved project (variation, amendment): at most Possible.
+3. Floors (hard-structure only): offshore wind with fixed foundations or scour or cable protection, a breakwater,
+   rock armour, or a new quay or berth is never below Possible.
+4. Stage cap last: approved at most Possible, under construction (or contract awarded, builder appointed) at most
+   Weak. The stage cap beats the floors (owner, 2026-11-28).
+5. "Needs a check" when strong and weak signals pull against each other (a floor or a big cap was used, or a big
+   score failed the gate). These are the cases a person, or later the AI check, should look at.
+
+Every change is written into the record's reasons (rec["assess"], the profile "because", and the tier reason).
+Settings: config/scoring.yaml, assessment.
+"""
+from __future__ import annotations
+
+import re
+
+from mpf.profiles import PROFILE_ONLY_SOURCES, PROFILE_TIERS, is_freshwater, profile_tier
+from mpf.tiers import TIER_LABELS, tier_for
+
+CAP_SCORE = {"possible": lambda t: int(t.get("strong_min", 60)) - 1,
+             "weak": lambda t: int(t.get("possible_min", 35)) - 1}
+
+
+def _rx(conf: dict, key: str):
+    p = conf.get(key)
+    return re.compile(p, re.IGNORECASE) if p else None
+
+
+def marine_gate(row: dict, scoring: dict) -> str | None:
+    """None when the project passes, else the reason it fails."""
+    conf = scoring.get("assessment") or {}
+    if is_freshwater(row, scoring.get("freshwater")):
+        return "freshwater (a lake or an inland region)"
+    sl = conf.get("st_lawrence_upstream") or {}
+    if sl and (row.get("province") or "") in sl.get("provinces", []):
+        where = f"{row.get('title') or ''} {row.get('water_body') or ''}"
+        if re.search(sl["pattern"], where, re.IGNORECASE):
+            return "St. Lawrence upstream of the tidal limit at Trois-Rivieres (freshwater)"
+    # A notice that never names a sea, tidal water or shoreline is already capped at 15 by the keyword score
+    # (caps.no_marine_context_max, with place names like "City of Orange Cove" ignored), below the list.
+    return None
+
+
+def caps(row: dict, hs_groups: set, conf: dict) -> list[tuple[str, str]]:
+    """[(cap tier, reason)] from the notice wording."""
+    title = row.get("title") or ""
+    text = row.get("full_text") or ""
+    out = []
+    st, ss = _rx(conf, "survey_title"), _rx(conf, "survey_title_structure")
+    if st and st.search(title) and not (ss and ss.search(title)):
+        out.append(("weak", "surveys or test drilling only, nothing built yet"))
+    r = _rx(conf, "retroactive")
+    if r and r.search(text):
+        out.append(("possible", "approval after the fact for works mostly built"))
+    cc = _rx(conf, "conditional_cable_rock")
+    structural = set(conf.get("structural_groups") or [])
+    if cc and cc.search(text) and not (hs_groups & structural):
+        out.append(("possible", "cables only; rock only where cables cannot be buried"))
+    at, ap = _rx(conf, "amendment_title"), _rx(conf, "approved_before")
+    if at and at.search(title) and ap and ap.search(text):
+        out.append(("possible", "a change to an approved project; the main design is set"))
+    return out
+
+
+def floor_reason(row: dict, groups: set, conf: dict) -> str | None:
+    fl = conf.get("floors") or {}
+    if groups & set(fl.get("wind", [])) and groups & set(fl.get("wind_support", [])):
+        return "offshore wind with fixed foundations or scour or cable protection"
+    hit = groups & set(fl.get("structures", []))
+    if hit:
+        return {"breakwater_jetty": "a breakwater or jetty", "armour_riprap": "rock armour"}.get(sorted(hit)[0], "a hard structure")
+    nb = _rx(fl, "new_berth")
+    if nb and nb.search(row.get("full_text") or "") or (nb and nb.search(row.get("title") or "")):
+        return "a new quay or berth"
+    return None
+
+
+def _cap(score: int, tier_name: str, tiers_conf: dict) -> int:
+    return min(score, CAP_SCORE[tier_name](tiers_conf))
+
+
+def apply_assessment(rec: dict, row: dict, scoring: dict, tiers_conf: dict) -> None:
+    """Change rec in place (general score and tier, every profile), and record why."""
+    conf = scoring.get("assessment") or {}
+    if not conf or rec.get("tier") == "watch":
+        return
+    notes, check = [], []
+    possible_min = int(tiers_conf.get("possible_min", 35))
+    gate = marine_gate(row, scoring)
+    if gate:
+        if max([int(rec.get("score") or 0)] + [int(p.get("score") or 0) for p in rec["profiles"].values()]) >= possible_min:
+            check.append(f"scored high but is not marine: {gate}")
+        rec.update(tier="notrel", tier_label=TIER_LABELS["notrel"], tier_reason=f"Not marine work: {gate}")
+        for p in rec["profiles"].values():
+            p.update(tier="notrel", tier_label=TIER_LABELS["notrel"], score=0, because=f"not marine: {gate}")
+        rec["assess"] = {"gate": gate, "notes": [], "needs_check": check}
+        rec["needs_check"] = check
+        return
+
+    own = row.get("source") in PROFILE_ONLY_SOURCES
+    hs = rec["profiles"].get("hard-structure") or {}
+    hs_groups = set(hs.get("groups") or [])
+    cap_list = caps(row, hs_groups, conf)
+    stage_cap = {"decided": "possible", "under_construction": "weak"}.get((rec.get("win") or {}).get("stage"))
+
+    def adjust(score: int, listed: bool, floor_groups: set | None) -> tuple[int, list[str]]:
+        why = []
+        if not listed:
+            return score, why
+        start = score
+        for tier_name, reason in cap_list:
+            new = _cap(score, tier_name, tiers_conf)
+            if new < score:
+                why.append(f"kept at {TIER_LABELS[tier_name].split()[0]} or below: {reason}")
+                score = new
+        weak_capped = any(t == "weak" for t, _ in cap_list)
+        if floor_groups is not None and not weak_capped and score < possible_min:
+            fr = floor_reason(row, floor_groups, conf)
+            if fr:
+                why.append(f"raised to Possible: {fr}")
+                check.append(f"floor used ({fr}), score was {score}")
+                score = possible_min
+        if stage_cap:
+            new = _cap(score, stage_cap, tiers_conf)
+            if new < score:
+                why.append({"weak": "under construction, so kept at Weak",
+                            "possible": "approved, so kept at Possible or below"}[stage_cap])
+                score = new
+        if start >= int(tiers_conf.get("strong_min", 60)) and score < start - 15:
+            check.append(f"strong signals cut back ({start} to {score})")
+        return score, why
+
+    # General score.
+    if rec["tier"] in PROFILE_TIERS:
+        new, why = adjust(int(rec["score"]), True, None)
+        if why:
+            tier, _ = tier_for({**row, "score": new}, tiers_conf)
+            rec.update(score=new, tier=tier, tier_label=TIER_LABELS[tier],
+                       tier_reason=f"{rec.get('tier_reason') or ''} ({'; '.join(dict.fromkeys(why))})".strip())
+            notes += why
+    # Every profile; floors for hard-structure only (and not for sources scored by their own rule).
+    for key, p in rec["profiles"].items():
+        floors = set(p.get("groups") or []) if key in (conf.get("floor_profiles") or []) and not own else None
+        new, why = adjust(int(p["score"]), p["tier"] in PROFILE_TIERS, floors)
+        if why:
+            t = profile_tier(row, new, tiers_conf, rec["tier"] if not own else "notrel")
+            t = {"strong": "possible"}.get(t, t) if own else t
+            p.update(score=new, tier=t, tier_label=TIER_LABELS[t],
+                     because=f"{p.get('because') or ''} ({'; '.join(dict.fromkeys(why))})".strip())
+            notes += why
+    if any("separate referral" in (p.get("because") or "") for p in rec["profiles"].values()):
+        check.append("part of a bigger project: turbines or foundations are in a separate referral")
+    rec["assess"] = {"gate": None, "notes": list(dict.fromkeys(notes)), "needs_check": list(dict.fromkeys(check))}
+    rec["needs_check"] = rec["assess"]["needs_check"]

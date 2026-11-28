@@ -20,6 +20,16 @@ caps:
   # With no project type and no habitat clue, sizes alone cannot list a project (a 400 m trail is not marine work).
   size_only_max: 15
 
+# Place names that only look marine ("City of Orange Cove", an inland town) are not a marine setting (owner, 2026-11-28).
+marine_context_ignore: '\b(?:[Cc]ity|[Tt]own|[Vv]illage|[Tt]ownship|[Cc]ounty|[Mm]unicipality|[Vv]ille) (?:of|de) [A-Z][\w''’.-]*(?: [A-Z][\w''’.-]*){0,3}'
+
+# Sizes of the works only (owner, 2026-11-28): a length, area or volume counts when a structure word is within
+# `window` characters, and a volume next to tank, storage or fuel words never counts (that is a tank, not rock).
+size_context:
+  window: 60
+  near: '\b(rock|rocks|stone|armou?r|riprap|rip rap|fill|infill|reclaim\w*|reclamation|footprint|area|wall|walls|seawall|revetment|breakwater|jett(y|ies)|groyne|quay|wharf|wharves|berth|pier|dock|causeway|shoreline|coastline|linear|long|length|wide|bulkhead|dredg\w*|seabed|sediment|hectares?|cable|cables|corridor|marina|slips?|platform|caisson|pile|piles|foundation|channel|basin|beach|structure|works|enrochements?|quai|quais|digues?|remblai|superficie|longueur|linéaire|perré|berges?|murs?|brise-lames?|jetée|dique|diques|escolleras?|muelles?|kaj|kaje|mole|moler|kade|kademuur|golfbreker|marsh|marshes|wetlands?|habitat|eelgrass|seagrass|kelp|reefs?|intertidal|subtidal|mudflats?|oyster|shellfish|impact\w*|disturb\w*|loss|restor\w*|marais|herbier)\b'
+  not_near_volume: '\b(tanks?|storage|store|stored|stores|fuel|fuels|LNG|LPG|petroleum|oil|gas|liquids?|condensate|capacity|reservoirs?|potable|water supply|réservoirs?|entreposage|stockage|carburant)\b'
+
 # Words that show the work is in or next to the sea or an estuary.
 marine_context:
   - '\bmarine\b'
@@ -428,7 +438,10 @@ profile_groups:
   # Floating turbines sit on anchors and moorings: less rock protection, so fewer points. Replaces wind_farm.
   wind_floating:
     label: "Floating offshore wind (anchors and moorings, less rock protection)"
-    en: '\bFLOW-Park\b|\bfloating (offshore )?wind|\bfloating (foundations?|turbines?|platforms?|substructures?)\b|\bsemi-submersibles?\b|\bspar[- ]buoys?\b|\btension[- ]leg platforms?\b'
+    # Only "floating" next to the foundations or platforms, and never when the notice names fixed foundations
+    # (owner, 2026-11-28: Berwick Bank's monopile variation was read as floating from a national-target sentence).
+    en: '\bFLOW-Park\b|\bfloating (offshore wind )?(foundations?|turbines?|platforms?|substructures?|units?)\b|\bsemi-submersibles?\b|\bspar[- ]buoys?\b|\btension[- ]leg platforms?\b'
+    exclude_text: '\bmonopiles?\b|\bjacket (foundations?|substructures?|structures?)\b|\bpin[- ]piles?\b|\bpiled\b|\bgravity[- ]based?\b|\bfixed[- ]bottom\b|\bmonopieux?\b'
     fr: '\béolien(ne)?s? flottant|\bflotteurs?\b'
     replaces: wind_farm
   wind_fixed:
@@ -562,7 +575,9 @@ profiles:
     group_rules: {wharf_dock: {exclude_names: true}}
     short: "Seawalls, bulkheads, piers, wharves, breakwaters, armouring and riprap, where eco-engineered units could replace plain concrete or rock."
     core: [breakwater_jetty, shoreline_protection, bulkhead_marine, wharf_dock, pier_marine, port_terminal, marina_small_craft, infill_causeway, piles, armour_riprap,
-           wind_farm, wind_floating]
+           wind_farm, wind_floating, scour_protection]
+    # scour_protection (owner, 2026-11-28): rock cable or scour protection is hard-structure work too, so a cables-only
+    # notice (the near-shore part of a wind farm) is listed on it. It scores low unless other signals add up.
     # The general shoreline group's bulkhead pattern is replaced by bulkhead_marine (no dams or river channels).
     drop_patterns: {shoreline_protection: ['\bbulkhead'], wharf_dock: ['\bpier\b|\bpiers\b']}
     types: {breakwater_jetty: 25, shoreline_protection: 25, bulkhead_marine: 25, wharf_dock: 20, pier_marine: 20, port_terminal: 18,
@@ -572,6 +587,15 @@ profiles:
             fisheries_act: 8, marine_footprint: 8, scour_protection: 8, intertidal_marsh: 5, species_at_risk: 4,
             eelgrass: 4, shellfish_oyster: 4, mitigation_general: 3}
     routine_repair_cap: true
+    # Multi-part projects (owner, 2026-11-28; mpf/profiles.py split_components): score the offshore and near-shore
+    # parts. Onshore-only sentences are left out. When the notice says the turbines or foundations are in a separate
+    # referral or application, the wind-farm groups do not count for this notice.
+    components:
+      onshore: '\b(onshore|on-shore|on land|inland|terrestrial|substation|converter station|transmission line|overhead line|switching station|road|roads|highway|car park|parking|laydown|building|buildings|warehouse)\b'
+      marine: '\b(offshore|nearshore|near-shore|sea|seabed|seafloor|marine|coast\w*|shore crossing|landfall|intertidal|subtidal|tidal|harbou?r|port|wharf|berth|quay|jetty|breakwater|seawall|revetment|beach|foreshore|estuar\w*|bay|water|waters|in-water|cable|cables|dredg\w*|pile|piles|foundation\w*|turbines?|scour|armou?r|rock)\b'
+      separate_part: '\bseparate (EPBC |environmental )?(referral|application|consent|approval|assessment|submission)\b|\bsubject (of|to) (a |another )?separate\b|\bnot part of (this|the proposed action)\b'
+      separate_what: '\b(turbines?|foundations?|wind farm|inter-array|offshore substations?)\b'
+      separate_drop_groups: [wind_farm, wind_fixed, wind_floating, offshore_wind]
     # Any of these found means the notice has clear habitat words, so the routine-repair cap does not apply.
     habitat_words: [eco_units, habitat_creation, offsetting, hadd, fisheries_act, fish_habitat, eelgrass,
                     shellfish_oyster, intertidal_marsh, species_at_risk]
@@ -642,3 +666,30 @@ winnability:
     points: 4
   max_bonus: 25
   max_penalty: 15
+
+# Second pass (owner, 2026-11-28; mpf/assess.py): marine gate, caps, floors, then the stage cap, with reasons.
+assessment:
+  # The St. Lawrence is tidal up to Trois-Rivieres (Lac Saint-Pierre area). Above it, freshwater: these places fail
+  # the marine gate. Becancour and Trois-Rivieres stay in. Checked against the title and water body only.
+  st_lawrence_upstream:
+    provinces: [Quebec, Québec, QC]
+    pattern: '\b(Sorel|Tracy|Contrec(oe|œ)ur|Varennes|Boucherville|Longueuil|Montr[ée]al|Valleyfield|Salaberry|Beauharnois|Berthier\w*|Lanoraie|Lavaltrie|Repentigny|Ch[âa]teauguay|Vaudreuil|Lac Saint-Louis|Lac Saint-Fran[çc]ois|Voie maritime|Seaway|Côte-Sainte-Catherine|Sainte-Catherine)\b'
+  # Survey-only notices: the title names surveys, sampling or test drilling and no structure. At most Weak.
+  survey_title: '\b(geophysical|geotechnical|site investigations?|surveys?|sampling|samples?|borings?|boreholes?|test (drilling|pits?)|investigations?|levés?|forages?|échantillonnage)\b'
+  survey_title_structure: '\b(breakwater|wharf|wharves|pier|quay|berth|seawall|revetment|jetty|bulkhead|dock|causeway|reclamation|construction|rebuild|replacement|repair|extension|expansion)\b'
+  # Approval after the fact for works mostly built. At most Possible.
+  retroactive: '\bafter-the-fact\b|\bafter the fact\b|\bretroactive\w*\b|\bas-built\b|\bunpermitted\b|\bwithout (a |the required )?(coastal development )?permits?\b'
+  # Cables only, with rock only where they cannot be buried (no breakwater, wharf, wind foundations etc.). At most Possible.
+  conditional_cable_rock: '\bif (the )?(export |inter-array )?cables? (can ?not|cannot|could not|are unable to|is unable to) be buried\b|\bwhere (cable )?burial is not (possible|feasible|achievable)\b|\bwhere (the )?cables? cannot be buried\b'
+  structural_groups: [breakwater_jetty, shoreline_protection, bulkhead_marine, wharf_dock, pier_marine, port_terminal,
+                      infill_causeway, marina_small_craft, wind_farm, wind_fixed, wind_floating, armour_riprap]
+  # A change to an already approved project: the main design is set. At most Possible.
+  amendment_title: '\b(variation|amendment|amend|modification|modify)\b'
+  approved_before: '\b(granted consent|consent (was|has been) granted|was consented|has been consented|already (approved|consented|permitted)|ministers granted|previously (approved|consented|authori[sz]ed))\b'
+  # Floors (hard-structure): never below Possible, unless a Weak cap or the stage cap applies.
+  floor_profiles: [hard-structure]
+  floors:
+    wind: [wind_farm, wind_fixed]
+    wind_support: [wind_fixed, scour_protection]
+    structures: [breakwater_jetty, armour_riprap]
+    new_berth: '\bnew (quay|quays|berth|berths|wharf|wharves|ferry berth)\b|\b(second|additional) berth\b|\bconstruction of (a |an |the )?(new )?(quay|berth|wharf)\b|\bnouveau quai\b|\bnouveaux quais\b'

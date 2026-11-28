@@ -36,8 +36,8 @@ def test_banner_and_closing_soon_table_use_the_freshwater_filter(tmp_path):
     assert re.search(r"function paintStats\(\)\{\s*var mine = cards\.filter\(function\(c\)\{ return listed\(tierOf\(c\)\) && freshOk\(c\); \}\)", js)
     assert re.search(r"var soon = cards\.filter\(function\(c\)\{[^}]*freshOk\(c\)", js)
     assert "if (!freshOk(c, withFresh)) return false;" in js
-    # The fixture's freshwater project is marked so the script can hide it.
-    assert 'data-fresh="1"' in html
+    # Since 2026-11-28 the fixture's freshwater project fails the marine gate and is not on the page at all.
+    assert 'data-fresh="1"' not in html
 
 
 def test_phone_view_tabs_fit_in_a_grid_and_about_has_no_top_gap(tmp_path):
