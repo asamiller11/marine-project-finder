@@ -490,6 +490,15 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
     patterns = quote_patterns(scoring)
     scorer = ProfileScorer(scoring) if scoring.get("profiles") else None
     tiers_conf = settings.get("tiers", {})
+    # Saved AI answers (sorting v3 Steps 2 and 3): read from data/ai_cache.json, never fetched at build time.
+    # settings["_no_ai"] builds the rules-only view (used to choose what to send).
+    from mpf import ai as _ai, ai_sort, ai_summary
+    sort_answers = {} if settings.get("_no_ai") else settings.get("_ai_sort", None)
+    if sort_answers is None:
+        sort_answers = _ai.load_answers(settings, ai_sort.TASK) if settings.get("data_dir") else {}
+    summary_answers = {} if settings.get("_no_ai") else settings.get("_ai_summary", None)
+    if summary_answers is None:
+        summary_answers = _ai.load_answers(settings, ai_summary.TASK) if settings.get("data_dir") else {}
     records = {}
     for r in kept:
         if r["key"] not in losers:
@@ -504,6 +513,8 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
                 if str(res.get("stage", "")).lower() == "under construction" and not res.get("developer_only") else r
             apply_winnability(rec, wr, scoring, tiers_conf, today)
             apply_assessment(rec, r, scoring, tiers_conf)
+            ai_sort.apply_saved(rec, r, sort_answers, tiers_conf)
+            ai_summary.apply_saved(rec, r, summary_answers)
             records[r["key"]] = rec
     # "All marine mitigation work" is the best fit for any kind of habitat work (owner, 2026-11-27): its score is
     # the higher of the general score and every buyer-profile score that lists the project, and its tier is the
@@ -2133,6 +2144,9 @@ def _summary_html(rec: dict) -> str:
         return (f'<p class="summary"><span class="badge lang">Not translated</span> This {lang} notice has no '
                 f'English summary. See the original-language quotes and the official notice.</p>')
     label = ""
+    if note == "ai":
+        from mpf.ai_summary import LABEL
+        label = f' <span class="note">({escape(LABEL)})</span>'
     if note == "keywords":
         label = (f' <span class="note">(English summary built from keywords found in the {lang} text. '
                  f'Not a translation.)</span>')

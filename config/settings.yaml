@@ -290,6 +290,44 @@ llm:
   # Only summarize items at or above this rule score, to keep cost down.
   min_score: 40
 
+# Claude API help for sorting v3 (owner, 2026-11-28). Optional: with no key the build runs on the rules alone.
+# The key comes from ANTHROPIC_API_KEY or, on the Mac, the Keychain item below (add it yourself, see README).
+# It is never printed or stored. Answers are saved in data/ai_cache.json; every call is logged in data/ai_usage.jsonl.
+ai:
+  enabled: true                 # with no key nothing is sent, so this can stay true
+  model: "claude-haiku-5-5"
+  effort: low
+  monthly_cap_usd: 5            # hard cap: no call is made once this month's spending would pass it
+  keychain_service: "mitimark-anthropic-api-key"
+  use_batch: true               # Batch API, half price; results not ready in time are collected next run
+  batch_wait_minutes: 20
+  max_requests_per_run: 400
+  max_notice_chars: 40000
+  borderline_points: 4          # "borderline Possible" = within this many points of a tier line (about 30% of listed projects sent)
+  prices_per_mtok:              # dollars per million tokens [in, out]; prompts over 100K tokens cost more
+    claude-haiku-5-5: [0.10, 0.50]
+    claude-sonnet-5-5: [2.0, 10.0]
+  web_search:                   # Step 4: `python -m mpf ai find`; results go to review/candidates_to_review.csv only
+    enabled: false              # true = also run it in the weekly update
+    max_searches: 10
+    max_searches_if_sonnet: 4   # if Haiku cannot search, Sonnet runs only with --allow-sonnet, and smaller
+    max_candidates: 15
+    regions:
+      - "Newfoundland and Labrador, Canada"
+      - "Nova Scotia, Canada"
+      - "Quebec (St. Lawrence estuary and Gulf), Canada"
+      - "British Columbia coast, Canada"
+      - "California coast, United States"
+      - "Washington, Oregon and Alaska coasts, United States"
+      - "Scotland, United Kingdom"
+      - "Australia (coast and Commonwealth waters)"
+    blocked_domains:            # sites that refuse automated reading (never worked around)
+      - canadabuys.canada.ca
+      - find-tender.service.gov.uk
+      - bp.com
+      - nationalgrid.com
+      - navfac.navy.mil
+
 # News signals (early warning, unverified). OFF. Nothing here runs or appears on the site unless
 # BOTH switches below are turned on. Only headline, source name, date and link would be stored.
 # Each feed was checked first: robots.txt allows it and its terms allow this use (see mpf/news.py).

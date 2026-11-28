@@ -152,6 +152,35 @@ Every command below is run from the project folder as `./.venv/bin/python -m mpf
 The DFO CSV is only reported as recall, because every row in it was authorized, so it
 has no negative examples. Precision comes only from your hand labels.
 
+## Claude API help (sorting v3, optional, off until a key exists)
+
+With no key the build runs on the rules alone and never fails. To switch it on, on the Mac:
+
+```bash
+./.venv/bin/pip install anthropic
+security add-generic-password -s mitimark-anthropic-api-key -a "$USER" -w
+# macOS then asks for the key: paste it there (it is not shown, and not saved in your shell history)
+./.venv/bin/python -m mpf ai status        # says where the key was found, never shows it
+```
+
+On GitHub Actions the key is the secret `ANTHROPIC_API_KEY`. The weekly update then runs `mpf ai run`:
+
+- **Sorting check** (Step 2): the hard cases (needs a check, Strong, borderline Possible, conflicting ratings,
+  about 30% of listed projects) go to `claude-haiku-5-5`. Its answer is used only when its quote is in the notice
+  word for word; when it disagrees with the rules it wins for the hard-structure list and the project is listed in
+  `review/disagreements.csv`. Projects that fail the marine gate are never sent. The stage cap still comes last.
+- **Summaries** (Step 3): two plain sentences per listed project, labelled "written by AI" on the project page.
+  A summary you write in the review file wins.
+- Answers are saved in `data/ai_cache.json` by a hash of the notice text, so nothing is classified twice. The
+  Batch API (half price) is used; a batch not finished in 20 minutes is collected on the next run.
+- **Cost:** hard cap `ai.monthly_cap_usd` (5 dollars). Every call is logged in `data/ai_usage.jsonl`; the month
+  total is in `data/ai_ledger.json` and printed at the end of each run.
+
+`python -m mpf ai find` (Step 4) runs a capped web search (at most 10 searches) for projects the readers missed and
+writes `review/candidates_to_review.csv` (never the site; each candidate needs your yes). If Haiku cannot search, it
+stops and prints the Sonnet cost; `--allow-sonnet` runs it with at most 4 searches. Off in the weekly update unless
+`ai.web_search.enabled: true`.
+
 ## Optional LLM summaries
 
 ```bash

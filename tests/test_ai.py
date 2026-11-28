@@ -1,0 +1,278 @@
+"""Sorting v3 Steps 2 to 4 (owner, 2026-11-28): the Claude API parts, tested with a fake client (nothing is billed)."""
+import json
+from datetime import date
+from types import SimpleNamespace as NS
+
+import pytest
+
+from mpf import ai, ai_search, ai_sort, ai_summary
+
+NOTICE = ("Breakwater Reconstruction at Port Morien\n\nThe proposed reconstructed breakwater will be orientated in "
+          "the same ell configuration with the stem measuring approximately 185 m long.")
+QUOTE = "the stem measuring approximately 185 m long"
+
+
+@pytest.fixture
+def settings(tmp_path, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr(ai, "_keychain", lambda service: None)
+    return {"data_dir": str(tmp_path), "ai": {"use_batch": False, "monthly_cap_usd": 5}, "tiers": {}}
+
+
+def _msg(payload, input_tokens=1000, output_tokens=200, stop="end_turn", content=None, searches=0):
+    usage = NS(input_tokens=input_tokens, output_tokens=output_tokens, cache_creation_input_tokens=0,
+               cache_read_input_tokens=0, server_tool_use=NS(web_search_requests=searches))
+    blocks = content if content is not None else [NS(type="text", text=json.dumps(payload))]
+    return NS(content=blocks, usage=usage, stop_reason=stop, model="claude-haiku-5-5")
+
+
+class FakeMessages:
+    def __init__(self, replies):
+        self.replies, self.calls = list(replies), []
+
+    def create(self, **params):
+        self.calls.append(params)
+        r = self.replies.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+def fake_client(replies):
+    return NS(messages=FakeMessages(replies))
+
+
+def sort_answer(rating="strong", quote=QUOTE, stage="under review", marine="yes"):
+    return {"rating": rating, "structure_type": "rubble mound breakwater", "size": "185 m", "stage": stage,
+            "marine": marine, "reason": "A rebuilt breakwater in the sea.", "quote": quote}
+
+
+def test_no_key_means_rules_only_and_nothing_is_sent(settings):
+    job = ai.Job("sort", "v", ai_sort.check)
+    job.add("k1", NOTICE, ai_sort.params_for(NOTICE, ai.conf_of(settings)))
+    out = ai.run_job(job, settings, log=lambda *_: None)
+    assert out["asked"] == 0 and "no API key" in out["note"]
+
+
+def test_key_is_read_from_the_keychain_and_never_shown(settings, monkeypatch):
+    monkeypatch.setattr(ai, "_keychain", lambda service: "sk-ant-SECRET-123" if service else None)
+    conf = ai.conf_of(settings)
+    assert ai.api_key(conf) == "sk-ant-SECRET-123"
+    text = "\n".join(ai.status(settings))
+    assert "SECRET" not in text and "Keychain" in text
+
+
+def test_answers_are_cached_by_text_hash_and_logged(settings, tmp_path):
+    client = fake_client([_msg(sort_answer())])
+    job = ai.Job("sort", ai_sort.PROMPT_VERSION, ai_sort.check)
+    job.add("k1", NOTICE, ai_sort.params_for(NOTICE, ai.conf_of(settings)))
+    out = ai.run_job(job, settings, client=client, log=lambda *_: None)
+    assert out["answered"] == 1
+    again = ai.run_job(job, settings, client=client, log=lambda *_: None)
+    assert again["cached"] == 1 and again["asked"] == 0 and len(client.messages.calls) == 1
+    lines = (tmp_path / "ai_usage.jsonl").read_text().splitlines()
+    assert json.loads(lines[0])["input_tokens"] == 1000
+    # Haiku 5.5: 1000 in at $0.10/M + 200 out at $0.50/M
+    assert ai.Ledger(tmp_path, ai.conf_of(settings)).spent == pytest.approx(0.0002)
+
+
+def test_monthly_cap_stops_calls(settings, tmp_path):
+    settings["ai"]["monthly_cap_usd"] = 0.0001
+    client = fake_client([_msg(sort_answer())])
+    job = ai.Job("sort", "v", ai_sort.check)
+    job.add("k1", NOTICE, ai_sort.params_for(NOTICE, ai.conf_of(settings)))
+    out = ai.run_job(job, settings, client=client, log=lambda *_: None)
+    assert out["asked"] == 0 and out["skipped_cap"] == 1 and not client.messages.calls
+
+
+def test_api_failure_falls_back_to_rules(settings):
+    client = fake_client([RuntimeError("boom")])
+    job = ai.Job("sort", "v", ai_sort.check)
+    job.add("k1", NOTICE, ai_sort.params_for(NOTICE, ai.conf_of(settings)))
+    out = ai.run_job(job, settings, client=client, log=lambda *_: None)
+    assert out["answered"] == 0 and "rules used" in out["note"]
+
+
+def test_request_uses_haiku_strict_json_and_prompt_caching(settings):
+    p = ai_sort.params_for(NOTICE, ai.conf_of(settings))
+    assert p["model"] == "claude-haiku-5-5"
+    assert p["output_config"]["format"]["type"] == "json_schema"
+    assert p["system"][0]["cache_control"] == {"type": "ephemeral"}
+    assert "temperature" not in p and p["max_tokens"] <= 2000
+
+
+class FakeBatches:
+    def __init__(self, reply):
+        self.reply, self.created = reply, []
+
+    def create(self, requests):
+        self.created.append(requests)
+        return NS(id="msgbatch_1")
+
+    def retrieve(self, bid):
+        return NS(processing_status="ended")
+
+    def results(self, bid):
+        return [NS(custom_id=r["custom_id"], result=NS(type="succeeded", message=self.reply))
+                for r in self.created[-1]]
+
+
+def test_batch_reserves_then_settles_the_real_cost(settings, tmp_path):
+    settings["ai"]["use_batch"] = True
+    batches = FakeBatches(_msg(sort_answer()))
+    client = NS(messages=NS(create=None, batches=batches))
+    job = ai.Job("sort", ai_sort.PROMPT_VERSION, ai_sort.check)
+    job.add("nl_ea:1", NOTICE, ai_sort.params_for(NOTICE, ai.conf_of(settings)))
+    out = ai.run_job(job, settings, client=client, log=lambda *_: None)
+    assert out["answered"] == 1 and batches.created[0][0]["custom_id"].startswith("sort-")
+    # half price: (1000 * 0.10 + 200 * 0.50) / 1e6 / 2
+    assert ai.Ledger(tmp_path, ai.conf_of(settings)).spent == pytest.approx(0.0001)
+    assert json.loads((tmp_path / "ai_pending.json").read_text()) == {}
+
+
+def _rec(tier="possible", score=45, stage=None):
+    return {"id": "k1", "tier": tier, "tier_label": "x", "win": {"stage": stage} if stage else {},
+            "profiles": {"hard-structure": {"tier": tier, "score": score, "because": "rules"}}}
+
+
+def _answers(answer, text=NOTICE):
+    return {"k1": {"hash": ai.text_hash(text), "v": ai_sort.PROMPT_VERSION, "model": "claude-haiku-5-5",
+                   "answer": ai_sort.check(answer, text)}}
+
+
+ROW = {"title": NOTICE.split("\n\n")[0], "full_text": NOTICE.split("\n\n")[1]}
+
+
+def test_ai_answer_wins_when_its_quote_is_in_the_notice():
+    rec = _rec()
+    ai_sort.apply_saved(rec, ROW, _answers(sort_answer("strong")), {})
+    p = rec["profiles"]["hard-structure"]
+    assert p["tier"] == "strong" and p["score"] == 60 and rec["ai"]["disagrees"] and p["rule_tier"] == "possible"
+
+
+def test_ai_answer_ignored_when_quote_is_made_up():
+    rec = _rec()
+    ai_sort.apply_saved(rec, ROW, _answers(sort_answer("strong", quote="a quote that is not in the notice")), {})
+    assert rec["profiles"]["hard-structure"]["tier"] == "possible" and not rec["ai"]["used"]
+
+
+def test_stage_cap_still_comes_after_the_ai():
+    rec = _rec(stage="under_construction")
+    ai_sort.apply_saved(rec, ROW, _answers(sort_answer("strong")), {})
+    assert rec["profiles"]["hard-structure"]["tier"] == "weak"
+    rec = _rec()
+    ai_sort.apply_saved(rec, ROW, _answers(sort_answer("strong", stage="approved")), {})
+    assert rec["profiles"]["hard-structure"]["tier"] == "possible"
+
+
+def test_ai_not_marine_takes_project_off_and_gate_is_never_undone():
+    rec = _rec()
+    ai_sort.apply_saved(rec, ROW, _answers(sort_answer("exclude", marine="no")), {})
+    assert rec["tier"] == "notrel" and rec["profiles"]["hard-structure"]["tier"] == "notrel"
+    gated = {**_rec(tier="notrel", score=0), "assess": {"gate": "freshwater"}}
+    ai_sort.apply_saved(gated, ROW, _answers(sort_answer("strong")), {})
+    assert gated["profiles"]["hard-structure"]["tier"] == "notrel"
+
+
+def test_changed_notice_is_not_matched_to_an_old_answer():
+    rec = _rec()
+    ai_sort.apply_saved(rec, {**ROW, "full_text": ROW["full_text"] + " Updated."}, _answers(sort_answer("strong")), {})
+    assert "ai" not in rec
+
+
+def test_which_projects_are_sent():
+    conf, tiers = {"borderline_points": 4}, {"possible_min": 35, "strong_min": 60}
+    assert ai_sort.why_send(_rec("strong", 70), conf, tiers) == "rated Strong"
+    assert ai_sort.why_send(_rec("possible", 36), conf, tiers) == "borderline Possible"
+    assert ai_sort.why_send(_rec("possible", 47), conf, tiers) is None
+    assert ai_sort.why_send({**_rec("weak", 25), "needs_check": ["x"]}, conf, tiers) == "needs a check"
+    assert ai_sort.why_send({**_rec("strong", 70), "assess": {"gate": "freshwater"}}, conf, tiers) is None
+
+
+def test_disagreements_file(tmp_path):
+    rec = {**_rec(), "title": "Port Morien"}
+    ai_sort.apply_saved(rec, ROW, _answers(sort_answer("strong")), {})
+    path = tmp_path / "disagreements.csv"
+    assert ai_sort.write_disagreements([rec], path) == 1
+    assert "Port Morien" in path.read_text() and "possible" in path.read_text()
+
+
+def test_summary_checks():
+    good = ai_summary.check({"summary": "A breakwater is being rebuilt at Port Morien — in the same shape. "
+                                        "The new stem sits in the sea.", "quote": QUOTE}, NOTICE)
+    assert "—" not in good["summary"] and ", in the same shape" in good["summary"]
+    for bad in ["An exciting project! It is huge.", "One. Two. Three sentences.",
+                "A breakwater. Mitigation is required."]:
+        with pytest.raises(ValueError):
+            ai_summary.check({"summary": bad, "quote": QUOTE}, NOTICE)
+    with pytest.raises(ValueError):
+        ai_summary.check({"summary": "A breakwater. In the sea.", "quote": "not in the notice at all"}, NOTICE)
+
+
+def test_summary_shown_with_label_but_owner_summary_wins():
+    ans = {"k1": {"hash": ai.text_hash(NOTICE), "v": ai_summary.PROMPT_VERSION,
+                  "answer": {"summary": "A breakwater is rebuilt. It sits in the sea.", "quote": QUOTE}}}
+    rec = {"id": "k1", "summary": "auto", "summary_note": "auto"}
+    ai_summary.apply_saved(rec, ROW, ans)
+    assert rec["summary_note"] == "ai" and rec["summary"].startswith("A breakwater")
+    mine = {"id": "k1", "summary": "Mine.", "summary_note": "reviewed"}
+    ai_summary.apply_saved(mine, ROW, ans)
+    assert mine["summary"] == "Mine."
+    from mpf.site import _summary_html
+    assert "written by AI" in _summary_html({**rec, "language": "en"})
+
+
+def _search_settings(settings):
+    settings["ai"]["web_search"] = {"regions": ["Nova Scotia, Canada"], "blocked_domains": ["bp.com"]}
+    return settings
+
+
+def test_web_search_stops_and_prices_sonnet_when_haiku_cannot_search(settings, monkeypatch, tmp_path):
+    class Bad(Exception):
+        pass
+    monkeypatch.setattr(ai_search, "_bad_request_class", lambda: Bad)
+    client = fake_client([Bad("web search not supported"), Bad("not supported")])
+    res = ai_search.run(_search_settings(settings), [], tmp_path / "c.csv", client=client, log=lambda *_: None)
+    assert res["model"] is None and "--allow-sonnet" in res["note"] and "$" in res["note"]
+    assert len(client.messages.calls) == 2 and not (tmp_path / "c.csv").exists()
+
+
+def test_web_search_keeps_only_candidates_with_a_seen_source(settings, monkeypatch, tmp_path):
+    monkeypatch.setattr(ai_search, "_bad_request_class", lambda: KeyError)
+    reply = {"candidates": [
+        {"title": "Arichat breakwater", "place": "Arichat", "country": "CA", "kind": "breakwater", "stage": "proposed",
+         "source_url": "https://example.ca/arichat", "why": "A new breakwater."},
+        {"title": "Made up", "source_url": "https://nowhere.example/x"}]}
+    content = [NS(type="web_search_tool_result", content=[NS(url="https://example.ca/arichat/")]),
+               NS(type="text", text=json.dumps(reply))]
+    client = fake_client([_msg(None, content=content, searches=3)])
+    res = ai_search.run(_search_settings(settings), ["Known project"], tmp_path / "c.csv", client=client,
+                        today=date(2026, 11, 28), log=lambda *_: None)
+    assert res["candidates"] == 1 and res["dropped_no_source"] == 1 and res["searches"] == 3
+    call = client.messages.calls[0]
+    assert call["tools"][0]["max_uses"] == 10 and call["tools"][0]["blocked_domains"] == ["bp.com"]
+    assert "Known project" in call["messages"][0]["content"]
+    text = (tmp_path / "c.csv").read_text()
+    assert "Arichat" in text and "Made up" not in text
+    # 3 searches at $0.01 each, plus tokens
+    assert ai.Ledger(tmp_path, ai.conf_of(settings)).spent == pytest.approx(0.03 + 0.0002)
+
+
+def test_web_search_not_run_when_estimate_exceeds_cap(settings, tmp_path):
+    settings["ai"]["monthly_cap_usd"] = 0.01
+    client = fake_client([])
+    res = ai_search.run(_search_settings(settings), [], tmp_path / "c.csv", client=client, log=lambda *_: None)
+    assert "cap" in res["note"] and not client.messages.calls
+
+
+def test_review_disagreements_csv_has_the_owner_columns():
+    """review/disagreements.csv (written by every AI run) keeps the columns the owner reads, ending in your_call."""
+    import csv
+    from mpf import golden
+    path = golden.ROOT / "review/disagreements.csv"
+    if not path.exists():
+        pytest.skip("no AI run yet")
+    with path.open(encoding="utf-8") as f:
+        header = next(csv.reader(f))
+    assert header[:5] == ["key", "title", "rules_said", "ai_said", "now"]
+    assert header[-1] == "your_call"

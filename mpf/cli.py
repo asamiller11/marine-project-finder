@@ -431,6 +431,54 @@ def cmd_auto(args, settings):
         print(autoupdate.kick(settings, upload=True))
 
 
+def _records_for_ai(settings, with_ai: bool):
+    from mpf import review, site
+    conn = _open(settings)
+    conn.row_factory = __import__("sqlite3").Row
+    st = settings if with_ai else {**settings, "_no_ai": True}
+    records, _ = site.build_public_records(conn, review.read_review(_review_path(settings)), st, today(),
+                                           previous=site.load_previous(ROOT / "site"))
+    rows = {r["key"]: dict(r) for r in conn.execute("SELECT * FROM items")}
+    return records, rows
+
+
+def cmd_ai(args, settings):
+    """python -m mpf ai status | run | find. Never fails the weekly update."""
+    from mpf import ai, ai_search, ai_sort, ai_summary
+    if args.action == "status":
+        print("\n".join(ai.status(settings)))
+        return 0
+    conf = ai.conf_of(settings)
+    ledger = ai.Ledger(ai.data_dir_of(settings), conf)
+    if args.action == "find":
+        if not args.allow_sonnet and not ai_search.search_conf(settings).get("enabled") and args.weekly:
+            print("Web search is off (ai.web_search.enabled: false).")
+            return 0
+        records, _ = _records_for_ai(settings, True)
+        res = ai_search.run(settings, sorted({r.get("title") or "" for r in records}),
+                            ROOT / "review" / "candidates_to_review.csv", allow_sonnet=args.allow_sonnet)
+        print(f"Web search: {res['candidates']} new candidates in review/candidates_to_review.csv"
+              f" ({res['searches']} searches, model {res['model'] or 'none'}; {res['dropped_no_source']} dropped "
+              f"for a missing or unseen source link). {res['note']}".strip())
+        print("\n".join(ai.Ledger(ai.data_dir_of(settings), conf).summary_lines()))
+        return 0
+    records, rows = _records_for_ai(settings, False)
+    sort_job, info = ai_sort.build_job(records, rows, settings)
+    share = f"{info['sent']} of {info['listed']} listed projects ({100 * info['sent'] // max(1, info['listed'])}%)"
+    print(f"AI sorting check: {share} qualify.")
+    cache = ai.Cache(ai.data_dir_of(settings))
+    for job in (sort_job, ai_summary.build_job(records, rows, settings)):
+        out = ai.run_job(job, settings, ledger=ledger, cache=cache)
+        print(f"  {job.task}: {out['cached']} already saved, {out['asked']} sent, {out['answered']} answers kept, "
+              f"{out['rejected']} not used, {out['pending']} waiting in a batch, {out['skipped_cap']} skipped "
+              f"(cap). {out['note']}".rstrip())
+    records, _ = _records_for_ai(settings, True)
+    n = ai_sort.write_disagreements(records, ROOT / "review" / "disagreements.csv")
+    print(f"  Rules and AI disagree on {n} projects: review/disagreements.csv")
+    print("\n".join(ledger.summary_lines()))
+    return 0
+
+
 def cmd_health(args, settings):
     from mpf import health
     action = args.cmd
@@ -480,6 +528,10 @@ def main(argv=None):
     s.add_argument("note", nargs="?", default="", help="add: why this is the right rating")
     s.add_argument("--profile", default="hard-structure", help='buyer profile, or "all" for the full list')
     s.add_argument("--save-baseline", action="store_true", help="store this run as the new 'before'")
+    s = sub.add_parser("ai", help="Claude API help: status, run (sorting check and summaries), find (web search)")
+    s.add_argument("action", choices=["status", "run", "find"])
+    s.add_argument("--allow-sonnet", action="store_true", help="find: run on Sonnet 5.5 if Haiku cannot search")
+    s.add_argument("--weekly", action="store_true", help="find: only if ai.web_search.enabled (weekly update)")
     sub.add_parser("zip-site", help="zip site/ for Netlify Drop")
     sub.add_parser("check-access", help="check the sources still allow us (no cache)")
     s = sub.add_parser("update", help="fetch, score, review file, publish, upload, check the live site")
@@ -501,7 +553,7 @@ def main(argv=None):
     {"ingest": cmd_ingest, "score": cmd_score, "show": cmd_show, "label-template": cmd_label_template,
      "eval": cmd_eval, "llm": cmd_llm, "review": cmd_review, "publish": cmd_publish,
      "approved-count": cmd_approved_count, "news": cmd_news, "zip-site": cmd_zip_site,
-     "check-access": cmd_check_access, "update": cmd_update, "golden": cmd_golden,
+     "check-access": cmd_check_access, "update": cmd_update, "golden": cmd_golden, "ai": cmd_ai,
      **{n: cmd_auto for n in ("auto-check", "auto-install", "auto-uninstall", "auto-status", "auto-pause",
                               "auto-resume", "auto-show-plist", "auto-kick-dry", "auto-kick-upload")},
      **{n: cmd_health for n in ("health", "health-install", "health-uninstall", "health-status")}}[args.cmd](args, settings)
