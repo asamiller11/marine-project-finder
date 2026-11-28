@@ -516,8 +516,10 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             apply_assessment(rec, r, scoring, tiers_conf)
             ai_sort.apply_saved(rec, r, sort_answers, tiers_conf)
             ai_summary.apply_saved(rec, r, summary_answers)
-            if r.get("language") == "fr" and (tr_answers.get(r["key"]) or {}).get("answer", {}).get("quotes"):
-                rec["quotes_en"] = tr_answers[r["key"]]["answer"]["quotes"]   # short quotes only, never the full text
+            tr_hit = tr_answers.get(r["key"]) or {}
+            if r.get("language") == "fr" and tr_hit.get("answer", {}).get("quotes") \
+                    and tr_hit.get("hash") == _ai.text_hash(ai_sort.notice_text(r)):
+                rec["quotes_en"] = tr_hit["answer"]["quotes"]   # short quotes only, never the full text
             records[r["key"]] = rec
     # "All marine mitigation work" is the best fit for any kind of habitat work (owner, 2026-11-27): its score is
     # the higher of the general score and every buyer-profile score that lists the project, and its tier is the

@@ -55,6 +55,11 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["summary
                                    "properties": {f: _FACT for f in FACTS}}}}
 
 
+def safe_text(t: str) -> bool:
+    """The same wording rules as the summaries: no hype, never 'mitigation is required'."""
+    return bool(t) and not HYPE.search(t) and not REQUIRED_WORDS.search(t)
+
+
 def check_facts(facts: dict, text: str) -> dict:
     """Keep a fact only when its source words are found in the notice (same check as the quotes)."""
     out = {}
@@ -64,8 +69,12 @@ def check_facts(facts: dict, text: str) -> dict:
         source = (item.get("source") or "").strip()
         if not value or value.lower() == "not stated" or not source:
             continue
-        if verify_quotes([source], text)[0]:
-            out[f] = {"value": value, "source": source[:300]}
+        if not verify_quotes([source], text)[0] or not safe_text(value):
+            continue
+        # Every number in the value must be in the checked source words, so the value cannot add facts.
+        if not set(re.findall(r"\d+", value)) <= set(re.findall(r"\d+", source)):
+            continue
+        out[f] = {"value": value, "source": source[:300]}
     return out
 
 HYPE = re.compile(r"\b(exciting|game[- ]chang\w*|unprecedented|huge|massive|incredible|amazing|groundbreaking|"
@@ -136,5 +145,6 @@ def apply_saved(rec: dict, row: dict, answers: dict) -> None:
     if hit.get("hash") != ai.text_hash(notice_text(row)):
         return
     rec.update(summary=hit["answer"]["summary"], summary_note="ai")
-    if hit["answer"].get("facts"):
-        rec["ai_facts"] = hit["answer"]["facts"]
+    facts = check_facts(hit["answer"].get("facts") or {}, notice_text(row))   # today's checks, not the old ones
+    if facts:
+        rec["ai_facts"] = facts

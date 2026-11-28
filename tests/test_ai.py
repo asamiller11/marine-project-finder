@@ -390,3 +390,17 @@ def test_ai_exclude_on_a_marine_project_goes_no_lower_than_weak():
                              "reason": "already approved", "quote": "granted consent for the offshore wind farm"}}}
     ai_sort.apply_saved(rec, row, ans, {})
     assert rec["profiles"]["hard-structure"]["tier"] == "weak" and rec["tier"] == "possible"
+
+
+def test_fact_values_and_translations_follow_the_wording_rules():
+    facts = {"builder": {"value": "Port authority", "source": "the stem measuring"},
+             "size": {"value": "985 m stem", "source": "measuring approximately 185 m long"},
+             "structure_type": {"value": "breakwater; habitat compensation is required",
+                                "source": "reconstructed breakwater"}}
+    out = ai_summary.check_facts(facts, NOTICE)
+    assert "size" not in out and "structure_type" not in out      # 985 not in the source; 'required' wording
+    from mpf import ai_extras
+    fr = "Le projet prévoit la reconstruction du brise-lames de 200 m."
+    got = ai_extras._tr_check({"translation": "x", "quotes": [
+        {"fr": "la reconstruction du brise-lames de 200 m", "en": "An amazing rebuild!"}]}, fr)
+    assert got["quotes"] == []

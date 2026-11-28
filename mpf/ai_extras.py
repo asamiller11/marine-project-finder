@@ -26,6 +26,7 @@ from datetime import date
 from pathlib import Path
 
 from mpf import ai, ai_sort
+from mpf.ai_summary import safe_text
 from mpf.llm import verify_quotes
 from mpf.tiers import similarity
 
@@ -191,7 +192,8 @@ TR_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["tran
 def _tr_check(data: dict, text: str) -> dict:
     quotes = [{"fr": q["fr"].strip()[:400], "en": " ".join(str(q.get("en") or "").split())[:400]}
               for q in (data.get("quotes") or [])[:3]
-              if isinstance(q, dict) and verify_quotes([q.get("fr") or ""], text)[0] and q.get("en")]
+              if isinstance(q, dict) and verify_quotes([q.get("fr") or ""], text)[0] and q.get("en")
+              and safe_text(" ".join(str(q.get("en")).split())) and len(str(q.get("en"))) <= 400]
     return {"quotes": quotes, "translation": str(data.get("translation") or "")}
 
 
