@@ -14,6 +14,7 @@ from mpf.config import load_scoring
 from mpf.models import Item
 from mpf.profiles import EMPTY_NOTE, ProfileScorer, listed_in_profile
 from mpf.score import score_text
+from mpf.tiers import TIER_ORDER
 
 TIERS = {"strong_min": 60, "possible_min": 35, "weak_min": 20,
          "not_relevant_title_patterns": [r"\bquarr(y|ies)\b"]}
@@ -276,7 +277,7 @@ def test_project_page_lists_matching_profiles_and_keeps_source(tmp_path):
     assert "Matches because: Breakwater" in page and "Kelp and other seaweed" not in page
     assert '<p class="attr">Source: ' in page
     other = (tmp_path / "p" / "iaac-2.html").read_text(encoding="utf-8")
-    assert "On the list because it fits the profile: Hard-structure eco-engineering" in other
+    assert "Best fit: Hard-structure eco-engineering" in other
 
 
 def test_csv_has_a_column_per_profile(tmp_path):
@@ -303,3 +304,36 @@ def test_about_explains_profiles(tmp_path):
 def test_listing_summary_counts_every_listed_project():
     recs, _ = _records()
     assert site.listing_summary(list(recs.values())) == "2 on the general list"
+
+
+def test_all_habitat_work_never_shows_fewer_fits_than_a_profile():
+    # Owner, 2026-11-27: "All habitat work" had fewer projects showing than hard-structure, because Weak fits are
+    # hidden by default and a project the general score called Weak could be Possible under a profile.
+    rows = _items() + [
+        (Item(source="iaac", item_id="4", url="https://example.org/4", title="Harbour Revetment",
+              full_text="Installation of a rock revetment using armourstone along the harbour shoreline.",
+              country="CA"), 25),
+    ]
+    records, _ = site.build_public_records(_db(rows), {}, SETTINGS, TODAY)
+    recs = {r["id"]: r for r in records}
+    assert recs["iaac:4"]["profiles"]["hard-structure"]["tier"] in ("strong", "possible")
+    assert recs["iaac:4"]["tier"] == recs["iaac:4"]["profiles"]["hard-structure"]["tier"]
+    assert recs["iaac:4"]["score"] == recs["iaac:4"]["profiles"]["hard-structure"]["score"]
+    assert recs["iaac:4"]["general_score"] == 25 and "Best fit" in recs["iaac:4"]["tier_reason"]
+    for p in PROFILES:
+        in_p = [r for r in recs.values() if listed_in_profile(r, p)]
+        assert sum(1 for r in recs.values() if r["tier"] in ("strong", "possible")) >= \
+            sum(1 for r in in_p if r["profiles"][p]["tier"] in ("strong", "possible"))
+        for r in in_p:   # every profile's Strong/Possible project is at least as high on the full list
+            if r["profiles"][p]["tier"] in ("strong", "possible"):
+                assert TIER_ORDER.index(r["tier"]) <= TIER_ORDER.index(r["profiles"][p]["tier"])
+                assert r["score"] >= r["profiles"][p]["score"]   # the score agrees with the tier
+
+
+def test_freshwater_project_is_not_raised_by_a_profile_that_leaves_freshwater_out():
+    rows = [(Item(source="iaac", item_id="5", url="https://example.org/5", title="Lake Harbour Revetment",
+                  full_text="Installation of a rock revetment using armourstone along the lake shoreline of Lake Erie.",
+                  country="CA", province="Ontario"), 25)]
+    records, _ = site.build_public_records(_db(rows), {}, SETTINGS, TODAY)
+    r = {x["id"]: x for x in records}.get("iaac:5")
+    assert r is None or (r["freshwater"] and r["score"] == 25 and "Best fit: Hard-structure" not in r["tier_reason"])

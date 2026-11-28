@@ -499,21 +499,39 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             add_research(rec, research_projects.get(r["key"]), research_orgs)
             apply_winnability(rec, r, scoring, tiers_conf, today)
             records[r["key"]] = rec
-    # "Probably not relevant" is never on the general list. Such a project is kept only when a buyer
-    # profile lists it at Possible or better; it then appears under that profile only.
+    # "All marine mitigation work" is the best fit for any kind of habitat work (owner, 2026-11-27): its score is
+    # the higher of the general score and every buyer-profile score that lists the project, and its tier is the
+    # best of their tiers. So the score, tier and order agree, and no profile ever shows more than the full list.
+    # "Probably not relevant" projects that no profile lists stay off the site.
     possible_min = int(tiers_conf.get("possible_min", 35))
-    for key in [k for k, rec in records.items() if rec["tier"] == "notrel"]:
-        fits = [p for p in records[key]["profiles"] if listed_in_profile(records[key], p, possible_min)]
-        if fits:
-            # "All marine mitigation work" is the full list: a project any profile lists is on it too, at its best profile tier.
-            rec = records[key]
-            best = min((rec["profiles"][p]["tier"] for p in fits), key=TIER_ORDER.index)
-            label = (scoring.get("profiles") or {}).get(fits[0], {}).get("label", fits[0])
-            rec.update(tier=best, tier_label=TIER_LABELS[best], listed_via=label,
-                       tier_reason=f"On the list because it fits the profile: {label}")
+    labels = {k: p.get("label", k) for k, p in (scoring.get("profiles") or {}).items()}
+    no_fresh = {k for k, p in (scoring.get("profiles") or {}).items() if p.get("exclude_freshwater")}
+    for key in list(records):
+        rec = records[key]
+        if rec["tier"] not in PUBLISHED_TIERS + ("notrel",):
             continue
-        del records[key]
-        skipped["not_relevant"] += 1
+        # A profile that leaves out freshwater work never raises a freshwater project.
+        fits = [p for p in rec["profiles"] if rec["profiles"][p].get("tier") in PUBLISHED_TIERS
+                and listed_in_profile(rec, p, possible_min) and not (rec.get("freshwater") and p in no_fresh)]
+        if not fits:
+            if rec["tier"] == "notrel":
+                del records[key]
+                skipped["not_relevant"] += 1
+            continue
+        best = min(fits, key=lambda p: (TIER_ORDER.index(rec["profiles"][p]["tier"]), -rec["profiles"][p]["score"]))
+        pb = rec["profiles"][best]
+        tier_up = rec["tier"] == "notrel" or TIER_ORDER.index(pb["tier"]) < TIER_ORDER.index(rec["tier"])
+        top = max(rec["profiles"][p]["score"] for p in fits)
+        score_up = top > rec["score"]
+        if not (tier_up or score_up):
+            continue
+        label = labels.get(best, best)
+        rec.update(listed_via=label, general_score=rec["score"], general_tier=rec["tier"],
+                   tier_reason=f"Best fit: {label} (score {int(top)}). General score {int(rec['score'])}.")
+        if score_up:
+            rec["score"] = top
+        if tier_up:
+            rec.update(tier=pb["tier"], tier_label=TIER_LABELS[pb["tier"]])
     for loser, winner in losers.items():
         if winner not in records:
             continue
