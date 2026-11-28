@@ -114,3 +114,27 @@ def test_golden_file_is_well_formed():
 def test_golden_baseline_matches_known_ratings():
     base = golden.load_baseline(golden.ROOT / "review/golden_baseline.json")
     assert base and all(v in golden.RATINGS for v in base.values() if isinstance(v, str))
+
+
+def test_survey_cap_reads_the_first_paragraph_not_the_whole_notice():
+    """Owner, 2026-11-28: survey wording counts in the title or the first paragraph (500 characters at most)."""
+    from mpf import assess
+    conf = {"survey_title": r"\b(geophysical|geotechnical|site investigations?|surveys?)\b",
+            "survey_title_structure": r"\b(breakwater|wharf|construction)\b"}
+    lead_survey = {"title": "Bunbury Offshore Wind Project",
+                   "full_text": "Bunbury Offshore Wind Project. Geophysical and geotechnical site investigations are "
+                                "required.\nLater the wind farm construction will need consent."}
+    assert ("weak", "surveys or test drilling only, nothing built yet") in assess.caps(lead_survey, set(), conf)
+    later = {"title": "Harbour works", "full_text": "Harbour works\nDredging of the inner harbour.\n" + "x " * 400
+             + "A geophysical survey was done in 2019."}
+    assert not assess.caps(later, set(), conf)
+    built = {"title": "Geotechnical survey and breakwater", "full_text": ""}
+    assert not assess.caps(built, set(), conf)
+
+
+def test_additional_berths_plural_is_a_floor():
+    import re
+    from mpf.config import load_scoring
+    pat = load_scoring()["assessment"]["floors"]["new_berth"]
+    assert re.search(pat, "construction of a new marine lift and additional berths", re.I)
+    assert re.search(pat, "an additional berth", re.I)

@@ -130,7 +130,7 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
     rows = []
     for c in (data.get("candidates") or [])[: int(sc["max_candidates"])]:
         url = _norm(str(c.get("source_url") or ""))
-        if not url or url not in found:
+        if not url or url not in found or not url.lower().startswith(("https://", "http://")):
             res["dropped_no_source"] += 1
             continue
         rows.append({"found": today.isoformat(), **{k: str(c.get(k) or "")[:300] for k in FIELDS[1:-1]},
@@ -179,5 +179,5 @@ def _append(path: Path, rows: list[dict]) -> int:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         for r in old + new:
-            w.writerow({k: r.get(k, "") for k in FIELDS})
+            w.writerow({k: ai.safe_cell(r.get(k, "")) for k in FIELDS})
     return len(new)

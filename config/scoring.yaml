@@ -674,7 +674,9 @@ assessment:
   st_lawrence_upstream:
     provinces: [Quebec, Québec, QC]
     pattern: '\b(Sorel|Tracy|Contrec(oe|œ)ur|Varennes|Boucherville|Longueuil|Montr[ée]al|Valleyfield|Salaberry|Beauharnois|Berthier\w*|Lanoraie|Lavaltrie|Repentigny|Ch[âa]teauguay|Vaudreuil|Lac Saint-Louis|Lac Saint-Fran[çc]ois|Voie maritime|Seaway|Côte-Sainte-Catherine|Sainte-Catherine)\b'
-  # Survey-only notices: the title names surveys, sampling or test drilling and no structure. At most Weak.
+  # Survey-only notices: the title or the notice's first paragraph (at most survey_lead_chars) names surveys,
+  # sampling or test drilling and no structure. At most Weak. (owner, 2026-11-28: not the title only, not the whole text)
+  survey_lead_chars: 500
   survey_title: '\b(geophysical|geotechnical|site investigations?|surveys?|sampling|samples?|borings?|boreholes?|test (drilling|pits?)|investigations?|levés?|forages?|échantillonnage)\b'
   survey_title_structure: '\b(breakwater|wharf|wharves|pier|quay|berth|seawall|revetment|jetty|bulkhead|dock|causeway|reclamation|construction|rebuild|replacement|repair|extension|expansion)\b'
   # Approval after the fact for works mostly built. At most Possible.
@@ -692,4 +694,4 @@ assessment:
     wind: [wind_farm, wind_fixed]
     wind_support: [wind_fixed, scour_protection]
     structures: [breakwater_jetty, armour_riprap]
-    new_berth: '\bnew (quay|quays|berth|berths|wharf|wharves|ferry berth)\b|\b(second|additional) berth\b|\bconstruction of (a |an |the )?(new )?(quay|berth|wharf)\b|\bnouveau quai\b|\bnouveaux quais\b'
+    new_berth: '\bnew (quay|quays|berth|berths|wharf|wharves|ferry berth)\b|\b(second|additional) berths?\b|\bconstruction of (a |an |the )?(new )?(quay|berth|wharf)\b|\bnouveau quai\b|\bnouveaux quais\b'

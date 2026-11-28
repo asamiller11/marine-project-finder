@@ -276,3 +276,10 @@ def test_review_disagreements_csv_has_the_owner_columns():
         header = next(csv.reader(f))
     assert header[:5] == ["key", "title", "rules_said", "ai_said", "now"]
     assert header[-1] == "your_call"
+
+
+def test_csv_cells_never_start_a_formula():
+    assert ai.safe_cell("=HYPERLINK(\"x\")") == "'=HYPERLINK(\"x\")"
+    assert ai.safe_cell("-5 m") == "'-5 m"
+    assert ai.safe_cell("Breakwater 185 m") == "Breakwater 185 m"
+    assert ai.safe_cell(None) == ""

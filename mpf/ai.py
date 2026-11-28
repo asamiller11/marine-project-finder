@@ -197,6 +197,12 @@ def _load(path: Path) -> dict:
         return {}
 
 
+def safe_cell(value) -> str:
+    """A CSV cell that a spreadsheet will not run as a formula (text from notices, the model or the web)."""
+    v = "" if value is None else str(value)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
 # ---------------------------------------------------------------------------
 # The answer cache
 

@@ -5,7 +5,8 @@ In order, for the general score and every buyer profile:
    St. Lawrence above its tidal limit (Trois-Rivieres) fail, and the project is not listed at all. Notices that never
    name a marine setting are held under the list by the keyword score (caps.no_marine_context_max). Distance from shore does not matter (offshore wind counts).
 2. Caps, from wording that means little hard structure, or a design already set:
-   - survey only (the title names surveys, sampling or test drilling and no structure): at most Weak;
+   - survey only (the title or the first paragraph, at most 500 characters, names surveys, sampling or test
+     drilling and no structure): at most Weak;
    - retroactive approval of works already built: at most Possible;
    - cables only, with rock "only if the cables cannot be buried": at most Possible;
    - a change to an already approved project (variation, amendment): at most Possible.
@@ -50,13 +51,23 @@ def marine_gate(row: dict, scoring: dict) -> str | None:
     return None
 
 
+def lead(text: str, title: str = "", limit: int = 500) -> str:
+    """The notice's first paragraph after any repeated title, at most `limit` characters (owner, 2026-11-28)."""
+    t = (text or "").lstrip()
+    if title and t.lower().startswith(title.strip().lower()):
+        t = t[len(title.strip()):].lstrip(" .:\n\r\t")
+    para = re.split(r"\n", t, maxsplit=1)[0]
+    return para[:limit]
+
+
 def caps(row: dict, hs_groups: set, conf: dict) -> list[tuple[str, str]]:
     """[(cap tier, reason)] from the notice wording."""
     title = row.get("title") or ""
     text = row.get("full_text") or ""
     out = []
     st, ss = _rx(conf, "survey_title"), _rx(conf, "survey_title_structure")
-    if st and st.search(title) and not (ss and ss.search(title)):
+    head = f"{title} {lead(text, title, int(conf.get('survey_lead_chars', 500)))}"
+    if st and st.search(head) and not (ss and ss.search(head)):
         out.append(("weak", "surveys or test drilling only, nothing built yet"))
     r = _rx(conf, "retroactive")
     if r and r.search(text):

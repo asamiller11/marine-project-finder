@@ -211,6 +211,7 @@ def write_disagreements(records: list[dict], path: Path) -> int:
         for r in rows:
             a = r["ai"]
             now = ((r.get("profiles") or {}).get(PROFILE) or {}).get("tier", r.get("tier"))
-            w.writerow([r["id"], r.get("title"), a.get("rule_tier"), a.get("rating"), now, a.get("reason"),
-                        a.get("quote"), a.get("structure_type"), a.get("size"), a.get("stage"), ""])
+            w.writerow([ai.safe_cell(v) for v in (
+                r["id"], r.get("title"), a.get("rule_tier"), a.get("rating"), now, a.get("reason"),
+                a.get("quote"), a.get("structure_type"), a.get("size"), a.get("stage"), "")])
     return len(rows)
