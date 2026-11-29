@@ -69,6 +69,26 @@ def actual_rating(rec: dict | None, profile: str, scoring: dict) -> str:
     return t if t in RATINGS else "exclude"
 
 
+TEST_NOTICES = ROOT / "review" / "golden_test_notices.yaml"
+
+
+def add_test_notices(conn, path: Path = TEST_NOTICES) -> int:
+    """Add the made-up test notices (review/golden_test_notices.yaml) to the in-memory copy only."""
+    import yaml
+    if not path.exists():
+        return 0
+    items = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    for it in items:
+        conn.execute(
+            "INSERT OR REPLACE INTO items (key, source, item_id, url, title, language, country, province, water_body,"
+            " full_text, status_raw, is_test_set, extra, first_seen, last_seen, raw_path)"
+            " VALUES (?, 'test_notice', ?, ?, ?, 'en', ?, ?, 'unknown', ?, ?, 0, '{}', ?, ?, '')",
+            (it["key"], it["key"], "https://example.org/mitimark-test-notice/" + it["key"].split(":", 1)[1], it["title"], it.get("country", "US"), it.get("province", "unknown"),
+             f"{it['title']}\n{it['text']}", it.get("status_raw", ""), date.today().isoformat(),
+             date.today().isoformat()))
+    return len(items)
+
+
 def build_records(settings: dict, db_path: Path | None = None) -> list[dict]:
     """Rescore an in-memory copy of the database with the current rules and build the public records."""
     from mpf import cli, review, site
@@ -77,6 +97,8 @@ def build_records(settings: dict, db_path: Path | None = None) -> list[dict]:
     src.backup(conn)
     src.close()
     conn.row_factory = sqlite3.Row
+    if add_test_notices(conn) and isinstance(settings.get("sources"), dict):
+        settings = {**settings, "sources": {**settings["sources"], "test_notice": {"enabled": True}}}
     cli.score_all(conn, settings)
     records, _ = site.build_public_records(conn, review.read_review(cli._review_path(settings)), settings,
                                            cli.today(), previous=site.load_previous(ROOT / "site"))

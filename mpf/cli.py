@@ -500,7 +500,8 @@ def cmd_ai(args, settings):
         print(f"Web search: {res['candidates']} new candidates in review/candidates_to_review.csv"
               f" ({res['searches']} searches, model {res['model'] or 'none'}; {res['dropped_no_source']} dropped "
               f"for a missing or unseen source link). {res['note']}".strip())
-        print("\n".join(ai.Ledger(ai.data_dir_of(settings), conf).summary_lines()))
+        print(f"Web search cost this run: ${res.get('usd', 0.0):.4f}.")
+        print(ai.Ledger(ai.data_dir_of(settings), conf).summary_lines()[-1])
         return 0
     for w in ai.key_warnings(conf):
         print(w)

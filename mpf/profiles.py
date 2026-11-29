@@ -240,7 +240,14 @@ def is_freshwater(row: dict, conf: dict | None) -> bool:
         return False
     text = row.get("full_text") or ""
     clean = re.sub(conf.get("ignore") or r"(?!x)x", " ", text)
-    lake = re.search(conf["lake"], text)
+    if conf.get("great_lakes") and re.search(conf["great_lakes"], text) \
+            and not re.search(conf.get("strict_salt") or r"(?!x)x", clean):
+        return True
+    if conf.get("upper_hudson") and re.search(r"\bHudson\b", text) and re.search(conf["upper_hudson"], text) \
+            and not re.search(r"(?i)\b(downstream|below|south) of the Federal Dam", text):
+        return True
+    lake_text = re.sub(conf["tidal_lakes"], " ", text) if conf.get("tidal_lakes") else text
+    lake = re.search(conf["lake"], lake_text)
     if lake and not re.search(conf["salt"], clean):
         return True
     exceptions = conf.get("inland_salt_exceptions")

@@ -39,7 +39,8 @@ words of the notice that state it, copied exactly, at least 8 characters). If th
 "not stated" as the value and an empty source. Do not work facts out from other facts.
 - builder: the company, agency or person proposing or building the project.
 - structure_type: the main marine structure, for example "rubble mound breakwater" or "monopile foundations".
-- size: the size of the marine works (length, area, rock tonnage, number of piles). Ignore tank or fuel volumes.
+- size: the size of the marine works only (wall or breakwater length, area of fill or dredging, rock tonnage,
+  number of piles). Never a pipeline, road, rail, power line, path or trail length, and never tank or fuel volumes.
 - comment_deadline: the date public comments close, as a date.
 - decision_date: the date a decision was made or is due, as a date.
 """
@@ -60,6 +61,13 @@ def safe_text(t: str) -> bool:
     return bool(t) and not HYPE.search(t) and not REQUIRED_WORDS.search(t)
 
 
+# A size fact must be the size of the marine works (owner, 2026-11-29): never a pipeline, road or other land
+# works length (Vancouver Airport fuel delivery gave "15 kilometre pipeline"), and never a tank or fuel volume.
+NOT_MARINE_SIZE = re.compile(r"\b(pipe ?lines?|pipes?|roads?|highways?|rail\w*|transmission lines?|power lines?|"
+                             r"trails?|paths?|cycleways?|tunnels?|tanks?|storage|fuel|buildings?|parking|"
+                             r"transmission|overhead lines?)\b", re.I)
+
+
 def check_facts(facts: dict, text: str) -> dict:
     """Keep a fact only when its source words are found in the notice (same check as the quotes)."""
     out = {}
@@ -71,8 +79,10 @@ def check_facts(facts: dict, text: str) -> dict:
             continue
         if not verify_quotes([source], text)[0] or not safe_text(value):
             continue
+        if f == "size" and (NOT_MARINE_SIZE.search(value) or NOT_MARINE_SIZE.search(source)):
+            continue
         # Every number in the value must be in the checked source words, so the value cannot add facts.
-        if not set(re.findall(r"\d+", value)) <= set(re.findall(r"\d+", source)):
+        if not set(re.findall(r"[0-9]+", value)) <= set(re.findall(r"[0-9]+", source)):
             continue
         out[f] = {"value": value, "source": source[:300]}
     return out

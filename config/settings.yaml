@@ -316,8 +316,8 @@ ai:
   prices_per_mtok:              # dollars per million tokens [in, out]; prompts over 100K tokens cost more
     claude-haiku-5-5: [0.10, 0.50]
     claude-sonnet-5-5: [2.0, 10.0]
-  self_audit:                   # Step 5: `python -m mpf ai audit --go`; weekly only when enabled (owner OK needed)
-    enabled: false
+  self_audit:                   # Step 5: `python -m mpf ai audit --go`; weekly (owner OK, 2026-11-29)
+    enabled: true
     sample: 20
   dupes:                        # Step 5: `python -m mpf ai dupes --go`; pairs below the rules' 0.8 title match
     min_similarity: 0.55

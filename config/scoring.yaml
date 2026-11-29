@@ -44,6 +44,11 @@ marine_context:
   - '(?#fr)\bmarins?\b|\bmer\b|\bocéan'
   - '(?#fr)\bhavre\b|\bportuaire|\bquai'
   - '(?#fr)\bestuaire|\blittoral|\bcôti(er|ère)|\bbaie\b|\bgolfe\b|\bfleuve\b'
+  # US Gulf and the tidal Hudson (owner, 2026-11-29): bayous, brackish water, the Hudson River (tidal up to the
+  # Federal Dam at Troy; above it is freshwater, see freshwater.upper_hudson), New York harbor waters, tidal Gulf lakes.
+  - '\bbayous?\b|\bbrackish\b'
+  - '\bHudson River\b|\bHudson estuary\b|\bNew York (Harbor|Harbour|Bay)\b|\bKill Van Kull\b|\bArthur Kill\b|\bEast River\b|\bHarlem River\b'
+  - '\bLake (Pontchartrain|Borgne|Maurepas|Salvador)\b|\b(Calcasieu|Sabine) Lake\b'
 
 project_types:
   port_terminal:
@@ -100,6 +105,7 @@ project_types:
       # Not plain "armour stone": quarries that produce it are not marine works.
       - '\brevetment|\briprap|\brip rap|\barmou?r ?stone (protection|placement|revetment)'
       - '\bshoreline protection|\bshore protection|\berosion protection|\bcoastal (protection|defen[cs]e|engineering)'
+      - '\b(storm )?surge barriers?\b|\bsector gates?\b|\bfloodwalls?\b|\bflood walls?\b|\btide gates?\b'
       - '\b(river|stream)?bank (protection|stabili[sz]ation)|\bprotect(ing)? the (river|stream)?bank|\bshoreline stabili[sz]ation|\bstabili[sz]ing .{0,40}shoreline'
       - '(?#fr)\benrochement|\bperré\b|\bmur de soutènement|\bprotection (des berges|du littoral|côtière|contre l.érosion)'
       - '(?#fr)\bstabilisation (des berges|de la berge|de la rive|du littoral|du talus)|\brecharge(ment)? de (la )?plage'
@@ -377,6 +383,14 @@ freshwater:
   ignore: '(?i)fisheries and oceans( canada)?|pêches et océans( canada)?'
   inland_regions: [Ontario, Manitoba, Saskatchewan, Alberta]
   inland_salt_exceptions: '(?i)hudson bay|james bay|churchill'
+  # Tidal, brackish Gulf lakes are not freshwater lakes (owner, 2026-11-29).
+  tidal_lakes: '\bLake (Pontchartrain|Borgne|Maurepas|Salvador)\b|\b(Calcasieu|Sabine) Lake\b|\bLake Calcasieu\b'
+  # The Great Lakes and Lake Champlain are freshwater even when the notice says "marine" (marina, marine
+  # contractor), unless it also names tidal or sea water.
+  great_lakes: '\bGreat Lakes\b|\bLake (Superior|Michigan|Huron|Erie|Ontario|Champlain|St\.? Clair)\b'
+  strict_salt: '(?i)\b(tidal|intertidal|subtidal|estuar\w*|saltwater|salt water|seawater|brackish|ocean|atlantic|pacific|gulf of (mexico|america|st\.? lawrence))\b'
+  # The Hudson is tidal up to the Federal Dam at Troy (owner, 2026-11-29). Above it (or named non-tidal): freshwater.
+  upper_hudson: '(?i)\b(upper Hudson|Fort Edward|Hudson Falls|Glens Falls|Schuylerville|Stillwater|Mechanicville|Champlain Canal|Mohawk River|(upstream|above|north) of the Federal Dam|non-?tidal)\b'
 
 # MAINTENANCE DREDGING. A notice that only re-dredges an existing berth or channel (no new structure),
 # under this volume and with no clear habitat words, is kept at Weak (34).
@@ -679,6 +693,20 @@ assessment:
   survey_lead_chars: 500
   survey_title: '\b(geophysical|geotechnical|site investigations?|surveys?|sampling|samples?|borings?|boreholes?|test (drilling|pits?)|investigations?|levés?|forages?|échantillonnage)\b'
   survey_title_structure: '\b(breakwater|wharf|wharves|pier|quay|berth|seawall|revetment|jetty|bulkhead|dock|causeway|reclamation|construction|rebuild|replacement|repair|extension|expansion)\b'
+  # A repair, rebuild in kind or same-size replacement: at most Possible, even if the AI says Strong (owner,
+  # 2026-11-29). Read in the title and first paragraph; not when they say the structure gets bigger.
+  repair_head: '\b(repair\w*|rehabilitat\w*|reconstruct\w*|rebuild\w*|re-?built|replac\w*|refurbish\w*|réfection|réparation|remplacement|reconstruction)\b'
+  in_kind: '\bin[- ]kind\b|\blike[- ]for[- ]like\b|\bsame (size|footprint|dimensions|alignment|height)\b|\bsimilar dimensions\b|\b(within|on) the (approximate |existing |same )*footprint\b|\bexisting footprint\b'
+  # Words that mean the structure really gets bigger; "the new wharf" alone does not, when the notice says in kind.
+  enlarge_size: '\b(expan\w*|extension|extend\w*|enlarg\w*|larger|longer|wider|widen\w*|higher|rais(e|es|ed|ing)|additional|increase\w*|agrandissement|prolongement|élargissement)\b'
+  enlarge_head: '\b(expan\w*|extension|extend\w*|enlarg\w*|larger|longer|wider|widen\w*|higher|rais(e|es|ed|ing)|additional|increase\w*|new (berths?|quays?|wharf|wharves|breakwaters?|terminal|piers?)|agrandissement|prolongement|élargissement)\b'
+  # Soft habitat work only (marsh creation, a wetland mitigation bank) with no hard structure: at most Possible;
+  # inland (no tidal or sea words): at most Weak. Saying "mitigation" never makes it Strong (owner, 2026-11-29).
+  soft_habitat: '\bmarsh creation\b|\bcreate [\w ,]{0,40}marsh\b|\bwetland (creation|restoration|enhancement)\b|\bmitigation bank\b|\bmitigation credits?\b|\bsediment diversion\b|\bbeneficial use of dredged'
+  soft_habitat_salt: '\b(tidal|intertidal|subtidal|salt ?marsh|brackish|estuar\w*|gulf of (mexico|america)|sea|ocean|seabed|open water)\b'
+  soft_habitat_inland: '\b(bottomland|hardwoods?|forested wetlands?|farmland|agricultural|upland|pine (savanna|flatwoods)|prairie|cypress[- ]tupelo|sheet flow)\b'
+  # Living shorelines, oyster reefs, sills, levees and breakwaters are structure: no soft-habitat cap (owner, 2026-11-29).
+  soft_habitat_except: '\bliving shorelines?\b|\b(oyster|shellfish) reefs?\b|\breef balls?\b|\bsills?\b|\blevees?\b|\bbreakwaters?\b|\brevetments?\b|\bseawalls?\b|\bsurge barriers?\b'
   # Approval after the fact for works mostly built. At most Possible.
   retroactive: '\bafter-the-fact\b|\bafter the fact\b|\bretroactive\w*\b|\bas-built\b|\bunpermitted\b|\bwithout (a |the required )?(coastal development )?permits?\b'
   # Cables only, with rock only where they cannot be buried (no breakwater, wharf, wind foundations etc.). At most Possible.
@@ -695,3 +723,8 @@ assessment:
     wind_support: [wind_fixed, scour_protection]
     structures: [breakwater_jetty, armour_riprap]
     new_berth: '\bnew (quay|quays|berth|berths|wharf|wharves|ferry berth)\b|\b(second|additional) berths?\b|\bconstruction of (a |an |the )?(new )?(quay|berth|wharf)\b|\bnouveau quai\b|\bnouveaux quais\b'
+
+# The owner's own hard-structure rating for a project, used last (after the rules and the AI check).
+# Only for decisions the owner made by name (2026-11-29).
+owner_ratings:
+  "au_epbc:2026-10673": possible     # Gold Coast Oceanway: owner's label is Possible (AI said Weak)

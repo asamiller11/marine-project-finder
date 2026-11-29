@@ -515,6 +515,7 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             apply_winnability(rec, wr, scoring, tiers_conf, today)
             apply_assessment(rec, r, scoring, tiers_conf)
             ai_sort.apply_saved(rec, r, sort_answers, tiers_conf)
+            ai_sort.apply_owner_rating(rec, scoring.get("owner_ratings") or {}, tiers_conf)
             ai_summary.apply_saved(rec, r, summary_answers)
             tr_hit = tr_answers.get(r["key"]) or {}
             if r.get("language") == "fr" and tr_hit.get("answer", {}).get("quotes") \
@@ -748,7 +749,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .stage-badge{font-weight:500;color:var(--text);background:none;border:1px solid var(--line-strong)}
 .badge.score{display:inline;padding:0;background:none;color:var(--text);font-size:inherit;font-weight:700;white-space:normal}
 .badge.old{background:var(--tint);color:var(--text);font-weight:500;margin-left:8px}
-ul.facts{margin:.4rem 0 0;padding-left:1.2rem;font-size:.95rem}
+.ai-facts{margin:.6rem 0 0}.ai-facts ul{margin:.2rem 0 0;padding-left:1.2rem;font-size:.95rem}.quotes-en{margin:.6rem 0 0;padding-left:1.2rem;font-size:.95rem}
 .deadline{color:var(--coral-text);font-weight:700}
 .center{text-align:center;margin:28px 0 0}
 
@@ -2175,13 +2176,18 @@ def _summary_html(rec: dict) -> str:
         from mpf.ai_summary import FACT_LABELS
         items = "".join(f'<li><strong>{escape(FACT_LABELS[k])}:</strong> {escape(v["value"])}</li>'
                         for k, v in rec["ai_facts"].items() if k in FACT_LABELS)
-        facts = f'<ul class="facts">{items}</ul>' if items else ""
+        facts = (f'<div class="ai-facts"><p class="note">Key facts read by AI from the notice:</p><ul>{items}</ul></div>' if items else "")
     tr = ""
     if rec.get("quotes_en"):
         items = "".join(f'<li><q lang="fr">{escape(q["fr"])}</q> <span class="note">In English (AI translation):</span> '
                         f'<q>{escape(q["en"])}</q></li>' for q in rec["quotes_en"])
         tr = f'<ul class="quotes-en">{items}</ul>'
     return f'<p class="summary">{escape(rec["summary"])}{label}</p>{facts}{tr}'
+
+
+# Owner, 2026-11-29: a short "what we cover" note on the Projects and About pages.
+WHAT_WE_COVER = ("What we cover: work in the sea and tidal waters, including the tidal Hudson River up to the "
+                 "Federal Dam at Troy. Freshwater lakes and rivers, including the Great Lakes, are not listed.")
 
 
 def tier_descriptions(tiers: dict) -> dict:
@@ -2356,6 +2362,7 @@ def render_index(records: list[dict], site: dict, tiers: dict, updated: date, co
 <div class="results-bar">
 <div><p class="step js-only" hidden>Step 2</p><h2 id="results-h">Projects</h2><p id="result-count" aria-live="polite">{len(records)} projects listed.</p>
 <p class="meta next-line">Updated <time>{_date(updated)}</time>. {_next_update(site)}</p>
+<p class="meta cover-note">{escape(WHAT_WE_COVER)} <a href="about.html#coverage">Coverage</a></p>
 <p class="result-actions"><button type="button" class="linklike" id="show-weak" hidden>Also show weak fits</button>
 <button type="button" class="linklike" id="show-fresh" hidden>Include freshwater</button></p>
 <div class="active-filters" id="active-filters" aria-label="Filters in use" hidden></div></div>
@@ -3134,8 +3141,8 @@ it is still shown as a lead because design and purchasing may still be ahead, bu
 is still under review (see <a href="#winnability">How winnable a project is</a>). The site marks a project as under
 construction only when the notice says so or its works window has started; it cannot tell whether a tender has been
 issued, so treat "Approved, may not be built yet" as a prompt to check.</p>
-<p>Projects on lakes or rivers carry a "Freshwater" label. They are hidden from the hard-structure profile unless you
-tick "Include freshwater". Hydroelectric stations and dams, and maintenance dredging of an existing berth with no new
+<p>Projects on freshwater lakes and rivers (including the Great Lakes, and the Hudson above the Federal Dam at Troy)
+are not listed. Hydroelectric stations and dams, and maintenance dredging of an existing berth with no new
 structure, are not treated as marine habitat projects.</p>
 <h2 id="terms-used">Terms used in notices</h2>
 <ul>
@@ -3153,6 +3160,7 @@ separate "Project page we follow (not a notice)" section, with no comment deadli
 the public comment deadline list. No project watch source is in use at the moment.</p>
 
 <h2 id="coverage">Coverage</h2>
+<p class="cover-note">{escape(WHAT_WE_COVER)}</p>
 {f'<p><strong>{escape(bn)}</strong></p>' if bn else ''}
 <p>"Covered" means a source for that place is read automatically. "Partial" means only some sources are
 read, and they are named. "Coming soon" means no source is read yet, and no listings are shown for it.</p>

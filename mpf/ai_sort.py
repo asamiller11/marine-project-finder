@@ -168,6 +168,19 @@ def _band(score: int, tier: str, tiers_conf: dict) -> int:
     return min(max(score, lo), hi)
 
 
+def apply_owner_rating(rec: dict, owner_ratings: dict, tiers_conf: dict) -> None:
+    """The owner's own rating for a project (scoring.yaml owner_ratings) is used last, over the rules and the AI."""
+    t = (owner_ratings or {}).get(rec["id"])
+    p = (rec.get("profiles") or {}).get(PROFILE)
+    if not t or p is None or t not in TIER_LABELS:
+        return
+    if p.get("tier") != t:
+        p.update(tier=t, tier_label=TIER_LABELS[t], score=_band(int(p.get("score") or 0), t, tiers_conf),
+                 because=f"{p.get('because') or ''} (Owner's rating: {TIER_LABELS[t].split()[0]}.)".strip())
+    if rec.get("ai"):
+        rec["ai"]["owner_rating"] = t
+
+
 def apply_saved(rec: dict, row: dict, answers: dict, tiers_conf: dict) -> None:
     """Change rec in place from a saved, checked answer for the current notice text."""
     hit = answers.get(rec["id"])
@@ -197,6 +210,9 @@ def apply_saved(rec: dict, row: dict, answers: dict, tiers_conf: dict) -> None:
         "possible" if stage == "decided" or a.get("stage") == "approved" else None
     if cap and TIER_ORDER.index(new) < TIER_ORDER.index(cap):
         new = cap
+    rule_cap = (rec.get("assess") or {}).get("max_tier")   # repair in kind, survey only, soft habitat... (owner)
+    if rule_cap and TIER_ORDER.index(new) < TIER_ORDER.index(rule_cap):
+        new = rule_cap
     rec["ai"]["used"] = True
     if new == rule_tier:
         p["because"] = f"{p.get('because') or ''} (AI check agrees)".strip()

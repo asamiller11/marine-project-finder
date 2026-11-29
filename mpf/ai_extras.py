@@ -207,7 +207,7 @@ def translate_job(fr_rows: list[dict], settings) -> ai.Job:
     job = ai.Job(TR_TASK, TR_VERSION, _tr_check)
     for row in fr_rows:
         text = ai_sort.notice_text(row, int(conf.get("max_notice_chars", 40000)))
-        out_tokens = min(64000, int(len(text) / 2.5) + 1500)    # English runs a little longer than the French
+        out_tokens = min(64000, int(len(text) / 1.5) + 3000)    # English runs longer than the French; JSON adds escapes
         job.add(row["key"], text, {
             "model": conf["model"], "max_tokens": out_tokens,
             "system": [{"type": "text", "text": TR_SYSTEM, "cache_control": {"type": "ephemeral"}}],

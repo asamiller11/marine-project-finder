@@ -1,0 +1,103 @@
+# MADE-UP test notices for the golden set (owner, 2026-11-29). They are NOT real projects and never reach the
+# database or the site: `python -m mpf golden` adds them to its in-memory copy only. They test places the live
+# sources do not cover yet: the tidal Hudson (tidal up to the Federal Dam at Troy), New York harbor, the Gulf of
+# Mexico with its bays and bayous, plus freshwater cases that must stay off.
+- key: "test:hudson-yonkers-revetment"
+  title: "TEST NOTICE - Yonkers Waterfront Revetment and Living Shoreline, Hudson River"
+  country: US
+  province: New York
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes to construct a new 280 m stone revetment and a living shoreline along the Hudson River
+    waterfront in Yonkers, Westchester County. Work includes placement of approximately 9,000 cubic yards of
+    armour stone below the high tide line, oyster reef breakwater units seaward of the revetment, and planting of
+    intertidal marsh behind them. The Hudson River at this location is a tidal estuary.
+- key: "test:hudson-troy-bulkhead"
+  title: "TEST NOTICE - Replacement of the River Street Bulkhead, Troy, Hudson River"
+  country: US
+  province: New York
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The City proposes to replace 120 m of deteriorated steel sheet pile bulkhead on the Hudson River at River
+    Street, Troy, downstream of the Federal Dam. The new bulkhead will be built in kind, in the same location and to
+    the same size and height as the existing structure. Riprap scour protection will be replaced at the toe.
+- key: "test:hudson-fort-edward-bank"
+  title: "TEST NOTICE - Riverbank Stabilization at Fort Edward, Hudson River"
+  country: US
+  province: New York
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes to stabilize 200 m of eroding riverbank on the upper Hudson River at Fort Edward,
+    Washington County, with new riprap and a rock toe. The site is upstream of the Federal Dam at Troy, in a
+    non-tidal reach of the river.
+- key: "test:nyharbor-red-hook-wharf"
+  title: "TEST NOTICE - Red Hook Container Terminal Wharf Expansion, Upper New York Bay"
+  country: US
+  province: New York
+  status_raw: "Draft environmental impact statement, comments invited"
+  text: >-
+    The Port proposes to expand the container terminal at Red Hook, Brooklyn, with a new 400 m pile-supported wharf
+    extension into Upper New York Bay, new berths for larger vessels, a new rock armour revetment along the
+    extended shoreline and dredging of the berth area. The draft environmental impact statement is open for comment.
+- key: "test:gulf-corpus-oyster-breakwater"
+  title: "TEST NOTICE - Oyster Reef Breakwater and Living Shoreline, Corpus Christi Bay, Texas"
+  country: US
+  province: Texas
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes to construct 1,200 m of oyster reef breakwaters and a living shoreline along the
+    eroding shore of Corpus Christi Bay, Nueces County, on the Gulf of Mexico coast. The breakwaters will be
+    built of reef balls and limestone rock placed in the bay, with marsh planting behind them.
+- key: "test:gulf-lake-charles-surge-barrier"
+  title: "TEST NOTICE - Calcasieu Ship Channel Storm Surge Barrier, Louisiana"
+  country: US
+  province: Louisiana
+  status_raw: "Draft environmental impact statement, comments invited"
+  text: >-
+    The draft study proposes a storm surge barrier across the Calcasieu Ship Channel south of Lake Charles,
+    Louisiana, with a navigable sector gate, concrete floodwalls and rock armour on the tie-in levees. The channel
+    connects Calcasieu Lake to the Gulf of Mexico and is tidal and brackish.
+- key: "test:gulf-bayou-bulkhead"
+  title: "TEST NOTICE - New Bulkhead and Dock on Bayou Lafourche at Port Fourchon, Louisiana"
+  country: US
+  province: Louisiana
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes a new 300 m steel bulkhead, a new pile-supported dock and dredging of a slip on Bayou
+    Lafourche at Port Fourchon, Lafourche Parish. Backfill will be placed behind the new bulkhead.
+- key: "test:gulf-pontchartrain-shoreline"
+  title: "TEST NOTICE - Lake Pontchartrain Shoreline Protection at Mandeville, Louisiana"
+  country: US
+  province: Louisiana
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes a new 600 m rock breakwater and shoreline protection along Lake Pontchartrain at
+    Mandeville, St. Tammany Parish, to reduce erosion from waves and storm surge.
+- key: "test:gulf-inland-mitigation-bank"
+  title: "TEST NOTICE - Bayou Bend Wetland Mitigation Bank, Tangipahoa Parish, Louisiana"
+  country: US
+  province: Louisiana
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The sponsor proposes a wetland mitigation bank on 400 hectares of former farmland in Tangipahoa Parish. Work
+    includes replanting bottomland hardwood forest, plugging drainage ditches and restoring sheet flow to
+    forested wetlands. Mitigation credits will be sold to offset wetland impacts in the service area. Compensatory
+    mitigation under Section 404 will be provided through the bank.
+- key: "test:gulf-barataria-marsh-creation"
+  title: "TEST NOTICE - Barataria Basin Marsh Creation with Dredged Sediment, Louisiana"
+  country: US
+  province: Louisiana
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The project will create 250 hectares of intertidal marsh in the Barataria Basin by pumping sediment dredged
+    from the Mississippi River through a temporary pipeline into open water, then planting marsh grasses. No
+    breakwater, rock or other hard structure is proposed. The marsh creation provides compensatory mitigation
+    for wetland losses.
+- key: "test:greatlakes-erie-marina"
+  title: "TEST NOTICE - Marina Breakwater Extension, Lake Erie, Ohio"
+  country: US
+  province: Ohio
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes to extend the marina breakwater by 150 m with armour stone on Lake Erie at Port
+    Clinton. The marine contractor will place rock from a barge. Fish habitat mitigation is proposed.

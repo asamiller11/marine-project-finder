@@ -109,6 +109,7 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
                   "messages": [{"role": "user", "content": text}]}
         try:
             message, spent = _call_with_resume(client, params, conf, ledger)
+            res["usd"] = round(spent, 4)
             used = (model, n)
             break
         except import_err as e:            # the model or tool version is not supported: try the next one (free)
@@ -123,10 +124,22 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
     res["model"], res["searches"] = used[0], int(ai.usage_dict(message.usage).get("web_search_requests", 0))
     found = {_norm(u) for u in _result_urls(message.content)}
     reply = "".join(getattr(b, "text", "") for b in message.content if getattr(b, "type", "") == "text")
+    try:   # kept privately so an empty result can be explained (owner, 2026-11-29); never on the site
+        last = ai.data_dir_of(settings) / "ai_search_last_reply.json"
+        last.parent.mkdir(parents=True, exist_ok=True)
+        last.write_text(json.dumps({"at": today.isoformat(), "stop_reason": getattr(message, "stop_reason", ""),
+                                    "result_urls": sorted(found), "reply": reply}, indent=1, ensure_ascii=False),
+                        encoding="utf-8")
+    except OSError:
+        pass
     try:
         data = parse_reply(reply)
     except (ValueError, json.JSONDecodeError):
         data = {}
+        res["note"] = (f"the reply could not be read as a list (stop reason {getattr(message, 'stop_reason', '')}); "
+                       "see data/ai_search_last_reply.json")
+    if data and not data.get("candidates"):
+        res["note"] = "the model found no new projects; see data/ai_search_last_reply.json"
     rows = []
     for c in (data.get("candidates") or [])[: int(sc["max_candidates"])]:
         url = _norm(str(c.get("source_url") or ""))

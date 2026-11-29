@@ -404,3 +404,18 @@ def test_fact_values_and_translations_follow_the_wording_rules():
     got = ai_extras._tr_check({"translation": "x", "quotes": [
         {"fr": "la reconstruction du brise-lames de 200 m", "en": "An amazing rebuild!"}]}, fr)
     assert got["quotes"] == []
+
+
+def test_size_fact_is_never_a_pipeline_or_path_length():
+    text = "Vancouver Airport Fuel Delivery. A new marine terminal and a 15 kilometre pipeline to YVR. The new jetty is 200 m long."
+    out = ai_summary.check_facts({"size": {"value": "15 kilometre pipeline", "source": "a 15 kilometre pipeline to YVR"}}, text)
+    assert "size" not in out
+    out = ai_summary.check_facts({"size": {"value": "200 m jetty", "source": "The new jetty is 200 m long"}}, text)
+    assert out["size"]["value"] == "200 m jetty"
+
+
+def test_size_fact_with_square_metres_is_kept():
+    text = "The aligning structure is up to 120 m long on 13-16 monopiles, with a 350 m² marshalling area."
+    out = ai_summary.check_facts({"size": {"value": "120 m structure on 13-16 monopiles; 350 m² area",
+                                           "source": "up to 120 m long on 13-16 monopiles, with a 350 m² marshalling area"}}, text)
+    assert "size" in out

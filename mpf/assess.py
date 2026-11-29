@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 
 from mpf.profiles import PROFILE_ONLY_SOURCES, PROFILE_TIERS, is_freshwater, profile_tier
-from mpf.tiers import TIER_LABELS, tier_for
+from mpf.tiers import TIER_LABELS, TIER_ORDER, tier_for
 
 CAP_SCORE = {"possible": lambda t: int(t.get("strong_min", 60)) - 1,
              "weak": lambda t: int(t.get("possible_min", 35)) - 1}
@@ -69,11 +69,25 @@ def caps(row: dict, hs_groups: set, conf: dict) -> list[tuple[str, str]]:
     head = f"{title} {lead(text, title, int(conf.get('survey_lead_chars', 500)))}"
     if st and st.search(head) and not (ss and ss.search(head)):
         out.append(("weak", "surveys or test drilling only, nothing built yet"))
+    rh, ik, en, es = (_rx(conf, k) for k in ("repair_head", "in_kind", "enlarge_head", "enlarge_size"))
+    in_kind = bool(ik and ik.search(f"{head} {text}"))
+    repair = bool(rh and rh.search(head))
+    if (in_kind and not (es and es.search(head))) or (repair and not (en and en.search(head))):
+        out.append(("possible", "a repair or rebuild in kind, not a bigger structure"))
+    sh = _rx(conf, "soft_habitat")
+    structural = set(conf.get("structural_groups") or [])
+    sx = _rx(conf, "soft_habitat_except")
+    affirmed = re.sub(r"(?i)\b(no|without|not|nor)\b[^.;]{0,60}", " ", f"{title} {text}")   # "No breakwater ..." is not one
+    if sh and sh.search(f"{title} {text}") and not (hs_groups & structural) and not (sx and sx.search(affirmed)):
+        salt, land = _rx(conf, "soft_habitat_salt"), _rx(conf, "soft_habitat_inland")
+        whole = f"{title} {text}"
+        inland = not (salt and salt.search(whole)) or bool(land and land.search(whole) and not (salt and salt.search(whole)))
+        out.append(("weak", "an inland wetland or mitigation bank, no hard structure") if inland else
+                   ("possible", "marsh or wetland work with no hard structure"))
     r = _rx(conf, "retroactive")
     if r and r.search(text):
         out.append(("possible", "approval after the fact for works mostly built"))
     cc = _rx(conf, "conditional_cable_rock")
-    structural = set(conf.get("structural_groups") or [])
     if cc and cc.search(text) and not (hs_groups & structural):
         out.append(("possible", "cables only; rock only where cables cannot be buried"))
     at, ap = _rx(conf, "amendment_title"), _rx(conf, "approved_before")
@@ -170,5 +184,8 @@ def apply_assessment(rec: dict, row: dict, scoring: dict, tiers_conf: dict) -> N
             notes += why
     if any("separate referral" in (p.get("because") or "") for p in rec["profiles"].values()):
         check.append("part of a bigger project: turbines or foundations are in a separate referral")
-    rec["assess"] = {"gate": None, "notes": list(dict.fromkeys(notes)), "needs_check": list(dict.fromkeys(check))}
+    cap_tiers = [t for t, _ in cap_list] + ([stage_cap] if stage_cap else [])
+    max_tier = max(cap_tiers, key=TIER_ORDER.index) if cap_tiers else None
+    rec["assess"] = {"gate": None, "notes": list(dict.fromkeys(notes)), "needs_check": list(dict.fromkeys(check)),
+                     "max_tier": max_tier}   # the AI check can never lift a project above this
     rec["needs_check"] = rec["assess"]["needs_check"]
