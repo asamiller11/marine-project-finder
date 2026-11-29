@@ -724,7 +724,9 @@ assessment:
     structures: [breakwater_jetty, armour_riprap]
     new_berth: '\bnew (quay|quays|berth|berths|wharf|wharves|ferry berth)\b|\b(second|additional) berths?\b|\bconstruction of (a |an |the )?(new )?(quay|berth|wharf)\b|\bnouveau quai\b|\bnouveaux quais\b'
 
-# The owner's own hard-structure rating for a project, used last (after the rules and the AI check).
-# Only for decisions the owner made by name (2026-11-29).
+# The owner's own rating for a project, used last (after the rules, the AI check and the full-list lift).
+# Only for decisions the owner made by name. A plain value is for the hard-structure view only; a mapping names
+# each view ("all" = the full "All habitat work" list).
 owner_ratings:
-  "au_epbc:2026-10673": possible     # Gold Coast Oceanway: owner's label is Possible (AI said Weak)
+  "au_epbc:2026-10673": {hard-structure: possible, all: possible}   # Gold Coast Oceanway (owner, 2026-11-29)
+  "bc_eao:5f7229183f4bc0002165e839": {hard-structure: strong, all: strong}   # GCT Deltaport Berth Four (owner, 2026-11-29): new 560 m berth, 44 ha reclaimed, under review

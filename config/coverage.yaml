@@ -47,6 +47,18 @@ sources:
     url: "https://www.fisheries.noaa.gov/national/marine-mammal-protection/incidental-take-authorizations-construction-activities"
     languages: [en]
     agency: "NOAA Fisheries (U.S. National Marine Fisheries Service)"
+  ny_dos:
+    name: "New York Department of State federal consistency public notices"
+    url: "https://dos.ny.gov/public-notices"
+    languages: [en]
+    agency: "New York State Department of State, Office of Planning, Development and Community Infrastructure"
+    quotes: false
+  la_coastal:
+    name: "Louisiana Office of Coastal Management public notices"
+    url: "https://www.dce.louisiana.gov/page/coastal-management-public-notices"
+    languages: [en]
+    agency: "Louisiana Department of Conservation and Energy, Office of Coastal Management"
+    quotes: false
   bc_eao:
     name: "BC Environmental Assessment Office project information (EPIC)"
     url: "https://projects.eao.gov.bc.ca/"

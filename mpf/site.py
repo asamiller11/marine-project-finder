@@ -555,6 +555,9 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             rec["score"] = top
         if tier_up:
             rec.update(tier=pb["tier"], tier_label=TIER_LABELS[pb["tier"]])
+    # The owner's own full-list rating comes last, after the lift (owner, 2026-11-29).
+    for rec in records.values():
+        ai_sort.apply_owner_rating_all(rec, scoring.get("owner_ratings") or {}, tiers_conf)
     for loser, winner in losers.items():
         if winner not in records:
             continue
@@ -2174,7 +2177,7 @@ def _summary_html(rec: dict) -> str:
     facts = ""
     if note == "ai" and rec.get("ai_facts"):
         from mpf.ai_summary import FACT_LABELS
-        items = "".join(f'<li><strong>{escape(FACT_LABELS[k])}:</strong> {escape(v["value"])}</li>'
+        items = "".join(f'<li><strong>{escape(v.get("label") or FACT_LABELS[k])}:</strong> {escape(v["value"])}</li>'
                         for k, v in rec["ai_facts"].items() if k in FACT_LABELS)
         facts = (f'<div class="ai-facts"><p class="note">Key facts read by AI from the notice:</p><ul>{items}</ul></div>' if items else "")
     tr = ""
@@ -2186,8 +2189,10 @@ def _summary_html(rec: dict) -> str:
 
 
 # Owner, 2026-11-29: a short "what we cover" note on the Projects and About pages.
-WHAT_WE_COVER = ("What we cover: work in the sea and tidal waters, including the tidal Hudson River up to the "
-                 "Federal Dam at Troy. Freshwater lakes and rivers, including the Great Lakes, are not listed.")
+# Softened until a New York, New Jersey or Gulf source is approved (owner, 2026-11-29). The Hudson and Gulf rules
+# stay ready in config/scoring.yaml.
+WHAT_WE_COVER = ("What we cover: work in the sea and tidal waters. Freshwater lakes and rivers, including the "
+                 "Great Lakes, are not listed. US coverage is limited today.")
 
 
 def tier_descriptions(tiers: dict) -> dict:
@@ -3141,8 +3146,7 @@ it is still shown as a lead because design and purchasing may still be ahead, bu
 is still under review (see <a href="#winnability">How winnable a project is</a>). The site marks a project as under
 construction only when the notice says so or its works window has started; it cannot tell whether a tender has been
 issued, so treat "Approved, may not be built yet" as a prompt to check.</p>
-<p>Projects on freshwater lakes and rivers (including the Great Lakes, and the Hudson above the Federal Dam at Troy)
-are not listed. Hydroelectric stations and dams, and maintenance dredging of an existing berth with no new
+<p>Projects on freshwater lakes and rivers (including the Great Lakes) are not listed. Hydroelectric stations and dams, and maintenance dredging of an existing berth with no new
 structure, are not treated as marine habitat projects.</p>
 <h2 id="terms-used">Terms used in notices</h2>
 <ul>

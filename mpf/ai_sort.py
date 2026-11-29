@@ -168,17 +168,37 @@ def _band(score: int, tier: str, tiers_conf: dict) -> int:
     return min(max(score, lo), hi)
 
 
+def owner_rating_for(owner_ratings: dict, key: str, view: str = PROFILE):
+    """The owner's rating of one project for one view. A plain value ("possible") is for the hard-structure view
+    only; a mapping can name each view: {hard-structure: possible, all: possible} ("all" is the full list)."""
+    t = (owner_ratings or {}).get(key)
+    if isinstance(t, dict):
+        t = t.get(view)
+    elif view != PROFILE:
+        t = None
+    return t if t in TIER_LABELS else None
+
+
 def apply_owner_rating(rec: dict, owner_ratings: dict, tiers_conf: dict) -> None:
-    """The owner's own rating for a project (scoring.yaml owner_ratings) is used last, over the rules and the AI."""
-    t = (owner_ratings or {}).get(rec["id"])
+    """The owner's own hard-structure rating (scoring.yaml owner_ratings) is used last, over the rules and the AI."""
+    t = owner_rating_for(owner_ratings, rec["id"], PROFILE)
     p = (rec.get("profiles") or {}).get(PROFILE)
-    if not t or p is None or t not in TIER_LABELS:
+    if not t or p is None:
         return
     if p.get("tier") != t:
         p.update(tier=t, tier_label=TIER_LABELS[t], score=_band(int(p.get("score") or 0), t, tiers_conf),
                  because=f"{p.get('because') or ''} (Owner's rating: {TIER_LABELS[t].split()[0]}.)".strip())
     if rec.get("ai"):
         rec["ai"]["owner_rating"] = t
+
+
+def apply_owner_rating_all(rec: dict, owner_ratings: dict, tiers_conf: dict) -> None:
+    """The owner's full-list ("All habitat work") rating, used after the best-profile lift, so nothing raises it."""
+    t = owner_rating_for(owner_ratings, rec["id"], "all")
+    if not t or rec.get("tier") == t:
+        return
+    rec.update(tier=t, tier_label=TIER_LABELS[t], score=_band(int(rec.get("score") or 0), t, tiers_conf),
+               tier_reason=f"{rec.get('tier_reason') or ''} (Owner's rating: {TIER_LABELS[t].split()[0]}.)".strip())
 
 
 def apply_saved(rec: dict, row: dict, answers: dict, tiers_conf: dict) -> None:

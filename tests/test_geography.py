@@ -103,3 +103,30 @@ def test_review_self_audit_and_duplicate_files_keep_their_columns():
         with path.open(encoding="utf-8") as f:
             header = next(csv.reader(f))
         assert header[0] == first and header[-1] in ("your_call", "approve")
+
+
+def test_owner_rating_can_set_the_full_list_too():
+    # Gold Coast Oceanway (owner, 2026-11-29): Possible on hard-structure AND on the full list, even though a
+    # profile would lift it to Strong. A plain value stays hard-structure only.
+    ratings = {"g1": {"hard-structure": "possible", "all": "possible"}, "g2": "possible"}
+    rec = {"id": "g1", "tier": "strong", "tier_label": "x", "score": 68, "tier_reason": "Best fit: Living shoreline",
+           "profiles": {"hard-structure": {"tier": "weak", "score": 30}}}
+    ai_sort.apply_owner_rating(rec, ratings, {})
+    ai_sort.apply_owner_rating_all(rec, ratings, {})
+    assert rec["profiles"]["hard-structure"]["tier"] == "possible" and rec["tier"] == "possible"
+    assert 35 <= rec["score"] < 60 and "Owner's rating" in rec["tier_reason"]
+    rec2 = {"id": "g2", "tier": "strong", "score": 70, "profiles": {"hard-structure": {"tier": "weak", "score": 30}}}
+    ai_sort.apply_owner_rating_all(rec2, ratings, {})
+    assert rec2["tier"] == "strong"
+    from mpf.config import load_scoring
+    real = load_scoring()["owner_ratings"]
+    assert ai_sort.owner_rating_for(real, "au_epbc:2026-10673", "all") == "possible"
+    assert ai_sort.owner_rating_for(real, "bc_eao:5f7229183f4bc0002165e839", "hard-structure") == "strong"
+
+
+def test_public_coverage_note_does_not_promise_hudson_or_gulf_yet():
+    # Owner, 2026-11-29: soften the note until a NY/NJ or Gulf source is approved.
+    from mpf import site
+    assert "limited" in site.WHAT_WE_COVER
+    for word in ("Hudson", "Gulf", "Federal Dam"):
+        assert word not in site.WHAT_WE_COVER

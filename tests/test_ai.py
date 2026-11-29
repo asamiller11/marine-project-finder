@@ -419,3 +419,39 @@ def test_size_fact_with_square_metres_is_kept():
     out = ai_summary.check_facts({"size": {"value": "120 m structure on 13-16 monopiles; 350 m² area",
                                            "source": "up to 120 m long on 13-16 monopiles, with a 350 m² marshalling area"}}, text)
     assert "size" in out
+
+
+def test_builder_fact_shows_only_the_notices_own_words_and_no_person():
+    # Owner, 2026-11-29: Matane "SPBSG (Societe du port de Bas-Saint-Laurent)" expanded an acronym the notice does
+    # not spell out; St. John's Dockyard showed the cover-letter contact "(Derrick Hong)".
+    from mpf import ai_summary as s
+    facts = {"builder": {"value": "SPBSG (Société du port de Bas-Saint-Laurent)", "source": "PR1.1 - SPBSG. Avis de projet"}}
+    assert s.check_facts(facts, "PR1.1 - SPBSG. Avis de projet")["builder"]["value"] == "SPBSG"
+    text = "Derrick Hong St. John’s Dockyard Limited 475 Water Street"
+    got = s.check_facts({"builder": {"value": "St. John's Dockyard Limited (Derrick Hong)", "source": text}}, text)
+    assert got["builder"]["value"].replace("’", "'") == "St. John's Dockyard Limited"
+    assert "Hong" not in got["builder"]["source"]
+    t2 = "The proponent is Total Terminals International, LLC. Contact: Jane Smith"
+    assert s.check_facts({"builder": {"value": "Total Terminals International, LLC", "source": t2}}, t2)["builder"]["value"] \
+        == "Total Terminals International, LLC"
+    t3 = "Work by the United States Navy at the pier"
+    assert s.check_facts({"builder": {"value": "United States Navy", "source": t3}}, t3)["builder"]["value"] == "United States Navy"
+    assert "builder" not in s.check_facts({"builder": {"value": "Derrick Hong", "source": text}}, text)
+    assert "builder" not in s.check_facts({"builder": {"value": "Port of Matane Authority", "source": text}}, text)
+
+
+def test_summary_numbers_and_bracketed_names_must_be_in_the_notice():
+    from mpf import ai_summary as s
+    assert s.summary_problem("A 120 m structure and a 350 m² area.", "a 120 m aligning structure; 350m² reclaimed") is None
+    assert "numbers" in s.summary_problem("A 120 m structure and a 350 m² area.", "an aligning structure")
+    assert s.summary_problem("The Société du port (SPBSG) plans works.", "SPBSG. Avis de projet")
+    assert s.summary_problem("Peel Ports Group Ltd (PPG) plans works.", "Peel Ports Group Ltd (PPG) proposes") is None
+
+
+def test_dredging_volume_is_not_labelled_as_a_size():
+    from mpf import ai_summary as s
+    v = "Up to approximately 418,000 cubic metres of rock and other material may be removed"
+    got = s.check_facts({"size": {"value": v, "source": v}}, v)
+    assert got["size"]["label"] == "Rock and material to be removed"
+    w = "a 560 m berth"
+    assert s.check_facts({"size": {"value": "560 m berth", "source": w}}, w)["size"]["label"] == "Size"

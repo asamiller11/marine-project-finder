@@ -108,6 +108,17 @@ sources:
     # NOAA Fisheries construction ITA page. US public domain; robots.txt allows it. One request per run.
     # ON (owner, 2026-11-17), shown under the hard-structure profile only.
     enabled: true
+  ny_dos:
+    # New York Department of State federal consistency notices (https://dos.ny.gov/public-notices). robots.txt
+    # allows the page; the site's disclaimer sets no limit on reuse (checked 2026-11-29). One request per run.
+    # Private persons' own works are left out, with their names. OFF until the owner approves (2026-11-29).
+    enabled: false
+  la_coastal:
+    # Louisiana Office of Coastal Management public notices (list page only). robots.txt allows the list; the linked
+    # documents on sonlite.dnr.state.la.us are disallowed for all robots and never read. No terms limiting reuse were
+    # found (privacy policy only, checked 2026-11-29). One request per run. Private persons' own works and oil and
+    # gas lines are left out. OFF until the owner approves (2026-11-29).
+    enabled: false
   fed_register_broad:
     # Federal Register API, broader construction and restoration searches. Public domain. One request per term.
     enabled: false

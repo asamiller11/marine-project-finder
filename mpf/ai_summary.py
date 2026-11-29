@@ -68,6 +68,68 @@ NOT_MARINE_SIZE = re.compile(r"\b(pipe ?lines?|pipes?|roads?|highways?|rail\w*|t
                              r"transmission|overhead lines?)\b", re.I)
 
 
+def _norm(t: str) -> str:
+    """For matching names: one kind of apostrophe and quote, one space, any case."""
+    t = (t or "").replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    return " ".join(t.split()).lower()
+
+
+def _find(part: str, text: str) -> str | None:
+    """The words of `text` that match `part` (apostrophes, spaces and case aside), or None."""
+    want = _norm(part)
+    if len(want) < 2:
+        return None
+    flat = " ".join((text or "").split())
+    i = _norm(flat).find(want)
+    return flat[i:i + len(want)] if i >= 0 else None
+
+
+# Words that never appear in a private person's name: places, public bodies and kinds of firm.
+NOT_A_PERSON = re.compile(r"\b(Port|Ports|Navy|Army|Corps|Guard|Materials|States|Town|City|County|District|Borough|"
+                          r"Nation|Band|First|Authority|Wind|Energy|Power|Hydro|Terminals?|Transportation|Transport|"
+                          r"Harbou?rs?|Island|Bay|Trust|Resources|Holdings|LNG|Oil|Gas|Mining|Minerals|Development|"
+                          r"Developments|Shipyard|Dockyard|Ferr(?:y|ies)|Airport|Railway|Transit|Society|Foundation|"
+                          r"Institute|University|College|Board|Commission|Province|State|Federal|National|Royal|"
+                          r"Coast|Water|Waterfront|Park|Parks|Fisheries|Oceans|Canada|Australia|Scotland|Alaska)\b")
+
+
+def _person(name: str) -> bool:
+    from mpf.stakeholders import is_org, looks_like_person
+    name = (name or "").strip(" .,;:")
+    return looks_like_person(name) and not is_org(name) and not NOT_A_PERSON.search(name)
+
+
+def builder_value(value: str, source: str) -> tuple[str, str] | None:
+    """A builder or name fact shows only what the notice says (owner, 2026-11-29). If the whole value is not a run
+    of the source words, its bracketed parts (an acronym's expansion, a translated name, a contact person such as
+    "(Derrick Hong)") are dropped and the rest must be a run of the source words. A private person's name is never
+    kept, and the source shown becomes the value itself, so the contact's name is not stored either."""
+    value = " ".join((value or "").split()).strip(" ,;:")
+    outer = " ".join(re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", value).split()).strip(" ,;:")
+    for cand in (value, outer):
+        if not cand or not _find(cand, source):
+            continue
+        if any(_person(x) for x in re.split(r"[()\[\],;]", cand) if x.strip()):
+            continue
+        return cand, _find(cand, source)
+    return None
+
+
+REMOVED = re.compile(r"\b(remov\w*|dredg\w*|excavat\w*|blast\w*|deepen\w*)\b", re.I)
+
+
+def fact_label(key: str, fact: dict) -> str:
+    """A dredging or removal volume is not the size of a structure (owner, 2026-11-29, Port aux Basques)."""
+    if key == "size" and REMOVED.search(f"{fact.get('value', '')} {fact.get('source', '')}"):
+        return "Rock and material to be removed" if re.search(r"\brock\b", fact.get("value", ""), re.I) \
+            else "Material to be dredged or removed"
+    return FACT_LABELS[key]
+
+
+def numbers_in(t: str) -> set:
+    return set(re.findall(r"[0-9]+", t or ""))
+
+
 def check_facts(facts: dict, text: str) -> dict:
     """Keep a fact only when its source words are found in the notice (same check as the quotes)."""
     out = {}
@@ -79,13 +141,45 @@ def check_facts(facts: dict, text: str) -> dict:
             continue
         if not verify_quotes([source], text)[0] or not safe_text(value):
             continue
+        if f == "builder":
+            got = builder_value(value, source)
+            if not got:
+                continue
+            value, source = got
         if f == "size" and (NOT_MARINE_SIZE.search(value) or NOT_MARINE_SIZE.search(source)):
             continue
         # Every number in the value must be in the checked source words, so the value cannot add facts.
-        if not set(re.findall(r"[0-9]+", value)) <= set(re.findall(r"[0-9]+", source)):
+        if not numbers_in(value) <= numbers_in(source):
             continue
-        out[f] = {"value": value, "source": source[:300]}
+        fact = {"value": value, "source": source[:300]}
+        fact["label"] = fact_label(f, fact)
+        out[f] = fact
     return out
+
+
+# "Name (ABBR)" or "ABBR (Name)" in a summary must be spelled out the same way in the notice, so the AI cannot
+# expand an acronym or translate a name the notice does not spell out (owner, 2026-11-29, Matane "SPBSG").
+PAIR = re.compile(r"(\S+)\s*\(([^()]{2,80})\)")
+ACRONYM = re.compile(r"^[A-ZÀ-Ý0-9&]{2,10}$")
+NAMEISH = re.compile(r"^[A-ZÀ-Ý][\w'’.\-]*(?:\s+[\w'’.\-&]+){1,9}$")
+
+
+def summary_problem(summary: str, text: str) -> str | None:
+    """Why a summary cannot be shown, or None. Every number must be in the notice (owner, 2026-11-29: the same
+    rule the facts follow), and a bracketed name or abbreviation must be paired the same way in the notice."""
+    missing = numbers_in(summary) - numbers_in(text)
+    if missing:
+        return f"numbers not in the notice: {', '.join(sorted(missing))}"
+    for before, inside in PAIR.findall(summary or ""):
+        before, inside = before.strip(" ,.;:"), inside.strip()
+        if ACRONYM.match(inside):
+            # The notice must give this abbreviation in brackets after a name, or a name in brackets after it.
+            if not re.search(r"\(\s*" + re.escape(inside) + r"\s*\)|\b" + re.escape(inside) + r"\s*\(", text or ""):
+                return f"the notice does not spell out {inside}"
+        elif ACRONYM.match(before) and NAMEISH.match(inside) and not _find(inside, text):
+            return f"name not in the notice: {inside}"
+    return None
+
 
 HYPE = re.compile(r"\b(exciting|game[- ]chang\w*|unprecedented|huge|massive|incredible|amazing|groundbreaking|"
                   r"revolutionary|world[- ]class|lucrative|golden opportunity)\b|!", re.I)
@@ -122,6 +216,9 @@ def check(data: dict, text: str) -> dict | None:
         raise ValueError("not two short sentences")
     if HYPE.search(summary) or REQUIRED_WORDS.search(summary):
         raise ValueError("hype or 'required' wording")
+    problem = summary_problem(summary, text)
+    if problem:
+        raise ValueError(problem)
     return {"summary": summary, "quote": quote, "facts": check_facts(data.get("facts"), text)}
 
 
@@ -152,9 +249,12 @@ def apply_saved(rec: dict, row: dict, answers: dict) -> None:
     hit = answers.get(rec["id"])
     if not hit or hit.get("v") != PROMPT_VERSION or rec.get("summary_note") == "reviewed":
         return
-    if hit.get("hash") != ai.text_hash(notice_text(row)):
+    text = notice_text(row)
+    if hit.get("hash") != ai.text_hash(text):
         return
+    if summary_problem(hit["answer"]["summary"], text):          # today's checks, not the old ones
+        return                                                    # the rules' summary stays
     rec.update(summary=hit["answer"]["summary"], summary_note="ai")
-    facts = check_facts(hit["answer"].get("facts") or {}, notice_text(row))   # today's checks, not the old ones
+    facts = check_facts(hit["answer"].get("facts") or {}, text)
     if facts:
         rec["ai_facts"] = facts

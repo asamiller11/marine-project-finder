@@ -11,10 +11,12 @@ from mpf.sources.fed_register_broad import FedRegisterBroadSource
 from mpf.sources.fr_eolien import FREolienSource
 from mpf.sources.fr_mce import FRMCESource
 from mpf.sources.iaac import IAACSource
+from mpf.sources.la_coastal import LACoastalSource
 from mpf.sources.nl_ea import NLEASource
 from mpf.sources.nl_sru import NLSRUSource
 from mpf.sources.noaa_ita import NOAAITASource
 from mpf.sources.ns_ea import NSEASource
+from mpf.sources.ny_dos import NYDOSSource
 from mpf.sources.qc_ree import QCREESource
 from mpf.sources.scot_marine import ScotMarineSource
 
@@ -43,6 +45,10 @@ SOURCES = {
     "qc_ree": QCREESource,
     # Australia, EPBC Act Public Portal (written permission, 2026-11-24). Read with the hidden browser.
     "au_epbc": AUEPBCSource,
+    # New York and Gulf candidates (owner, 2026-11-29): built and tested on a copy, OFF and not in LIVE_SOURCES
+    # until the owner approves each one.
+    "ny_dos": NYDOSSource,
+    "la_coastal": LACoastalSource,
 }
 
 # Live sources the scheduled GitHub run reads (the DFO test set and drop folder are local only).
