@@ -44,6 +44,26 @@ from mpf.tiers import TIER_LABELS, TIER_ORDER, find_duplicates, tier_for
 # Tiers that appear on the public site. "notrel" stays in the local review file only.
 PUBLISHED_TIERS = ("strong", "possible", "weak")
 
+
+def safe_href(url) -> str:
+    """An outside link for an href: only http(s) with a host, HTML-escaped. Anything else (javascript:, data:,
+    vbscript:, a relative path or a link with spaces or control characters) becomes "#" (owner, 2026-11-30)."""
+    from urllib.parse import urlparse
+    u = str(url or "").strip()
+    if not u or any(ord(c) < 33 or ord(c) == 127 for c in u) or "\\" in u:
+        return "#"
+    try:
+        p = urlparse(u)
+    except ValueError:
+        return "#"
+    if p.scheme.lower() not in ("http", "https") or not p.netloc:
+        return "#"
+    return escape(u, quote=True)
+
+
+def is_safe_url(url) -> bool:
+    return safe_href(url) != "#"
+
 SOURCE_NAMES = {
     "iaac": "Canadian Impact Assessment Registry",
     "nl_ea": "Newfoundland and Labrador environmental assessment",
@@ -159,7 +179,7 @@ def stage_kind(row: dict, today: date) -> str:
 
 
 STAGE_LABELS = {"open": "Open for public comment", "closed": "Comments closed, decision pending", "decided": "Approved",
-                "assessment": "Under review", "withdrawn": "Withdrawn or rejected", "unknown": "Stage not stated",
+                "assessment": "Under review", "withdrawn": "Withdrawn, rejected or expired", "unknown": "Stage not stated",
                 "watch": "Project page we follow"}
 # The stage a supplier cares about (mpf/winnability.py), in plain words. Used on the front of each card.
 WIN_STAGE_TEXT = {"pre_application": "Before the permit application (early)", "open": "Under review, open for public comment",
@@ -173,6 +193,13 @@ def source_conf(key: str | None) -> dict:
         return load_coverage().get("sources", {}).get(key or "", {}) or {}
     except (OSError, ValueError):
         return {}
+
+
+def quotes_allowed(key: str | None) -> bool:
+    """Whether the site may show exact quotes from this source (config/coverage.yaml quotes_allowed, or the older
+    quotes key). False means no quoted sentence anywhere on the site (owner, 2026-11-30)."""
+    c = source_conf(key)
+    return bool(c.get("quotes_allowed", c.get("quotes", True)))
 
 
 def enabled_sources(settings: dict) -> set | None:
@@ -281,7 +308,7 @@ def make_record(row: dict, review_row: dict, settings: dict, today: date,
         "summary": summary,
         "summary_note": summary_note,
         "quotes": (pick_quotes(row.get("full_text") or "", reasons, site_conf, title=row.get("title") or "",
-                               patterns=patterns) if source_conf(row.get("source")).get("quotes", True)
+                               patterns=patterns) if quotes_allowed(row.get("source"))
                     and row.get("source") != "developer" else []),   # developer cards hold our summary, not quotes
         "attribution": source_conf(row.get("source")).get("attribution", ""),
         "agency": source_conf(row.get("source")).get("agency") or source_display_name(row.get("source")),
@@ -446,7 +473,8 @@ def apply_winnability(rec: dict, row: dict, scoring: dict, tiers_conf: dict, tod
             p.update(score=new, tier=t, tier_label=TIER_LABELS[t])
     rec["win"] = {"points": win["points"], "stage": win["stage"], "entry_point": win["entry_point"],
                   "reasons": winnability.plain_reasons(_top_reason(row), win),
-                  "construction_start": win["start"]["quote"] if win.get("start") else ""}
+                  "construction_start": ((win["start"]["quote"] if quotes_allowed(row.get("source")) else
+                                          f"start {win['start']['when']}") if win.get("start") else "")}
 
 
 def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: dict, today: date,
@@ -518,7 +546,7 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             ai_sort.apply_owner_rating(rec, scoring.get("owner_ratings") or {}, tiers_conf)
             ai_summary.apply_saved(rec, r, summary_answers)
             tr_hit = tr_answers.get(r["key"]) or {}
-            if r.get("language") == "fr" and tr_hit.get("answer", {}).get("quotes") \
+            if r.get("language") == "fr" and tr_hit.get("answer", {}).get("quotes") and quotes_allowed(r.get("source")) \
                     and tr_hit.get("hash") == _ai.text_hash(ai_sort.notice_text(r)):
                 rec["quotes_en"] = tr_hit["answer"]["quotes"]   # short quotes only, never the full text
             records[r["key"]] = rec
@@ -1039,7 +1067,7 @@ var MPF = (function(){
   function daysLeft(iso){ if(!iso) return null; var p = iso.split('-');
     var d = new Date(+p[0], +p[1]-1, +p[2]); return Math.round((d - today)/86400000); }
   var STAGE = {open:'Under review, open for public comment', closed:'Under review, decision pending', decided:'Approved',
-               assessment:'Under review', withdrawn:'Withdrawn or rejected', unknown:'Stage not stated',
+               assessment:'Under review', withdrawn:'Withdrawn, rejected or expired', unknown:'Stage not stated',
                watch:'Project page we follow'};
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   // 'Dec 3', with the year only when it is not this year.
@@ -1145,7 +1173,7 @@ JS = r"""
                                    PAUD[m.key] = m.audience; PFRESH[m.key] = m.exclude_freshwater; });
   // Product makers care about the project stage, not the comment deadline: approved projects are leads.
   var PSTAGE = {open: 'Under review, open for public comment', closed: 'Under review, decision pending',
-                assessment: 'Under review', decided: 'Approved, may not be built yet', withdrawn: 'Withdrawn or rejected',
+                assessment: 'Under review', decided: 'Approved, may not be built yet', withdrawn: 'Withdrawn, rejected or expired',
                 unknown: 'Stage not stated', watch: 'Project page we follow'};
   function productView(){ return PAUD[prof()] === 'product_maker'; }
   var tf = $('t-fresh'), tfl = $('t-fresh-label');
@@ -1873,7 +1901,7 @@ def _stakeholder_rows(rec: dict) -> str:
     for key, label in ROLES:
         entries = _role(rec, key)
         val = ("; ".join(escape(e["name"]) + (f' <span class="muted">({escape(e["detail"])})</span>' if e.get("detail") else "")
-                         + (f' <a class="src" href="{escape(e["source"])}" rel="noopener">source</a>' if e.get("source") else "")
+                         + (f' <a class="src" href="{safe_href(e["source"])}" rel="noopener noreferrer">source</a>' if e.get("source") else "")
                          + (_find_contacts(e["name"]) if key != "agency_contact" else "")
                          for e in entries) if entries else f'<span class="not-named">{NOT_NAMED}</span>')
         rows.append(f"<dt>{escape(label)}</dt><dd>{val}</dd>")
@@ -1883,7 +1911,7 @@ def _stakeholder_rows(rec: dict) -> str:
 def _find_contacts(org: str) -> str:
     """Link to LinkedIn's own people search for this organisation and the roles a supplier approaches. Nothing is stored."""
     name = re.sub(r"\s*\(.*$", "", org).strip()
-    return (f' <a class="fc" href="{escape(rsrch.find_contacts_url(name))}" rel="noopener nofollow" target="_blank" '
+    return (f' <a class="fc" href="{safe_href(rsrch.find_contacts_url(name))}" rel="noopener noreferrer nofollow" target="_blank" '
             f'title="LinkedIn people search: environmental manager, project manager, procurement">Find contacts</a>')
 
 
@@ -1899,7 +1927,7 @@ def _research_html(rec: dict, full: bool = False) -> str:
         return ""
     proc = [f for f in facts if f.get("kind") == "procurement"]
     other = [f for f in facts if f.get("kind") != "procurement"]
-    li = lambda f: (f'<li>{escape(f["text"])} <a href="{escape(f["source"])}" rel="noopener">source</a>{_checked_note(f)}</li>')
+    li = lambda f: (f'<li>{escape(f["text"])} <a href="{safe_href(f["source"])}" rel="noopener noreferrer">source</a>{_checked_note(f)}</li>')
     out = []
     if proc:
         out.append(f'<div class="getin"><p class="getin-h">Supplier portals, tenders and events</p><ul>{"".join(li(f) for f in proc)}</ul></div>')
@@ -1911,13 +1939,13 @@ def _research_html(rec: dict, full: bool = False) -> str:
     if full:
         orgs = []
         for name, o in (r.get("orgs") or {}).items():
-            bits = [f'<a href="{escape(o["website"])}" rel="noopener">website</a>'] if o.get("website") else []
+            bits = [f'<a href="{safe_href(o["website"])}" rel="noopener noreferrer">website</a>'] if o.get("website") else []
             bits += [f'{escape(e["address"])} ({escape(e.get("published_for") or "general")})' for e in o.get("emails") or []]
             bits += [escape(ph) for ph in o.get("phones") or []]
             if bits:
                 orgs.append(f'<li><strong>{escape(name)}</strong>: {"; ".join(bits)} '
-                            f'<a href="{escape(o["source"])}" rel="noopener">source</a></li>')
-        people = [f'<li>{escape(pp["name"])}, {escape(pp["role"])} <a href="{escape(pp["source"])}" rel="noopener">source</a></li>'
+                            f'<a href="{safe_href(o["source"])}" rel="noopener noreferrer">source</a></li>')
+        people = [f'<li>{escape(pp["name"])}, {escape(pp["role"])} <a href="{safe_href(pp["source"])}" rel="noopener noreferrer">source</a></li>'
                   for pp in r.get("people") or []]
         if orgs:
             out.append('<p class="why-h">Published contact details</p><ul class="orgs">' + "".join(orgs) + "</ul>")
@@ -1928,7 +1956,7 @@ def _research_html(rec: dict, full: bool = False) -> str:
 
 def _who_html(rec: dict) -> str:
     """Project page: every named person or organisation, with how we know (and the words, where quotes are allowed)."""
-    quotes_ok = source_conf(rec.get("source")).get("quotes", True)
+    quotes_ok = quotes_allowed(rec.get("source"))
     items = []
     for key, label in ROLES:
         entries = (rec.get("stakeholders") or {}).get(key) or []
@@ -1941,7 +1969,7 @@ def _who_html(rec: dict) -> str:
                          f'{(" (" + escape(e["detail"]) + ")") if e.get("detail") else ""}'
                          f'{(" " + _find_contacts(e["name"]).strip()) if key != "agency_contact" else ""}'
                          f'<span class="how">{escape(e.get("how") or "")}{q}'
-                         f'{(" " + chr(60) + "a href=" + chr(34) + escape(e["source"]) + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">source</a>") if e.get("source") else ""}</span></li>')
+                         f'{(" " + chr(60) + "a href=" + chr(34) + safe_href(e["source"]) + chr(34) + " rel=" + chr(34) + "noopener noreferrer" + chr(34) + ">source</a>") if e.get("source") else ""}</span></li>')
     return (f'<ul class="who">{"".join(items)}</ul>\n<p class="note">Only names an official source states, with where each came from. Contractors are '
             f'usually named only when a project goes to bid. "Find contacts" opens a LinkedIn people search for that '
             f'organisation; this site stores nothing from it.</p>')
@@ -1962,7 +1990,7 @@ def _comment_count_text(rec: dict, prefix: str = "") -> str:
     c = rec.get("comments") or {}
     if c.get("count") is None:
         return NOT_PUBLISHED
-    link = (f', <a href="{escape(c["comments_url"])}" rel="noopener">official comments page</a>'
+    link = (f', <a href="{safe_href(c["comments_url"])}" rel="noopener noreferrer">official comments page</a>'
             if c.get("comments_url") else "")
     as_of = f' (as of {escape(c["count_as_of"])})' if c.get("count_as_of") else ""
     return f'{int(c["count"])}{as_of}{link}'
@@ -1981,11 +2009,11 @@ def _source_lines(rec: dict, link: str) -> str:
         parts = []
         for a in rec["also_listed"]:
             d = f', comment deadline {escape(a["comment_deadline"])}' if a.get("comment_deadline") else ""
-            parts.append(f'<a href="{escape(a["url"])}" rel="noopener">{escape(a["source_name"])}</a>{d}')
+            parts.append(f'<a href="{safe_href(a["url"])}" rel="noopener noreferrer">{escape(a["source_name"])}</a>{d}')
         also = f'<p class="source">Also listed: {"; ".join(parts)}</p>\n'
     official = "Official page" if rec["stage_kind"] == "watch" else "Developer's page" if rec.get("developer_only") else "Official notice"
     attribution = (" " + escape(rec["attribution"])) if rec.get("attribution") else ""
-    return (f'<p class="source"><a href="{link}" rel="noopener">{official}</a> ({escape(rec["source_name"])}){attribution}</p>\n'
+    return (f'<p class="source"><a href="{link}" rel="noopener noreferrer">{official}</a> ({escape(rec["source_name"])}){attribution}</p>\n'
             f'{also}'
             f'<p class="attr">Source: {escape(rec.get("agency") or rec["source_name"])}'
             f'{(". Hearing by " + escape(rec["issued_by"])) if rec.get("issued_by") else ""}'
@@ -2018,7 +2046,7 @@ def best_way_in(rec: dict) -> str:
     if proc:
         f = proc[0]
         text = f.get("short") or re.split(r"(?<=\.)\s", f["text"])[0]
-        return (f'{escape(text)} <a href="{escape(f["source"])}" rel="noopener">Source</a>'
+        return (f'{escape(text)} <a href="{safe_href(f["source"])}" rel="noopener noreferrer">Source</a>'
                 + ("" if f.get("checked") == "read" else ' <span class="muted">(found by web search, confirm)</span>'))
     ep = (rec.get("win") or {}).get("entry_point") or ""
     ep = re.sub(r"\. Habitat offsetting is mentioned: offer a habitat-positive design\.$", ".", ep)
@@ -2064,7 +2092,7 @@ def _card(rec: dict, country_name: str, less_tested: list, country_order: int = 
     deadline, _ = _deadline_text(rec)
     anchor = "p-" + page_slug(rec["id"])
     page = escape(rec.get("page") or "")
-    title_link = (prefix + page) if page else (escape(rec["url"]) if rec["url"] else "#")
+    title_link = (prefix + page) if page else safe_href(rec["url"])
     w = rec.get("win") or {}
     if rec.get("profile_only"):
         rec = {**rec, "tier": "none", "tier_label": NOT_GENERAL}
@@ -2108,7 +2136,7 @@ def feedback_url(rec: dict, site: dict | None) -> str:
 
 def _feedback_link(rec: dict, site: dict | None) -> str:
     url = feedback_url(rec, site)
-    return (f'<a class="btn" href="{escape(url)}" target="_blank" rel="noopener">Feedback on this project</a>'
+    return (f'<a class="btn" href="{safe_href(url)}" target="_blank" rel="noopener noreferrer">Feedback on this project</a>'
             if url else "")
 
 
@@ -2169,8 +2197,10 @@ def _summary_html(rec: dict) -> str:
                 f'English summary. See the original-language quotes and the official notice.</p>')
     label = ""
     if note == "ai":
-        from mpf.ai_summary import LABEL
+        from mpf.ai_summary import LABEL, LABEL_FR
         label = f' <span class="note">({escape(LABEL)})</span>'
+        if rec.get("language") == "fr":
+            label += f' <span class="note" lang="fr">({escape(LABEL_FR)})</span>'
     if note == "keywords":
         label = (f' <span class="note">(English summary built from keywords found in the {lang} text. '
                  f'Not a translation.)</span>')
@@ -2179,20 +2209,20 @@ def _summary_html(rec: dict) -> str:
         from mpf.ai_summary import FACT_LABELS
         items = "".join(f'<li><strong>{escape(v.get("label") or FACT_LABELS[k])}:</strong> {escape(v["value"])}</li>'
                         for k, v in rec["ai_facts"].items() if k in FACT_LABELS)
-        facts = (f'<div class="ai-facts"><p class="note">Key facts read by AI from the notice:</p><ul>{items}</ul></div>' if items else "")
+        facts = (f'<div class="ai-facts"><p class="note">Key facts, read automatically from the official notice:</p><ul>{items}</ul></div>' if items else "")
     tr = ""
     if rec.get("quotes_en"):
-        items = "".join(f'<li><q lang="fr">{escape(q["fr"])}</q> <span class="note">In English (AI translation):</span> '
+        items = "".join(f'<li><q lang="fr">{escape(q["fr"])}</q> <span class="note">In English (translated automatically):</span> '
                         f'<q>{escape(q["en"])}</q></li>' for q in rec["quotes_en"])
         tr = f'<ul class="quotes-en">{items}</ul>'
     return f'<p class="summary">{escape(rec["summary"])}{label}</p>{facts}{tr}'
 
 
 # Owner, 2026-11-29: a short "what we cover" note on the Projects and About pages.
-# Softened until a New York, New Jersey or Gulf source is approved (owner, 2026-11-29). The Hudson and Gulf rules
-# stay ready in config/scoring.yaml.
-WHAT_WE_COVER = ("What we cover: work in the sea and tidal waters. Freshwater lakes and rivers, including the "
-                 "Great Lakes, are not listed. US coverage is limited today.")
+# Owner, 2026-11-30: New York (tidal Hudson) and Louisiana (Gulf) sources added; the Great Lakes are not.
+WHAT_WE_COVER = ("What we cover: work in the sea and tidal waters, now including the Hudson River (tidal, from New "
+                 "York Harbor up to the Federal Dam at Troy) and the Gulf (Louisiana). The Great Lakes and upstream "
+                 "freshwater are not covered yet.")
 
 
 def tier_descriptions(tiers: dict) -> dict:
@@ -2263,7 +2293,7 @@ def _soon_li(rec: dict, country_name: str, today: date) -> str:
     left = (date.fromisoformat(rec["comment_deadline"]) - today).days
     txt = "Today" if left == 0 else short_date(rec["comment_deadline"], today)
     return (f'<li><time class="d" datetime="{escape(rec["comment_deadline"])}">{txt}</time>'
-            f'<a href="{escape(rec.get("page") or rec["url"])}">{_plain(escape(rec["title"]))}</a>'
+            f'<a href="{safe_href(rec.get("page") or rec["url"])}">{_plain(escape(rec["title"]))}</a>'
             f'<span class="meta"><span class="t-{rec["tier"]} badge">{escape(rec["tier_label"])}</span>'
             f'<span>{escape(country_name)}</span></span></li>')
 
@@ -2444,7 +2474,7 @@ Profiles are rule-based estimates. Always read the official notice.
 <label>Stage<select id="f-stage"><option value="">All stages</option>
 <option value="open">Open for public comment</option><option value="closed">Comments closed, decision pending</option>
 <option value="assessment">Under review</option><option value="decided">Approved</option>
-<option value="withdrawn">Withdrawn or rejected</option><option value="unknown">Stage not stated</option></select></label>
+<option value="withdrawn">Withdrawn, rejected or expired</option><option value="unknown">Stage not stated</option></select></label>
 <label>Sort by<select id="f-sort"><option value="default">Best fit first</option>
 <option value="deadline">Public comment deadline, soonest first</option><option value="score">Score, highest first</option>
 <option value="newest">Newest listed first</option><option value="title">Name, A to Z</option></select></label>
@@ -2678,12 +2708,12 @@ def _timeline_html(rec: dict) -> str:
 
 
 def _news_source(n: dict) -> str:
-    via = (f' (via <a href="{GDELT_URL}" rel="noopener">{escape(n["via"])}</a>)' if n.get("via") else "")
+    via = (f' (via <a href="{GDELT_URL}" rel="noopener noreferrer">{escape(n["via"])}</a>)' if n.get("via") else "")
     return f"Source: {escape(n['source_name'])}{via}"
 
 
 def _news_li(n: dict) -> str:
-    return (f'<li><a href="{escape(n["url"])}" rel="noopener nofollow">{escape(n["title"])}</a> '
+    return (f'<li><a href="{safe_href(n["url"])}" rel="noopener noreferrer nofollow">{escape(n["title"])}</a> '
             f'<span class="note">{escape(n.get("date") or "date unknown")}. {_news_source(n)}.</span></li>')
 
 
@@ -2781,7 +2811,7 @@ def render_project_page(rec: dict, site: dict, updated: date, country_name: str,
         rec = {**rec, "tier": "none", "tier_label": NOT_GENERAL}
     types = rec["types"] or []
     deadline, deadline_text = _deadline_text(rec)
-    link = escape(rec["url"]) if rec["url"] else "#"
+    link = safe_href(rec["url"])
     quotes = "".join(f"<li>&ldquo;{escape(q)}&rdquo;</li>" for q in rec["quotes"])
     official = "Official page" if rec["stage_kind"] == "watch" else "Official notice"
     score = int(rec["score"])
@@ -2839,7 +2869,7 @@ def render_project_page(rec: dict, site: dict, updated: date, country_name: str,
 </div>
 <aside class="project-side">
 <section class="side-card">
-<div class="actions"><a class="btn primary" href="{link}" rel="noopener">{official} &#8599;</a>{_watch_button(rec)}{_feedback_link(rec, site)}</div>
+<div class="actions"><a class="btn primary" href="{link}" rel="noopener noreferrer">{official} &#8599;</a>{_watch_button(rec)}{_feedback_link(rec, site)}</div>
 </section>
 {_comments_side(rec, deadline_text)}
 <section class="side-card">
@@ -2900,7 +2930,7 @@ with a link such as <code>?profile=seagrass</code>.</p>
 
 
 PRODUCT_STAGES = {"open": "Under review, open for public comment", "closed": "Under review, decision pending",
-                  "assessment": "Under review", "decided": "Approved, may not be built yet", "withdrawn": "Withdrawn or rejected",
+                  "assessment": "Under review", "decided": "Approved, may not be built yet", "withdrawn": "Withdrawn, rejected or expired",
                   "unknown": "Stage not stated", "watch": "Project page we follow"}
 
 
@@ -2926,7 +2956,7 @@ def _shortlist_item(rec: dict, rank: int, key: str, site: dict, country_name: st
     types = rec["types"] or []
     deadline, deadline_text = _deadline_text(rec)
     quotes = "".join(f"<li>&ldquo;{escape(q)}&rdquo;</li>" for q in rec["quotes"])
-    link = escape(rec["url"]) if rec["url"] else "#"
+    link = safe_href(rec["url"])
     page = escape(rec.get("page") or "")
     review_badge = ("Checked by a person against the official notice." if rec["reviewed"]
                     else "Listed automatically; not yet checked by a person.")
@@ -2974,7 +3004,7 @@ def render_shortlist(records: list[dict], site: dict, updated: date, meta: list[
     items = "\n".join(_shortlist_item(r, i, key, site, names.get(r.get("country"), r.get("country") or UNKNOWN),
                                       less_tested) for i, r in enumerate(picks, 1))
     fb = general_feedback_url(site)
-    ask = (f'<p><a class="btn primary" href="{escape(fb)}" target="_blank" rel="noopener">Give feedback on this list</a> '
+    ask = (f'<p><a class="btn primary" href="{safe_href(fb)}" target="_blank" rel="noopener noreferrer">Give feedback on this list</a> '
            f'Each project also has its own feedback link, with the project filled in.</p>' if fb else "")
     title = site.get("title", "MitiMark")
     return f"""<!doctype html>
@@ -3026,7 +3056,7 @@ def render_about(site: dict, tiers: dict, updated: date, coverage: dict | None =
     bn = balance_note(records)
     title = "About - " + site.get("title", "MitiMark")
     td = tier_descriptions(tiers)
-    sources = "".join(f'<li><a href="{escape(s["url"])}" rel="noopener">{escape(s["name"])}</a></li>'
+    sources = "".join(f'<li><a href="{safe_href(s["url"])}" rel="noopener noreferrer">{escape(s["name"])}</a></li>'
                       for s in coverage.get("sources", {}).values())
     freq = escape(site.get("update_frequency", "every 2 weeks"))
     tier_list = "".join(f"<li><strong>{TIER_LABELS[t]}:</strong> {escape(td[t])}</li>" for t in PUBLISHED_TIERS)
@@ -3327,7 +3357,7 @@ def render_feed(items: list[dict], title: str, description: str, site_url: str, 
     base = site_url.rstrip("/") + "/"
     entries = []
     for r in closing or []:
-        link = r["url"] if re.match(r"https?://", r.get("url") or "") else ""
+        link = r["url"] if is_safe_url(r.get("url")) else ""
         when = winnability.long_date(r["comment_deadline"])
         lines = [f"Public comment deadline: {when}.", f"{r.get('tier_label')}." if r.get("tier_label") else "",
                  (r.get("win") or {}).get("entry_point", ""), f"Official notice: {link}" if link else "", source_line(r)]
@@ -3343,7 +3373,7 @@ def render_feed(items: list[dict], title: str, description: str, site_url: str, 
     for r in items:
         place = ", ".join(v for v in (r.get("province"), r.get("country")) if v and v != UNKNOWN)
         tier = r.get("tier_label") or ""
-        link = r["url"] if re.match(r"https?://", r.get("url") or "") else ""
+        link = r["url"] if is_safe_url(r.get("url")) else ""
         lines = [f"{tier}." if tier else "", f"Place: {place}." if place else "",
                  f"Type: {', '.join(r.get('types') or [])}." if r.get("types") else "",
                  (r.get("summary") or "").strip(), f"Official notice: {link}" if link else "", source_line(r)]

@@ -25,6 +25,13 @@ from mpf import ai
 from mpf.llm import parse_reply
 
 FIELDS = ["found", "title", "place", "country", "kind", "stage", "source_url", "why", "approve"]
+# Hard limits (owner, 2026-11-30), whatever settings.yaml says: at most 10 searches a run and a $5 monthly cap.
+HARD_MAX_SEARCHES = 10
+HARD_MONTHLY_CAP_USD = 5.0
+# Length caps: the reply was cut off at max_tokens once (2026-11-29) and nothing could be read. Short fields, a
+# capped known-projects list and a capped reply; a cut-off reply still keeps every complete candidate.
+MAX_FIELD_CHARS = {"title": 140, "place": 100, "country": 40, "kind": 60, "stage": 60, "why": 220}
+MAX_KNOWN_CHARS = 6000
 TOOL_TYPES = ["web_search_20260209", "web_search_20250305"]
 
 
@@ -32,11 +39,39 @@ def search_conf(settings: dict) -> dict:
     c = {"enabled": False, "max_searches": 10, "max_searches_if_sonnet": 4, "fallback_model": "claude-sonnet-5-5",
          "max_tokens": 4000, "max_candidates": 15, "regions": [], "blocked_domains": []}
     c.update(((settings.get("ai") or {}).get("web_search")) or {})
+    c["max_searches"] = min(int(c["max_searches"]), HARD_MAX_SEARCHES)
+    c["max_searches_if_sonnet"] = min(int(c["max_searches_if_sonnet"]), HARD_MAX_SEARCHES)
+    c["max_tokens"] = min(int(c["max_tokens"]), 8000)
     return c
 
 
+def salvage(reply: str) -> list[dict]:
+    """Every complete candidate object in a reply that was cut off or is not valid JSON as a whole."""
+    dec, out = json.JSONDecoder(), []
+    i = reply.find("[", max(0, reply.find('"candidates"')))
+    if i < 0:
+        return out
+    j = reply.find("{", i)
+    while j >= 0:
+        try:
+            obj, end = dec.raw_decode(reply, j)
+        except ValueError:
+            break                                   # the cut-off object: stop, keep the ones before it
+        if isinstance(obj, dict):
+            out.append(obj)
+        j = reply.find("{", end)
+    return out
+
+
 def prompt(regions: list[str], known_titles: list[str], max_candidates: int, today: date) -> str:
-    known = "\n".join(f"- {t}" for t in known_titles[:300])
+    known, used = [], 0
+    for t in known_titles[:300]:
+        line = f"- {str(t)[:100]}"
+        if used + len(line) > MAX_KNOWN_CHARS:
+            break
+        known.append(line)
+        used += len(line) + 1
+    known = "\n".join(known)
     return f"""The current date is {today.isoformat()}. Your training data ends well before today's date, so search
 for recent public notices, agency pages and news before you answer.
 
@@ -48,7 +83,8 @@ Leave out every project in this list, which we already track:
 
 Reply with only a JSON object: {{"candidates": [{{"title": ..., "place": ..., "country": ..., "kind": ...,
 "stage": ..., "source_url": ..., "why": ...}}]}} with at most {max_candidates} candidates. source_url must be a page
-you found in this search. "why" is one plain sentence on what is built in or on the sea. No hype."""
+you found in this search. "why" is one plain sentence (at most 25 words) on what is built in or on the sea. Keep
+every other field under 12 words. No hype, no text outside the JSON."""
 
 
 def _result_urls(content) -> set[str]:
@@ -79,6 +115,7 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
     if not sc["regions"]:
         res["note"] = "no regions set (ai.web_search.regions)"
         return res
+    conf = {**conf, "monthly_cap_usd": min(float(conf.get("monthly_cap_usd", HARD_MONTHLY_CAP_USD)), HARD_MONTHLY_CAP_USD)}
     ledger = ai.Ledger(ai.data_dir_of(settings), conf, today)
     try:
         client = client or ai.make_client(conf)
@@ -108,9 +145,11 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
                   "output_config": {"effort": conf.get("effort", "low")},
                   "messages": [{"role": "user", "content": text}]}
         try:
-            message, spent = _call_with_resume(client, params, conf, ledger)
+            message, spent, err = _call_with_resume(client, params, conf, ledger)
             res["usd"] = round(spent, 4)
             used = (model, n)
+            if err:                        # failed halfway: keep what the earlier turns found (owner, 2026-11-30)
+                res["note"] = f"web search stopped halfway ({err}); partial results kept"
             break
         except import_err as e:            # the model or tool version is not supported: try the next one (free)
             log(f"  {model} with {tool}: not available ({str(e)[:120]}).")
@@ -121,9 +160,13 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
     if message is None:
         res["note"] = "no model could run web search"
         return res
-    res["model"], res["searches"] = used[0], int(ai.usage_dict(message.usage).get("web_search_requests", 0))
-    found = {_norm(u) for u in _result_urls(message.content)}
-    reply = "".join(getattr(b, "text", "") for b in message.content if getattr(b, "type", "") == "text")
+    res["model"] = used[0]
+    res["searches"] = max(int(ai.usage_dict(message.usage).get("web_search_requests", 0)) if message.usage else 0,
+                          sum(1 for b in (getattr(message, "content", None) or [])
+                              if getattr(b, "type", "") == "web_search_tool_result"))
+    content = list(getattr(message, "content", None) or [])
+    found = {_norm(u) for u in _result_urls(content)}
+    reply = "".join(getattr(b, "text", "") for b in content if getattr(b, "type", "") == "text")
     try:   # kept privately so an empty result can be explained (owner, 2026-11-29); never on the site
         last = ai.data_dir_of(settings) / "ai_search_last_reply.json"
         last.parent.mkdir(parents=True, exist_ok=True)
@@ -134,10 +177,16 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
         pass
     try:
         data = parse_reply(reply)
+        if not isinstance(data, dict):
+            raise ValueError("not an object")
     except (ValueError, json.JSONDecodeError):
-        data = {}
-        res["note"] = (f"the reply could not be read as a list (stop reason {getattr(message, 'stop_reason', '')}); "
-                       "see data/ai_search_last_reply.json")
+        part = salvage(reply)
+        data = {"candidates": part} if part else {}
+        res["partial"] = bool(part)
+        res["note"] = ((res["note"] + "; ") if res["note"] else "") + (
+            f"the reply was cut off or not valid JSON (stop reason {getattr(message, 'stop_reason', '')}); "
+            + (f"{len(part)} complete candidates kept" if part else "nothing could be read")
+            + "; see data/ai_search_last_reply.json")
     if data and not data.get("candidates"):
         res["note"] = "the model found no new projects; see data/ai_search_last_reply.json"
     rows = []
@@ -146,7 +195,10 @@ def run(settings: dict, known_titles: list[str], out_path: Path, client=None, al
         if not url or url not in found or not url.lower().startswith(("https://", "http://")):
             res["dropped_no_source"] += 1
             continue
-        rows.append({"found": today.isoformat(), **{k: str(c.get(k) or "")[:300] for k in FIELDS[1:-1]},
+        if not isinstance(c, dict):
+            continue
+        rows.append({"found": today.isoformat(), **{k: str(c.get(k) or "")[:MAX_FIELD_CHARS.get(k, 300)]
+                                                     for k in FIELDS[1:-1]},
                      "source_url": url, "approve": ""})
     res["candidates"] = _append(out_path, rows)
     return res
@@ -162,21 +214,37 @@ def _bad_request_class():
         return _Never
 
 
+class _Partial:
+    """What earlier turns returned, when a later turn fails (content of every turn so far)."""
+    def __init__(self, content, usage, stop_reason):
+        self.content, self.usage, self.stop_reason = content, usage, stop_reason
+
+
 def _call_with_resume(client, params, conf, ledger, max_resumes: int = 3):
     """A server-tool turn can pause (stop_reason pause_turn); send it back so the server continues. Every call is
-    logged and counted against the cap."""
+    logged and counted against the cap. Returns (message, dollars, error): when a later turn fails, the message
+    holds every earlier turn's content (search results and text), so nothing found so far is lost. A failure on
+    the first turn is raised (the caller decides whether to try another model)."""
     msgs = list(params["messages"])
-    spent = 0.0
-    for _ in range(max_resumes + 1):
-        msg = client.messages.create(**{**params, "messages": msgs})
+    spent, so_far, msg = 0.0, [], None
+    for turn in range(max_resumes + 1):
+        try:
+            msg = client.messages.create(**{**params, "messages": msgs})
+        except Exception as e:             # noqa: BLE001
+            if turn == 0:
+                raise
+            return _Partial(so_far, getattr(msg, "usage", None) or {}, "error"), spent, type(e).__name__
         usage = ai.usage_dict(msg.usage)
         usd = ai.call_cost(usage, params["model"], conf)
         ledger.add(usd, "web_search", params["model"], usage)
         spent += usd
+        so_far += list(msg.content or [])
         if msg.stop_reason != "pause_turn":
-            return msg, spent
+            return (_Partial(so_far, msg.usage, msg.stop_reason) if turn else msg), spent, None
+        if not ledger.allows(0.01):
+            return _Partial(so_far, msg.usage, "cap"), spent, "monthly cap reached"
         msgs = msgs + [{"role": "assistant", "content": msg.content}]
-    return msg, spent
+    return _Partial(so_far, msg.usage, msg.stop_reason), spent, None
 
 
 def _append(path: Path, rows: list[dict]) -> int:

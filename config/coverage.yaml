@@ -47,6 +47,22 @@ sources:
     url: "https://www.fisheries.noaa.gov/national/marine-mammal-protection/incidental-take-authorizations-construction-activities"
     languages: [en]
     agency: "NOAA Fisheries (U.S. National Marine Fisheries Service)"
+  # New York and Louisiana (owner, 2026-11-30): the offices said yes. Credit line "Source: <agency>" and a link to the
+  # official notice on every card. quotes_allowed: false = no quoted sentences anywhere on the site (cards, project
+  # pages, stakeholder lines, translations) until the owner decides; summaries in our own words, project name,
+  # applicant, place, notice type and comment deadline are shown. Set to true to allow short quotes again.
+  nysdec_enb:
+    name: "NYSDEC Environmental Notice Bulletin"
+    url: "https://dec.ny.gov/news/environmental-notice-bulletin"
+    languages: [en]
+    agency: "NYSDEC Environmental Notice Bulletin"
+    quotes_allowed: false
+  usace_nan:
+    name: "US Army Corps of Engineers, New York District public notices"
+    url: "https://www.nan.usace.army.mil/Missions/Regulatory/Public-Notices/"
+    languages: [en]
+    agency: "US Army Corps of Engineers, New York District"
+    quotes_allowed: false
   ny_dos:
     name: "New York Department of State federal consistency public notices"
     url: "https://dos.ny.gov/public-notices"
@@ -54,11 +70,11 @@ sources:
     agency: "New York State Department of State, Office of Planning, Development and Community Infrastructure"
     quotes: false
   la_coastal:
-    name: "Louisiana Office of Coastal Management public notices"
+    name: "Louisiana Coastal Management Public Notices"
     url: "https://www.dce.louisiana.gov/page/coastal-management-public-notices"
     languages: [en]
-    agency: "Louisiana Department of Conservation and Energy, Office of Coastal Management"
-    quotes: false
+    agency: "Louisiana Department of Energy and Natural Resources, Office of Coastal Management"
+    quotes_allowed: false
   bc_eao:
     name: "BC Environmental Assessment Office project information (EPIC)"
     url: "https://projects.eao.gov.bc.ca/"
@@ -144,10 +160,11 @@ countries:
     name: "United States"
     region_label: "State"
     status: partial
-    sources: [fed_register, noaa_ita, ca_coastal, ceqanet]
-    note: "NOAA Fisheries permits for pile driving at docks, wharves, piers and terminals, from the Federal Register and NOAA's construction authorizations page. Shown under the hard-structure profile only, because these notices are about construction noise, not marine mitigation. The Army Corps of Engineers site blocks automated access."
+    sources: [fed_register, noaa_ita, ca_coastal, ceqanet, nysdec_enb, usace_nan, la_coastal]
+    note: "NOAA Fisheries permits for pile driving at docks, wharves, piers and terminals, from the Federal Register and NOAA's construction authorizations page (hard-structure profile only). The tidal Hudson River and New York Harbor from the NYSDEC Environmental Notice Bulletin and the US Army Corps of Engineers, New York District, and the Louisiana coast from the Office of Coastal Management. The Great Lakes and upstream freshwater are not covered yet."
     regions:
-      - {name: "New York", status: coming_soon, note: "The Environmental Notice Bulletin is disallowed by robots.txt."}
+      - {name: "New York (tidal Hudson River and New York Harbor)", status: covered, sources: [nysdec_enb, usace_nan], note: "Permit notices from the tidal Hudson (the Battery up to the Federal Dam at Troy), New York Harbor, Long Island Sound and Jamaica Bay, with the New Jersey side of the harbor. The Hudson above Troy, inland rivers and the Great Lakes are not covered."}
+      - {name: "Louisiana (Gulf)", status: covered, sources: [la_coastal], note: "Coastal use permit notices for the coastal zone, bays, marsh and Gulf waters. Inland freshwater is not covered."}
       - {name: "Florida", status: coming_soon, note: "Permit data sits in JavaScript map applications."}
       - {name: "California", status: covered, sources: [ca_coastal, ceqanet], note: "California Coastal Commission monthly agendas (coastal development permit items) and CEQAnet documents in the coastal zone or naming water work, both used with written permission (November 2026)."}
       - {name: "Massachusetts", status: coming_soon, note: "The MEPA Environmental Monitor is a JavaScript application."}

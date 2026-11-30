@@ -124,9 +124,9 @@ def test_owner_rating_can_set_the_full_list_too():
     assert ai_sort.owner_rating_for(real, "bc_eao:5f7229183f4bc0002165e839", "hard-structure") == "strong"
 
 
-def test_public_coverage_note_does_not_promise_hudson_or_gulf_yet():
-    # Owner, 2026-11-29: soften the note until a NY/NJ or Gulf source is approved.
+def test_public_coverage_note_names_hudson_and_gulf_and_what_is_not_covered():
+    # Owner, 2026-11-30: New York (tidal Hudson) and Louisiana (Gulf) sources are on; the Great Lakes are not.
     from mpf import site
-    assert "limited" in site.WHAT_WE_COVER
-    for word in ("Hudson", "Gulf", "Federal Dam"):
-        assert word not in site.WHAT_WE_COVER
+    for word in ("Hudson River (tidal", "Gulf (Louisiana)", "Great Lakes", "upstream freshwater", "not covered yet"):
+        assert word in site.WHAT_WE_COVER
+    assert "limited" not in site.WHAT_WE_COVER

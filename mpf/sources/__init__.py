@@ -17,8 +17,10 @@ from mpf.sources.nl_sru import NLSRUSource
 from mpf.sources.noaa_ita import NOAAITASource
 from mpf.sources.ns_ea import NSEASource
 from mpf.sources.ny_dos import NYDOSSource
+from mpf.sources.nysdec_enb import NYSDECENBSource
 from mpf.sources.qc_ree import QCREESource
 from mpf.sources.scot_marine import ScotMarineSource
+from mpf.sources.usace_nan import USACENANSource
 
 # Web sources. The drop folder is handled separately because it reads local files.
 SOURCES = {
@@ -49,11 +51,15 @@ SOURCES = {
     # until the owner approves each one.
     "ny_dos": NYDOSSource,
     "la_coastal": LACoastalSource,
+    # Tidal Hudson, New York Harbor and the Louisiana coast (owner, 2026-11-30: the offices said yes).
+    "nysdec_enb": NYSDECENBSource,
+    "usace_nan": USACENANSource,
 }
 
 # Live sources the scheduled GitHub run reads (the DFO test set and drop folder are local only).
 LIVE_SOURCES = ["iaac", "nl_ea", "bc_eao", "dk_hoering", "scot_marine", "es_boe", "fr_eolien", "fed_register",
-                "noaa_ita", "fed_register_broad", "fr_mce", "nl_sru", "ca_coastal", "ns_ea", "ceqanet", "qc_ree", "au_epbc"]
+                "noaa_ita", "fed_register_broad", "fr_mce", "nl_sru", "ca_coastal", "ns_ea", "ceqanet", "qc_ree", "au_epbc",
+                "nysdec_enb", "usace_nan", "la_coastal"]
 
 # A page each source must be able to reach, for `python -m mpf check-access`.
 CHECK_URLS = {
@@ -69,4 +75,7 @@ CHECK_URLS = {
     "ceqanet": "https://ceqanet.lci.ca.gov/Search/Recent",
     "qc_ree": "https://www.ree.environnement.gouv.qc.ca/index.asp",
     "au_epbc": "https://epbcpublicportal.environment.gov.au/all-referrals/",
+    "nysdec_enb": "https://dec.ny.gov/sitemap.xml",
+    "usace_nan": "https://www.nan.usace.army.mil/Missions/Regulatory/Public-Notices/",
+    "la_coastal": "https://www.dce.louisiana.gov/page/coastal-management-public-notices",
 }

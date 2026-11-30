@@ -246,6 +246,13 @@ def is_freshwater(row: dict, conf: dict | None) -> bool:
     if conf.get("upper_hudson") and re.search(r"\bHudson\b", text) and re.search(conf["upper_hudson"], text) \
             and not re.search(r"(?i)\b(downstream|below|south) of the Federal Dam", text):
         return True
+    if conf.get("stream_site"):
+        title = row.get("title") or ""
+        head = f"{title} {text[:600]}"
+        rest = re.sub(r"(?i)\b(?:on|along|near|at|of|beside|by|above) the (?:west |east |north |south )?(?:bank|shore|side) of the Hudson River\b|"
+                      r"\bHudson River\b|\bHudson\b", " ", clean)   # naming the nearby Hudson is not tidal work
+        if re.search(conf["stream_site"], head) and not re.search(conf.get("stream_tidal") or r"(?!x)x", rest):
+            return True
     lake_text = re.sub(conf["tidal_lakes"], " ", text) if conf.get("tidal_lakes") else text
     lake = re.search(conf["lake"], lake_text)
     if lake and not re.search(conf["salt"], clean):

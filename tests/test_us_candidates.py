@@ -3,7 +3,7 @@
 The pages below are small made-up copies of each site's layout (no real private person's name is kept in the repo).
 """
 from mpf.config import load_settings
-from mpf.sources import LIVE_SOURCES, SOURCES
+from mpf.sources import CHECK_URLS, LIVE_SOURCES, SOURCES
 from mpf.sources import la_coastal, ny_dos
 
 LA_PAGE = """<html><body>
@@ -44,11 +44,20 @@ class _Client:
         return self.html.encode("utf-8")
 
 
-def test_both_candidate_sources_are_registered_but_off_and_not_weekly():
+def test_new_york_and_louisiana_sources_each_have_their_own_switch_and_run_weekly():
+    # Owner, 2026-11-30: NYSDEC ENB, Army Corps New York District and Louisiana are on; NY DOS stays off.
     settings = load_settings()
-    for name in ("ny_dos", "la_coastal"):
-        assert name in SOURCES and name not in LIVE_SOURCES
-        assert settings["sources"][name]["enabled"] is False
+    assert "ny_dos" in SOURCES and "ny_dos" not in LIVE_SOURCES and settings["sources"]["ny_dos"]["enabled"] is False
+    for name in ("nysdec_enb", "usace_nan", "la_coastal"):
+        conf = settings["sources"][name]
+        assert name in SOURCES and name in LIVE_SOURCES and conf["enabled"] is True
+        assert int(conf["min_days_between_reads"]) >= 6                 # weekly
+        assert "{contact}" in conf["user_agent"] and conf["user_agent"].startswith("MarineProjectFinder/")
+        assert settings["http"]["host_delays"][CHECK_URLS[name].split("/")[2]] >= 5   # one request at a time, slowly
+    assert "usace.army.mil" not in settings["http"]["never_fetch"]
+    # No Great Lakes (Buffalo District) reader.
+    assert not any("lrb" in u or "buffalo" in u.lower() for u in CHECK_URLS.values())
+    assert not any("buffalo" in n or "lrb" in n for n in SOURCES)
 
 
 def test_louisiana_list_keeps_public_works_and_drops_private_and_oil_lines():

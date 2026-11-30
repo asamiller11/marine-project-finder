@@ -28,6 +28,8 @@ marine_context_ignore: '\b(?:[Cc]ity|[Tt]own|[Vv]illage|[Tt]ownship|[Cc]ounty|[M
 size_context:
   window: 60
   near: '\b(rock|rocks|stone|armou?r|riprap|rip rap|fill|infill|reclaim\w*|reclamation|footprint|area|wall|walls|seawall|revetment|breakwater|jett(y|ies)|groyne|quay|wharf|wharves|berth|pier|dock|causeway|shoreline|coastline|linear|long|length|wide|bulkhead|dredg\w*|seabed|sediment|hectares?|cable|cables|corridor|marina|slips?|platform|caisson|pile|piles|foundation|channel|basin|beach|structure|works|enrochements?|quai|quais|digues?|remblai|superficie|longueur|linéaire|perré|berges?|murs?|brise-lames?|jetée|dique|diques|escolleras?|muelles?|kaj|kaje|mole|moler|kade|kademuur|golfbreker|marsh|marshes|wetlands?|habitat|eelgrass|seagrass|kelp|reefs?|intertidal|subtidal|mudflats?|oyster|shellfish|impact\w*|disturb\w*|loss|restor\w*|marais|herbier)\b'
+  # A length needs a structure word near it (not only habitat words, which name features and their distances).
+  near_length: '\b(rock|rocks|stone|armou?r|riprap|rip rap|fill|infill|reclaim\w*|reclamation|footprint|wall|walls|seawall|revetment|breakwater|jett(y|ies)|groyne|quay|wharf|wharves|berth|pier|dock|causeway|shoreline|coastline|linear|long|length|bulkhead|dredg\w*|seabed|cable|cables|corridor|marina|slips?|platform|caisson|pile|piles|foundation|channel|basin|beach|structure|works|enrochements?|quai|quais|digues?|remblai|longueur|linéaire|perré|berges?|murs?|brise-lames?|jetée|dique|diques|escolleras?|muelles?|kaj|kaje|mole|moler|kade|kademuur|golfbreker)\b'
   not_near_volume: '\b(tanks?|storage|store|stored|stores|fuel|fuels|LNG|LPG|petroleum|oil|gas|liquids?|condensate|capacity|reservoirs?|potable|water supply|réservoirs?|entreposage|stockage|carburant)\b'
 
 # Words that show the work is in or next to the sea or an estuary.
@@ -390,6 +392,11 @@ freshwater:
   great_lakes: '\bGreat Lakes\b|\bLake (Superior|Michigan|Huron|Erie|Ontario|Champlain|St\.? Clair)\b'
   strict_salt: '(?i)\b(tidal|intertidal|subtidal|estuar\w*|saltwater|salt water|seawater|brackish|ocean|atlantic|pacific|gulf of (mexico|america|st\.? lawrence))\b'
   # The Hudson is tidal up to the Federal Dam at Troy (owner, 2026-11-29). Above it (or named non-tidal): freshwater.
+  # Upstream freshwater (West Point, owner, 2026-11-30): works on a brook, stream or tributary, with no tidal or
+  # salt-water words, are freshwater even when the place sits on the tidal Hudson or a bay. Read in the title and
+  # the first paragraph; tidal and salt words are read in the whole notice.
+  stream_site: '(?i)\b(brooks?|streams?|stream ?beds?|tributar(y|ies)|intermittent|headwaters?|non-?tidal (creek|river|reach))\b'
+  stream_tidal: '(?i)\b(tidal|intertidal|subtidal|tide|tides|high tide|mean high water|MHW|salt ?marsh|brackish|estuar\w*|saltwater|salt water|seawater|ocean|sea|bay|harbou?r|sound|Article 25)\b'
   upper_hudson: '(?i)\b(upper Hudson|Fort Edward|Hudson Falls|Glens Falls|Schuylerville|Stillwater|Mechanicville|Champlain Canal|Mohawk River|(upstream|above|north) of the Federal Dam|non-?tidal)\b'
 
 # MAINTENANCE DREDGING. A notice that only re-dredges an existing berth or channel (no new structure),
@@ -404,7 +411,7 @@ maintenance_dredging:
 # ---------------------------------------------------------------------------
 # BUYER PROFILES. "All habitat work" is the general score above, unchanged. Each profile below
 # re-weights the groups above (0 or left out = ignored) and adds its own keyword groups. Same tiers
-# and cut-offs as the general score (Strong 60+, Possible 35-59, Weak 20-34), same size table and caps.
+# and cut-offs as the general score (Strong 57+, Possible 35-56, Weak 20-34; tiers in settings.yaml), same size table and caps.
 # A project is listed for a profile only if it matches at least one of the profile's "core" groups.
 # A project that the general score does not list joins a profile only at Possible (35) or above.
 # These are rule-based guesses. A flag never means mitigation is required.
@@ -716,6 +723,12 @@ assessment:
   # A change to an already approved project: the main design is set. At most Possible.
   amendment_title: '\b(variation|amendment|amend|modification|modify)\b'
   approved_before: '\b(granted consent|consent (was|has been) granted|was consented|has been consented|already (approved|consented|permitted)|ministers granted|previously (approved|consented|authori[sz]ed))\b'
+  # Small local works (Tobermory, owner, 2026-11-30): when every size of the works found is below all of these,
+  # the project is at most Possible. A notice with no size, or with a power (MW) or berth count, is not "small".
+  small_works:
+    max_length_m: 150
+    max_area_m2: 2500
+    max_volume_m3: 5000
   # Floors (hard-structure): never below Possible, unless a Weak cap or the stage cap applies.
   floor_profiles: [hard-structure]
   floors:

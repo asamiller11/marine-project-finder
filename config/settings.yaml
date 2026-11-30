@@ -11,6 +11,10 @@ http:
     api.gdeltproject.org: 6
     # EPBC portal pages are read in a browser (each page loads several files): go slowly.
     epbcpublicportal.environment.gov.au: 6
+    # New York and Louisiana readers (owner, 2026-11-30): one request at a time, slowly.
+    dec.ny.gov: 8
+    www.nan.usace.army.mil: 8
+    www.dce.louisiana.gov: 8
   # List pages (which change) are re-fetched at most this often.
   # Detail pages (one project) are fetched once and never again.
   list_page_max_age_hours: 20
@@ -21,7 +25,9 @@ http:
     - "egisp.dfo-mpo.gc.ca"
     - "/arcgis/"
     - "donneesquebec.ca/recherche/api/"
-    - "usace.army.mil"
+    # usace.army.mil was here since the start. Removed (owner, 2026-11-30) so the New York District reader (usace_nan)
+    # may try its one list page; the District's robots.txt and any 401/403/429 still decide, and no other reader
+    # requests Army Corps pages.
 
 data_dir: data          # cache, database and raw files live here (not in git)
 drop_dir: drop          # put hand-saved PDF, HTML or text files here
@@ -108,6 +114,31 @@ sources:
     # NOAA Fisheries construction ITA page. US public domain; robots.txt allows it. One request per run.
     # ON (owner, 2026-11-17), shown under the hard-structure profile only.
     enabled: true
+  # New York and Louisiana (owner, 2026-11-30): the offices said yes; the exact emails come later (date and quote go in
+  # each permission block then). Each source has its own switch. All three: read weekly (min_days_between_reads),
+  # one request at a time with an 8 second wait (http.host_delays), and a User-Agent with a contact. {contact} is
+  # the owner's email, read from the MPF_CONTACT_EMAIL environment variable (never written in this file); without
+  # it the project page is the contact. If a site blocks or fails, that source stops and the rest of the update
+  # carries on (reported in the run log). Quotes: config/coverage.yaml quotes_allowed (false for all three).
+  nysdec_enb:
+    # NYSDEC Environmental Notice Bulletin. robots.txt allows the notice pages and the sitemap (not the bulletin's
+    # list page, which is never read). Completed applications in DEC Regions 1-4 that name tidal or coastal waters.
+    enabled: true
+    user_agent: "MarineProjectFinder/0.1 (MitiMark weekly public-notice reader; contact {contact}; +https://github.com/asamiller11/marine-project-finder)"
+    min_days_between_reads: 6
+    lookback_days: 35
+    max_notice_pages: 80
+    categories: [completed-application]
+    permission: {basis: a, from: "New York State Department of Environmental Conservation", date: "", quote: "",
+                 reported_by_owner: "2026-11-30"}
+  usace_nan:
+    # US Army Corps of Engineers, New York District public notices (list page only). On 2026-11-29 its robots.txt
+    # answered HTTP 403: the reader stops at once and is reported; we never work around it.
+    enabled: true
+    user_agent: "MarineProjectFinder/0.1 (MitiMark weekly public-notice reader; contact {contact}; +https://github.com/asamiller11/marine-project-finder)"
+    min_days_between_reads: 6
+    permission: {basis: a, from: "US Army Corps of Engineers, New York District", date: "", quote: "",
+                 reported_by_owner: "2026-11-30"}
   ny_dos:
     # New York Department of State federal consistency notices (https://dos.ny.gov/public-notices). robots.txt
     # allows the page; the site's disclaimer sets no limit on reuse (checked 2026-11-29). One request per run.
@@ -117,8 +148,12 @@ sources:
     # Louisiana Office of Coastal Management public notices (list page only). robots.txt allows the list; the linked
     # documents on sonlite.dnr.state.la.us are disallowed for all robots and never read. No terms limiting reuse were
     # found (privacy policy only, checked 2026-11-29). One request per run. Private persons' own works and oil and
-    # gas lines are left out. OFF until the owner approves (2026-11-29).
-    enabled: false
+    # gas lines are left out. ON (owner, 2026-11-30: the office said yes).
+    enabled: true
+    user_agent: "MarineProjectFinder/0.1 (MitiMark weekly public-notice reader; contact {contact}; +https://github.com/asamiller11/marine-project-finder)"
+    min_days_between_reads: 6
+    permission: {basis: a, from: "Louisiana Department of Energy and Natural Resources, Office of Coastal Management", date: "",
+                 quote: "", reported_by_owner: "2026-11-30"}
   fed_register_broad:
     # Federal Register API, broader construction and restoration searches. Public domain. One request per term.
     enabled: false
@@ -231,7 +266,8 @@ review:
 
 tiers:
   # Score thresholds. Below weak_min = "Probably not relevant".
-  strong_min: 60
+  # 57 (owner, 2026-11-30: "a little more lenient"; was 60). Caps follow it (a capped project stays at 56 or below).
+  strong_min: 57
   possible_min: 35
   weak_min: 20
   # Titles matching these always go to "Probably not relevant" (quarries, pits, etc.).
@@ -346,6 +382,8 @@ ai:
       - "Washington, Oregon and Alaska coasts, United States"
       - "Scotland, United Kingdom"
       - "Australia (coast and Commonwealth waters)"
+      - "Tidal Hudson River (the Battery to the Federal Dam at Troy), New York Harbor, Long Island Sound and Jamaica Bay, United States"
+      - "Louisiana coast, bays, marshes and Gulf waters, United States"
     blocked_domains:            # sites that refuse automated reading (never worked around)
       - canadabuys.canada.ca
       - find-tender.service.gov.uk

@@ -60,11 +60,65 @@ def lead(text: str, title: str = "", limit: int = 500) -> str:
     return para[:limit]
 
 
-def caps(row: dict, hs_groups: set, conf: dict) -> list[tuple[str, str]]:
+THRESHOLD = re.compile(r"\b(exceed\w*|threshold|thresholds|more than|less than|greater than|minimum of|maximum of)\b[^.]{0,25}$", re.I)
+
+
+def works_sizes(text: str, scoring: dict) -> list[dict]:
+    """Sizes of the works themselves: the same filters as the scores (size_context, and no size from a sentence
+    about past works or written as a distance)."""
+    from mpf.extract import extract_sizes
+    from mpf.score import size_in_context
+    pr = scoring.get("profile_rules") or {}
+    doubt, before = _rx(pr, "doubtful_size_sentence"), _rx(pr, "doubtful_size_before")
+    sc = scoring.get("size_context") or {}
+    comp = ((scoring.get("profiles") or {}).get("hard-structure") or {}).get("components")
+    if comp:
+        from mpf.profiles import split_components
+        text = split_components(text or "", comp)[0]        # onshore-only sentences are not the marine works
+    out = []
+    for s in extract_sizes(text or ""):
+        q = s.get("quote") or ""
+        i = q.find(s.get("matched") or "\0")
+        if doubt and doubt.search(q) or before and i >= 0 and before.search(q[max(0, i - 30):i]):
+            continue
+        if THRESHOLD.search(q[max(0, i - 40):i] if i >= 0 else q):
+            continue                                            # "does not exceed 1 hectare" is a legal threshold
+        letters = re.sub(r"[^A-Za-z]", "", q)
+        if len(letters) > 20 and sum(c.isupper() for c in letters) > 0.8 * len(letters):
+            continue                                            # drawing labels ("9800M2 AS SHOWN")
+        if sc and not size_in_context(s, sc, text):
+            continue
+        out.append(s)
+    return out
+
+
+def small_works(row: dict, scoring: dict, conf: dict) -> str | None:
+    """The reason, when every size of the works is small (Tobermory, owner, 2026-11-30): tiny local works are at
+    most Possible. A notice with no size of the works is not "small"; any power (MW) or berth count is not small."""
+    lim = conf.get("small_works") or {}
+    if not lim:
+        return None
+    sizes = works_sizes(row.get("full_text") or "", scoring)
+    kinds = {s["kind"] for s in sizes}
+    if not sizes or kinds - {"length_m", "area_m2", "volume_m3"}:
+        return None
+    big = {k: max(s["value"] for s in sizes if s["kind"] == k) for k in kinds}
+    limits = {"length_m": lim.get("max_length_m", 150), "area_m2": lim.get("max_area_m2", 2500),
+              "volume_m3": lim.get("max_volume_m3", 5000)}
+    if all(v < limits[k] for k, v in big.items()):
+        top = max(sizes, key=lambda s: s["value"] / limits[s["kind"]])
+        return f"small local works (largest size of the works: {top['matched']})"
+    return None
+
+
+def caps(row: dict, hs_groups: set, conf: dict, scoring: dict | None = None) -> list[tuple[str, str]]:
     """[(cap tier, reason)] from the notice wording."""
     title = row.get("title") or ""
     text = row.get("full_text") or ""
     out = []
+    sw = small_works(row, scoring or {}, conf) if scoring is not None else None
+    if sw:
+        out.append(("possible", sw))
     st, ss = _rx(conf, "survey_title"), _rx(conf, "survey_title_structure")
     head = f"{title} {lead(text, title, int(conf.get('survey_lead_chars', 500)))}"
     if st and st.search(head) and not (ss and ss.search(head)):
@@ -134,7 +188,7 @@ def apply_assessment(rec: dict, row: dict, scoring: dict, tiers_conf: dict) -> N
     own = row.get("source") in PROFILE_ONLY_SOURCES
     hs = rec["profiles"].get("hard-structure") or {}
     hs_groups = set(hs.get("groups") or [])
-    cap_list = caps(row, hs_groups, conf)
+    cap_list = caps(row, hs_groups, conf, scoring)
     stage_cap = {"decided": "possible", "under_construction": "weak"}.get((rec.get("win") or {}).get("stage"))
 
     def adjust(score: int, listed: bool, floor_groups: set | None) -> tuple[int, list[str]]:

@@ -219,7 +219,9 @@ def test_summary_shown_with_label_but_owner_summary_wins():
     ai_summary.apply_saved(mine, ROW, ans)
     assert mine["summary"] == "Mine."
     from mpf.site import _summary_html
-    assert "written by AI" in _summary_html({**rec, "language": "en"})
+    assert "Summarized automatically from the official notice. Always check the original notice." in _summary_html({**rec, "language": "en"})
+    assert "written by AI" not in _summary_html({**rec, "language": "en"})
+    assert "Vérifiez toujours l&#x27;avis original" in _summary_html({**rec, "language": "fr"})
 
 
 def _search_settings(settings):

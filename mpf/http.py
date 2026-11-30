@@ -161,6 +161,17 @@ class PoliteClient:
         self.exceptions: dict[str, dict] = {}       # source name -> valid robots_exception
         self.exceptions_used: dict[str, int] = {}   # source name -> requests robots.txt alone would have refused
         self.refused_hosts: dict[str, str] = {}     # host -> why it refused us (401, 403, 429) this run
+        # A source can name itself more fully (owner, 2026-11-30: the New York and Louisiana readers send a User-Agent
+        # with a contact email). The product token stays the same, so robots.txt rules for it still apply.
+        self.source_agents: dict[str, str] = {}
+        import os
+        contact = os.environ.get("MPF_CONTACT_EMAIL", "").strip()
+        if not re.fullmatch(r"[^@\s;()]+@[^@\s;()]+\.[A-Za-z]{2,}", contact):
+            contact = "via the project page"
+        for name, conf in (settings.get("sources") or {}).items():
+            ua = (conf or {}).get("user_agent")
+            if ua and str(ua).split("/")[0] == self.agent_token:
+                self.source_agents[name] = str(ua).replace("{contact}", contact)
 
     def set_exceptions(self, sources_conf: dict) -> list[str]:
         """Read every source's robots_exception from config. Returns notes about incomplete blocks."""
@@ -269,6 +280,10 @@ class PoliteClient:
             if robots.crawl_delay is not None:
                 delay = max(delay, robots.crawl_delay)
         self._wait(host, delay)
+
+        ua = self.source_agents.get(self.current_source or "")
+        if ua:
+            headers = {**(headers or {}), "User-Agent": ua}
 
         def send():
             if form is not None:

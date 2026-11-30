@@ -1,7 +1,7 @@
 """Step 3 of sorting v3 (owner, 2026-11-28): a plain-English two-sentence summary per listed project.
 
 "What is being built and why it may need marine work." Written by claude-haiku-5-5 from the notice only, saved in
-data/ai_cache.json by a hash of the notice text, and shown on the project page labelled as written by AI. A summary
+data/ai_cache.json by a hash of the notice text, and shown on the project page with the label in LABEL. A summary
 the owner writes in the review file still wins. Checks before a summary is used: one exact quote from the notice
 supports it, at most two sentences and 400 characters, no em or en dashes (replaced), no hype words, and never a
 claim that mitigation is required.
@@ -17,7 +17,9 @@ from mpf.llm import verify_quotes
 TASK = "summary"
 PROMPT_VERSION = "summary-v2"      # v2 adds the five facts (owner, Step 5, 2026-11-28); length line tightened the
 # same day (answers already saved meet it: two sentences, 450 characters at most), so the version is unchanged
-LABEL = "Summary written by AI from the notice. Check the official notice before relying on it."
+# Owner, 2026-11-30: the same words everywhere, and in French on French notices.
+LABEL = "Summarized automatically from the official notice. Always check the original notice."
+LABEL_FR = "Résumé automatiquement à partir de l'avis officiel. Vérifiez toujours l'avis original."
 
 SYSTEM = """You write short summaries of public notices about construction projects for MitiMark, a service for
 small marine eco-engineering firms (habitat-friendly seawalls, rock armour units, scour protection, reef modules).

@@ -11,7 +11,7 @@ Noise (owner, 2026-11-29): a private person's own pier, boat house or bulkhead i
 name; oil and gas well, flowline and pipeline lines are left out. Marsh creation is capped by the soft-habitat rule
 in mpf/assess.py, as for every source.
 
-OFF by default (settings.yaml sources.la_coastal.enabled). Not in the weekly update until the owner approves it.
+ON since 2026-11-30 (owner: the office said yes). Read weekly; switch: settings.yaml sources.la_coastal.enabled.
 """
 from __future__ import annotations
 
@@ -117,7 +117,7 @@ class LACoastalSource(Source):
 
     def fetch(self) -> Iterator[Item]:
         try:
-            html = self.client.get(PAGE, list_page=True).decode("utf-8", "replace")
+            html = self.get_list(PAGE).decode("utf-8", "replace")
         except Blocked as e:
             self.log.append(f"STOPPED: {e}")
             return

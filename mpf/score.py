@@ -43,6 +43,10 @@ def size_in_context(size: dict, conf: dict, text: str = "") -> bool:
         return False
     if conf.get("near") and not re.search(conf["near"], near, re.IGNORECASE):
         return False
+    # A length next to habitat words only ("Kelp Bed 1.9 km" in a table of distances) is not the length of the
+    # works (Tobermory, owner, 2026-11-30): a length needs a structure word near it.
+    if size["kind"] == "length_m" and conf.get("near_length") and not re.search(conf["near_length"], near, re.IGNORECASE):
+        return False
     return True
 
 

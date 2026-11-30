@@ -59,7 +59,11 @@ _UNDER_CONSTRUCTION_TEXT = re.compile(
     r"\b(?:is|are) (?:currently |now )?building\b|"
     r"\b(?:main |construction |marine works )?contract (?:has been |was )?awarded\b|\bawarded the (?:main |construction |marine )?contract\b|"
     r"\b(?:contractor|builder|construction partner)s? (?:has been |have been |was |were )?(?:appointed|selected|engaged|mobili[sz]ed)\b|"
-    r"\btravaux (?:ont |sont )(?:débuté|commencé|en cours)", re.IGNORECASE)
+    r"\btravaux (?:ont |sont )(?:débuté|commencé|en cours)|"
+    # Follow-up reports on a phase that is already built (Outardes, 2026-11-30: "Suivi 1 de la phase II de
+    # l'enrochement"), or post-construction monitoring: the works are under way.
+    r"\bsuivi \d* ?de la phase [IVX\d]+\b|\bpost-construction monitoring\b|\bphase [IVX\d]+ (?:was|has been) (?:completed|built)\b",
+    re.IGNORECASE)
 _PRE_APPLICATION = re.compile(r"pre-application|\bscreening opinion\b|\bscoping (?:opinion|report|request)\b|\bscreening (?:opinion )?request\b|"
                               r"initial project description|\bplanning phase\b", re.IGNORECASE)
 
