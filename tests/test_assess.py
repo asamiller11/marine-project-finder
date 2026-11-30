@@ -138,3 +138,31 @@ def test_additional_berths_plural_is_a_floor():
     pat = load_scoring()["assessment"]["floors"]["new_berth"]
     assert re.search(pat, "construction of a new marine lift and additional berths", re.I)
     assert re.search(pat, "an additional berth", re.I)
+
+
+def test_louisiana_titles_naming_pier_bulkhead_shoreline_or_dredging_list_at_weak_at_least():
+    # Owner, 2026-11-30: Louisiana list titles are short, so they score low. Named works list at Weak at least.
+    from mpf.assess import source_floor
+    conf = A
+    tiers = {"strong_min": 57, "possible_min": 35, "weak_min": 20}
+
+    def rec(score):
+        return {"score": score, "tier": "notrel", "profiles": {"hard-structure": {"score": 12, "tier": "notrel"}}}
+
+    for title, hs in [("Lower Lafitte Playground Pier Repairs", True), ("11406 LA-14 Pier and Bulkhead Additions", True),
+                      ("Laketown Shoreline Protection", True), ("Bayou St. Vincent Dredging", False)]:
+        r = rec(12)
+        source_floor(r, {"source": "la_coastal", "title": title}, conf, tiers, [])
+        assert (r["score"], r["tier"]) == (20, "weak"), title
+        assert (r["profiles"]["hard-structure"]["tier"] == "weak") is hs, title
+    # Not named, another source, a higher score, or withdrawn: unchanged.
+    for row, start in [({"source": "la_coastal", "title": "Amite River Sediment Removal Project"}, 0),
+                       ({"source": "ceqanet", "title": "Marina Pier Repairs"}, 5),
+                       ({"source": "la_coastal", "title": "Dulac Fishing Pier", "stage": "withdrawn"}, 15)]:
+        r = rec(start)
+        source_floor(r, row, conf, tiers, [])
+        assert r["tier"] == "notrel" and r["score"] == start, row
+    r = rec(40)
+    r["tier"] = "possible"
+    source_floor(r, {"source": "la_coastal", "title": "Bayou St. Vincent Dredging"}, conf, tiers, [])
+    assert (r["score"], r["tier"]) == (40, "possible")

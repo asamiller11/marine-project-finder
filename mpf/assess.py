@@ -163,6 +163,29 @@ def floor_reason(row: dict, groups: set, conf: dict) -> str | None:
     return None
 
 
+def source_floor(rec: dict, row: dict, conf: dict, tiers_conf: dict, notes: list) -> None:
+    """Weak at least for a source's titles that name the works (assessment.source_floors; Louisiana, owner 2026-11-30).
+    Runs after the marine gate (gated projects never get here) and never lifts a withdrawn project."""
+    rules = (conf.get("source_floors") or {}).get(row.get("source")) or {}
+    if not rules or (row.get("stage") or "").lower().startswith("withdrawn"):
+        return
+    title = row.get("title") or ""
+    weak_min = int(tiers_conf.get("weak_min", 20))
+    why = "raised to Weak: the notice names {} (Louisiana list titles are short)"
+    gen = rules.get("general")
+    m = re.search(gen, title, re.I) if gen else None
+    if m and int(rec.get("score") or 0) < weak_min:
+        rec.update(score=weak_min, tier="weak", tier_label=TIER_LABELS["weak"],
+                   tier_reason=why.format(m.group(0).lower()))
+        notes.append(why.format(m.group(0).lower()))
+    for key, pat in rules.items():
+        p = (rec.get("profiles") or {}).get(key)
+        m = re.search(pat, title, re.I) if p is not None else None
+        if m and int(p.get("score") or 0) < weak_min:
+            p.update(score=weak_min, tier="weak", tier_label=TIER_LABELS["weak"],
+                     because=f"{p.get('because') or ''} ({why.format(m.group(0).lower())})".strip())
+
+
 def _cap(score: int, tier_name: str, tiers_conf: dict) -> int:
     return min(score, CAP_SCORE[tier_name](tiers_conf))
 
@@ -238,6 +261,7 @@ def apply_assessment(rec: dict, row: dict, scoring: dict, tiers_conf: dict) -> N
             notes += why
     if any("separate referral" in (p.get("because") or "") for p in rec["profiles"].values()):
         check.append("part of a bigger project: turbines or foundations are in a separate referral")
+    source_floor(rec, row, conf, tiers_conf, notes)
     cap_tiers = [t for t, _ in cap_list] + ([stage_cap] if stage_cap else [])
     max_tier = max(cap_tiers, key=TIER_ORDER.index) if cap_tiers else None
     rec["assess"] = {"gate": None, "notes": list(dict.fromkeys(notes)), "needs_check": list(dict.fromkeys(check)),

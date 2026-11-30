@@ -66,3 +66,7 @@ test:hudson-westpoint-brook,hard-structure,exclude,"TEST NOTICE - Stream Bed and
 test:hudson-westpoint-south-dock,hard-structure,listed,"TEST NOTICE - South Dock Wharf Rebuild and Riprap, West Point, Hudson River","West Point is on the tidal Hudson (Battery to the Federal Dam at Troy): shore works there are marine (owner, 2026-11-30)"
 qc_ree:3211-02-235,all,weak,Programme décennal de protection des berges de la rivière aux Outardes et du fleuve Saint-Laurent,"Status: 'Décision rendue' is a decision; follow-up reports on built phases mean the work is under way (owner, 2026-11-30)"
 scot_marine:screening request tobermory ferry terminal scr 0134,hard-structure,possible,Screening Request – Tobermory Ferry Terminal – SCR-0134,"Tiny local works (120 m aligning structure, 350 m2 reclaimed): not Strong (owner, 2026-11-30)"
+la_coastal:P20260808,hard-structure,weak,Laketown Shoreline Protection,"Louisiana list title names shoreline protection: Weak at least (owner, 2026-11-30)"
+la_coastal:P20260808,all,weak,Laketown Shoreline Protection,"Louisiana list title names shoreline protection: Weak at least on the full list (owner, 2026-11-30)"
+la_coastal:P20260888,all,weak,Bayou St. Vincent Dredging,"Louisiana list title names dredging: Weak at least on the full list (owner, 2026-11-30)"
+la_coastal:P20260888,hard-structure,exclude,Bayou St. Vincent Dredging,"Dredging is not a hard structure: the Louisiana floor does not add it to the hard-structure view (owner, 2026-11-30)"

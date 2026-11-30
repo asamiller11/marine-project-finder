@@ -729,6 +729,13 @@ assessment:
     max_length_m: 150
     max_area_m2: 2500
     max_volume_m3: 5000
+  # Louisiana (owner, 2026-11-30): the list page gives only a short title, so these notices score low. A title that
+  # names a pier, bulkhead, shoreline protection or dredging is listed at Weak at least (general list). The
+  # hard-structure view gets the same floor for the structures only (not dredging). Never lifts past the marine gate.
+  source_floors:
+    la_coastal:
+      general: '\b(piers?|bulkheads?|shoreline protection|dredg\w*)\b'
+      hard-structure: '\b(piers?|bulkheads?|shoreline protection)\b'
   # Floors (hard-structure): never below Possible, unless a Weak cap or the stage cap applies.
   floor_profiles: [hard-structure]
   floors:
