@@ -150,3 +150,28 @@ def test_projects_grouped_by_country_with_chips_paging_and_per_country_weak(tmp_
     for t in ("--ct0:", "--ct1:", "--ct2:"):
         assert css.count(t) == 2                                    # light and dark tints
     assert ".csec+.csec{margin-top:calc(-1 * var(--cdiv))" in css   # curved divider between countries
+
+
+def test_old_note_pill_is_readable_in_both_themes_and_lines_up_with_the_badge():
+    # Owner, 2026-11-30: the "Old: ..." pill was a near-white pill with near-white text in the dark theme.
+    import re
+    from mpf import site
+
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+
+    def ratio(a, b):
+        hi, lo = sorted([lum(a), lum(b)], reverse=True)
+        return (hi + .05) / (lo + .05)
+
+    css = site.CSS
+    rule = re.search(r"\.badge\.old\{([^}]*)\}", css).group(1)
+    assert "var(--old-bg)" in rule and "var(--old-text)" in rule and "--tint" not in rule
+    assert "margin-left" not in rule and "nowrap" not in rule      # wraps under the badge, inside the card
+    light, dark = css.split("@media (prefers-color-scheme:dark)", 1)
+    for part in (light, dark.split("}}", 1)[0]):
+        bg = re.search(r"--old-bg:(#[0-9A-Fa-f]{6})", part).group(1)
+        fg = re.search(r"--old-text:(#[0-9A-Fa-f]{6})", part).group(1)
+        assert ratio(bg, fg) >= 4.5, (bg, fg)
