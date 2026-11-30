@@ -140,7 +140,15 @@ def cmd_ingest(args, settings):
 
 def cmd_score(args, settings):
     conn = _open(settings)
-    rules = load_scoring()
+    n, rules = score_all(conn, settings)
+    live = conn.execute("SELECT COUNT(*), SUM(flagged) FROM items WHERE is_test_set=0").fetchone()
+    print(f"Scored {n} items. Live sources: {live[0]} items, {live[1] or 0} flagged "
+          f"(score >= {rules['flag_threshold']}).")
+
+
+def score_all(conn, settings, rules: dict | None = None) -> tuple[int, dict]:
+    """Score every item in conn and store the results (also used by `mpf golden` on an in-memory copy)."""
+    rules = rules or load_scoring()
     t = settings.get("timing", {})
     now = today()
     rows = conn.execute("SELECT * FROM items").fetchall()
@@ -171,9 +179,24 @@ def cmd_score(args, settings):
              json.dumps(s["reasons"], ensure_ascii=False), json.dumps(s["facts"], ensure_ascii=False),
              tm["stage"], tm["timing"], tm["days_to_deadline"], int(tm["too_late"]), row["key"]))
     conn.commit()
-    live = conn.execute("SELECT COUNT(*), SUM(flagged) FROM items WHERE is_test_set=0").fetchone()
-    print(f"Scored {len(rows)} items. Live sources: {live[0]} items, {live[1] or 0} flagged "
-          f"(score >= {rules['flag_threshold']}).")
+    return len(rows), rules
+
+
+def cmd_golden(args, settings):
+    from mpf import golden
+    if args.action == "add":
+        if not (args.key and args.rating):
+            print('Usage: python -m mpf golden add KEY RATING "note" [--profile all]')
+            return 2
+        row = golden.add(args.key, args.rating, args.note, args.profile, settings)
+        print(f"Added: {row['key']} ({row['profile']}) should be {row['expected']}. {row['title']}")
+        return 0
+    results = golden.run(settings)
+    print(golden.report(results, golden.load_baseline()))
+    if args.save_baseline:
+        golden.save_baseline(results)
+        print(f"Saved as the baseline: {golden.BASELINE.relative_to(golden.ROOT)}")
+    return 0
 
 
 def _print_item(r):
@@ -408,6 +431,102 @@ def cmd_auto(args, settings):
         print(autoupdate.kick(settings, upload=True))
 
 
+def _records_for_ai(settings, with_ai: bool):
+    from mpf import review, site
+    conn = _open(settings)
+    conn.row_factory = __import__("sqlite3").Row
+    st = settings if with_ai else {**settings, "_no_ai": True}
+    records, _ = site.build_public_records(conn, review.read_review(_review_path(settings)), st, today(),
+                                           previous=site.load_previous(ROOT / "site"))
+    rows = {r["key"]: dict(r) for r in conn.execute("SELECT * FROM items")}
+    return records, rows
+
+
+def _ai_extra(args, settings, conf, ledger):
+    """Step 5 AI parts: cost first; nothing is sent without --go (or the weekly switch for the self-audit)."""
+    from mpf import ai, ai_extras
+    records, rows = _records_for_ai(settings, True)
+    if args.action == "audit":
+        job = ai_extras.audit_job(records, rows, settings)
+    elif args.action == "dupes":
+        job, pairs = ai_extras.dupes_job(records, rows, settings)
+        print(f"Close title pairs (same country and province): {len(pairs)}")
+    else:
+        conn = _open(settings)
+        conn.row_factory = __import__("sqlite3").Row
+        job = ai_extras.translate_job(ai_extras.french_rows(conn), settings)
+    n, usd = ai_extras.estimate(job, settings)
+    print(f"{args.action}: {len(job.items)} requests, {n} not yet saved; cost at most ${usd:.4f} "
+          f"(this month so far ${ledger.spent:.4f} of ${ledger.cap:.2f}).")
+    weekly_ok = args.action == "audit" and args.weekly and (conf.get("self_audit") or {}).get("enabled")
+    if not (args.go or weekly_ok):
+        print("Nothing sent. Add --go to run it.")
+        return 0
+    out = ai.run_job(job, settings, ledger=ledger)
+    print(f"  {job.task}: {out['asked']} sent, {out['answered']} answers kept, {out['rejected']} not used, "
+          f"{out['pending']} waiting, {out['skipped_cap']} skipped (cap). {out['note']}".rstrip())
+    if out.get("warning"):
+        print(out["warning"])
+    if args.action == "audit":
+        res = ai_extras.write_audit(records, settings, ROOT / "review" / "self_audit.csv")
+        print(f"  Self-audit: AI agrees with the site on {res['agree']} of {res['checked']}: review/self_audit.csv")
+    elif args.action == "dupes":
+        print(f"  Pairs answered: {ai_extras.write_dupes(records, rows, settings, ROOT / 'review' / 'duplicate_pairs.csv')}"
+              " in review/duplicate_pairs.csv (nothing merged)")
+    else:
+        print(f"  Full translations (private): {ai_extras.write_private_translations(settings, ROOT / 'private' / 'translations')}"
+              " in private/translations/")
+    print("\n".join(ledger.summary_lines()))
+    return 0
+
+
+def cmd_ai(args, settings):
+    """python -m mpf ai status | run | find. Never fails the weekly update."""
+    from mpf import ai, ai_search, ai_sort, ai_summary
+    if args.action == "status":
+        print("\n".join(ai.status(settings)))
+        return 0
+    conf = ai.conf_of(settings)
+    ledger = ai.Ledger(ai.data_dir_of(settings), conf)
+    if args.action in ("audit", "dupes", "translate"):
+        return _ai_extra(args, settings, conf, ledger)
+    if args.action == "find":
+        if not args.allow_sonnet and not ai_search.search_conf(settings).get("enabled") and args.weekly:
+            print("Web search is off (ai.web_search.enabled: false).")
+            return 0
+        records, _ = _records_for_ai(settings, True)
+        res = ai_search.run(settings, sorted({r.get("title") or "" for r in records}),
+                            ROOT / "review" / "candidates_to_review.csv", allow_sonnet=args.allow_sonnet)
+        print(f"Web search: {res['candidates']} new candidates in review/candidates_to_review.csv"
+              f" ({res['searches']} searches, model {res['model'] or 'none'}; {res['dropped_no_source']} dropped "
+              f"for a missing or unseen source link). {res['note']}".strip())
+        print(f"Web search cost this run: ${res.get('usd', 0.0):.4f}.")
+        print(ai.Ledger(ai.data_dir_of(settings), conf).summary_lines()[-1])
+        return 0
+    for w in ai.key_warnings(conf):
+        print(w)
+    records, rows = _records_for_ai(settings, False)
+    sort_job, info = ai_sort.build_job(records, rows, settings)
+    share = f"{info['sent']} of {info['listed']} listed projects ({100 * info['sent'] // max(1, info['listed'])}%)"
+    print(f"AI sorting check: {share} qualify.")
+    cache = ai.Cache(ai.data_dir_of(settings))
+    for job in (sort_job, ai_summary.build_job(records, rows, settings)):
+        out = ai.run_job(job, settings, ledger=ledger, cache=cache)
+        print(f"  {job.task}: {out['cached']} already saved, {out['asked']} sent, {out['answered']} answers kept, "
+              f"{out['rejected']} not used, {out['pending']} waiting in a batch, {out['skipped_cap']} skipped "
+              f"(cap). {out['note']}".rstrip())
+        if out.get("warning"):
+            print(out["warning"])
+    records, _ = _records_for_ai(settings, True)
+    n = ai_sort.write_disagreements(records, ROOT / "review" / "disagreements.csv")
+    print(f"  Rules and AI disagree on {n} projects: review/disagreements.csv")
+    from mpf import upkeep
+    nd = upkeep.write_data_check(records, ROOT / "review" / "data_check.csv")
+    print(f"  Dates to check (AI facts and rules differ): {nd} in review/data_check.csv")
+    print("\n".join(ledger.summary_lines()))
+    return 0
+
+
 def cmd_health(args, settings):
     from mpf import health
     action = args.cmd
@@ -450,6 +569,19 @@ def main(argv=None):
     s = sub.add_parser("news", help="fetch news feeds and list marine news items (unverified)")
     s.add_argument("--no-fetch", action="store_true", help="use what is already stored")
     s.add_argument("--limit", type=int, default=40)
+    s = sub.add_parser("golden", help="check the scoring against the hand-checked test set (review/golden.csv)")
+    s.add_argument("action", nargs="?", choices=["run", "add"], default="run")
+    s.add_argument("key", nargs="?", help="add: the project key")
+    s.add_argument("rating", nargs="?", help="add: strong, possible, weak, exclude, listed or weak_or_off")
+    s.add_argument("note", nargs="?", default="", help="add: why this is the right rating")
+    s.add_argument("--profile", default="hard-structure", help='buyer profile, or "all" for the full list')
+    s.add_argument("--save-baseline", action="store_true", help="store this run as the new 'before'")
+    s = sub.add_parser("ai", help="Claude API help: status, run (sorting check and summaries), find (web search)")
+    s.add_argument("action", choices=["status", "run", "find", "audit", "dupes", "translate"])
+    s.add_argument("--go", action="store_true", help="audit/dupes/translate: send (otherwise only the cost estimate)")
+    s.add_argument("--estimate", action="store_true", help="audit/dupes/translate: show the cost only (the default)")
+    s.add_argument("--allow-sonnet", action="store_true", help="find: run on Sonnet 5.5 if Haiku cannot search")
+    s.add_argument("--weekly", action="store_true", help="find: only if ai.web_search.enabled (weekly update)")
     sub.add_parser("zip-site", help="zip site/ for Netlify Drop")
     sub.add_parser("check-access", help="check the sources still allow us (no cache)")
     s = sub.add_parser("update", help="fetch, score, review file, publish, upload, check the live site")
@@ -471,7 +603,7 @@ def main(argv=None):
     {"ingest": cmd_ingest, "score": cmd_score, "show": cmd_show, "label-template": cmd_label_template,
      "eval": cmd_eval, "llm": cmd_llm, "review": cmd_review, "publish": cmd_publish,
      "approved-count": cmd_approved_count, "news": cmd_news, "zip-site": cmd_zip_site,
-     "check-access": cmd_check_access, "update": cmd_update,
+     "check-access": cmd_check_access, "update": cmd_update, "golden": cmd_golden, "ai": cmd_ai,
      **{n: cmd_auto for n in ("auto-check", "auto-install", "auto-uninstall", "auto-status", "auto-pause",
                               "auto-resume", "auto-show-plist", "auto-kick-dry", "auto-kick-upload")},
      **{n: cmd_health for n in ("health", "health-install", "health-uninstall", "health-status")}}[args.cmd](args, settings)

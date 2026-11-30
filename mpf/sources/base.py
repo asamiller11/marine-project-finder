@@ -27,3 +27,19 @@ class Source:
 
     def fetch(self) -> Iterator[Item]:
         raise NotImplementedError
+
+    def get_list(self, url: str) -> bytes:
+        """A list page, re-read at most once every `min_days_between_reads` days (settings.yaml; default: the
+        client's list-page age). In between, the saved copy is used."""
+        days = self.conf.get("min_days_between_reads")
+        if days is None:
+            return self.client.get(url, list_page=True)
+        from datetime import datetime
+        saved = self.client.fetched_at(url)
+        fresh = False
+        if saved:
+            try:
+                fresh = (datetime.now() - datetime.fromisoformat(saved[:19])).days < int(days)
+            except ValueError:
+                fresh = False
+        return self.client.get(url, list_page=not fresh)

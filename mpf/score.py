@@ -27,6 +27,29 @@ def _size_points(big: dict, table: dict) -> list[tuple[str, int]]:
     return out
 
 
+def size_in_context(size: dict, conf: dict, text: str = "") -> bool:
+    """True when the words around a size show it measures the works (conf: scoring.yaml size_context).
+    The words are read from the notice text around the number (a quote can stop early at "2,000 ft.")."""
+    if size["kind"] not in ("length_m", "area_m2", "volume_m3"):
+        return True
+    m = size.get("matched") or ""
+    q = text if text and m in text else (size.get("quote") or "")
+    i = q.find(m)
+    if i < 0:
+        return True
+    w = int(conf.get("window", 60))
+    near = q[max(0, i - w):i + len(m) + w]
+    if size["kind"] == "volume_m3" and conf.get("not_near_volume") and re.search(conf["not_near_volume"], near, re.IGNORECASE):
+        return False
+    if conf.get("near") and not re.search(conf["near"], near, re.IGNORECASE):
+        return False
+    # A length next to habitat words only ("Kelp Bed 1.9 km" in a table of distances) is not the length of the
+    # works (Tobermory, owner, 2026-11-30): a length needs a structure word near it.
+    if size["kind"] == "length_m" and conf.get("near_length") and not re.search(conf["near_length"], near, re.IGNORECASE):
+        return False
+    return True
+
+
 def score_text(text: str, rules: dict, negated=None, size_ok=None, language: str | None = None) -> dict:
     """negated and size_ok are only used by buyer profiles (mpf/profiles.py). Left as None, the score is
     exactly the general score."""
@@ -59,10 +82,19 @@ def score_text(text: str, rules: dict, negated=None, size_ok=None, language: str
         reasons.append({"rule": f"habitat:{name}", "label": hit["label"], "points": hit["points"],
                         "matched": hit["matched"], "quote": hit["quote"]})
 
-    # 3. Size.
+    # 3. Size. Only sizes of the works themselves count (rules["size_context"]): a length, area or volume needs a
+    # structure word near it (rock, armour, footprint, wall...), and a volume next to tank, storage or fuel words
+    # is the size of a tank, not of marine works (owner, 2026-11-28).
     sizes = extract_sizes(text)
     if size_ok is not None:
         sizes = [s for s in sizes if size_ok(text, s)]
+    sc = rules.get("size_context")
+    if sc:
+        dropped = [x for x in sizes if not size_in_context(x, sc, text)]
+        sizes = [x for x in sizes if x not in dropped]
+        for x in dropped[:1]:
+            reasons.append({"rule": "size:not_counted", "label": f"Size not counted ({x['matched']}): not the size of marine works",
+                            "points": 0, "matched": x["matched"], "quote": x["quote"]})
     big = largest_sizes(sizes)
     size_pts = _size_points(big, rules["size_points"])
     size_points = min(caps["size_points_max"], sum(p for _, p in size_pts))
@@ -90,7 +122,7 @@ def score_text(text: str, rules: dict, negated=None, size_ok=None, language: str
         total = size_only_max
 
     # 5. No marine setting mentioned: cap the score.
-    marine = has_marine_context(text, rules["marine_context"], language)
+    marine = has_marine_context(text, rules["marine_context"], language, rules.get("marine_context_ignore"))
     if not marine and total > caps["no_marine_context_max"]:
         reasons.append({"rule": "cap:no_marine_context", "label": "No marine setting mentioned (score capped)",
                         "points": caps["no_marine_context_max"] - total, "matched": "", "quote": ""})

@@ -17,10 +17,27 @@ from datetime import date
 from mpf.models import UNKNOWN
 from mpf.textutil import days_between
 
-_DONE = re.compile(r"released|completed?|decision (made|posted|issued)|approved|authori[sz]ed|"
-                   r"determination made|not likely to cause|ea not required|closed", re.I)
-_DEAD = re.compile(r"withdrawn|rejected|cancell?ed|terminated|not to proceed|expired", re.I)
-_ACTIVE = re.compile(r"in progress|active|ongoing|under review|en cours", re.I)
+# Status words, English and French (Outardes case, 2026-11-30: Quebec's "Décision rendue" was read as "registered").
+# "not approved", "awaiting approval" and "comment period closed" are not decisions.
+_NOT_DONE = re.compile(r"\b(?:not|pending|awaiting|seeking|for|before|sans|en attente d[e'’]\s*)\s*(?:final\s+)?"
+                       r"(?:approv|authori[sz]|décision|decision)|\bcomments?(?: period)? (?:is |was |are )?closed|"
+                       r"\bconsultation closed", re.I)
+_DONE = re.compile(r"released|completed?|decision (made|posted|issued|rendered)|approved|authori[sz]ed|"
+                   r"determination made|not likely to cause|ea not required|closed|post[- ]decision|"
+                   r"décision (rendue|prise|émise)|autoris[ée]e?s?\b|approuv[ée]e?s?\b|décret|certificat délivré", re.I)
+# Withdrawn, rejected or expired: the project is off. "Comment period expired" is not.
+_DEAD = re.compile(r"withdrawn|withdrawal|rejected|refused|denied|\bnot approved\b|cancell?ed|terminated|not to proceed|"
+                   r"(?<!comment period )(?<!comments )expired|lapsed|retir[ée]e?s?\b|abandonn[ée]e?s?\b|refus[ée]e?s?\b|"
+                   r"annul[ée]e?s?\b|expir[ée]e?s?\b|périm[ée]e?s?\b", re.I)
+_ACTIVE = re.compile(r"in progress|active|ongoing|under review|en cours|en évaluation|en analyse", re.I)
+
+
+def is_dead(status: str) -> bool:
+    return bool(_DEAD.search(status or ""))
+
+
+def is_done(status: str) -> bool:
+    return bool(_DONE.search(status or "")) and not _NOT_DONE.search(status or "")
 
 
 def compute(row: dict, today: date, closing_soon_days: int = 14, too_late_days: int = 7) -> dict:
@@ -40,11 +57,11 @@ def compute(row: dict, today: date, closing_soon_days: int = 14, too_late_days: 
         return {"stage": "authorized (Fisheries Act)", "timing": "test set (historic)",
                 "days_to_deadline": None, "too_late": True}
 
-    if _DEAD.search(status):
+    if is_dead(status):
         stage, too_late = "withdrawn or rejected", True
     elif days_left is not None and days_left >= 0:
         stage, too_late = f"public comment open until {deadline}", False
-    elif (_DONE.search(status) and row.get("source") != "au_epbc") or (
+    elif (is_done(status) and row.get("source") != "au_epbc") or (
             row.get("source") in ("nl_ea", "au_epbc") and _decision_already_made(row)):
         # EPBC "Referral Decision Made" is the early decision on whether a full assessment is needed, so for
         # au_epbc only the source's own final-decision flag counts.

@@ -155,6 +155,23 @@ def run_update(settings: dict, upload: bool = True) -> int:
 
         _step(3, total, "Scoring")
         _run([_python(), "-W", "ignore", "-m", "mpf", "score"], "Scoring")
+        # Claude API check of the hard cases and summaries (sorting v3). Optional: with no key or no package it
+        # prints why and the rules are used. It never stops the update.
+        try:
+            ai_proc = subprocess.run([_python(), "-W", "ignore", "-m", "mpf", "ai", "run"], cwd=ROOT, text=True,
+                                     capture_output=True, timeout=3600)
+            print(ai_proc.stdout.rstrip() or "AI step: no output.")
+            if ai_proc.returncode != 0:
+                print(f"WARNING: the AI step failed (exit code {ai_proc.returncode}); the rules were used. "
+                      f"{(ai_proc.stderr or '').strip()[-300:]}")
+            audit = subprocess.run([_python(), "-W", "ignore", "-m", "mpf", "ai", "audit", "--weekly"], cwd=ROOT,
+                                   text=True, capture_output=True, timeout=3600)
+            print(audit.stdout.rstrip())
+            find = subprocess.run([_python(), "-W", "ignore", "-m", "mpf", "ai", "find", "--weekly"], cwd=ROOT,
+                                  text=True, capture_output=True, timeout=1800)
+            print(find.stdout.rstrip())
+        except Exception as e:      # noqa: BLE001
+            print(f"AI step skipped: {type(e).__name__}")
         _step(4, total, "Updating the review file (your yes/no decisions are kept)")
         _run([_python(), "-W", "ignore", "-m", "mpf", "review"], "Updating the review file")
         _step(5, total, "Building the website")

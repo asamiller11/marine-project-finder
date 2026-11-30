@@ -46,7 +46,8 @@ def test_sizes_alone_are_capped_below_the_list():
     trail = ("The project includes the construction of a 400m trail, benches and a pavilion. Clearing and grubbing of "
              "16,600 m2 of land on the reserve along the English River.")
     s = score_text(trail, R)
-    assert s["score"] <= 15 and "cap:size_only" in {r["rule"] for r in s["reasons"]}
+    # Since 2026-11-28 the sizes are not counted at all (no structure word next to them); before, the cap held them.
+    assert s["score"] <= 15 and {"cap:size_only", "size:not_counted"} & {r["rule"] for r in s["reasons"]}
 
 
 def test_sizes_with_a_marine_type_are_not_capped():

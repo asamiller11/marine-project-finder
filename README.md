@@ -152,6 +152,51 @@ Every command below is run from the project folder as `./.venv/bin/python -m mpf
 The DFO CSV is only reported as recall, because every row in it was authorized, so it
 has no negative examples. Precision comes only from your hand labels.
 
+## Claude API help (sorting v3, optional, off until a key exists)
+
+With no key the build runs on the rules alone and never fails. To switch it on, on the Mac:
+
+```bash
+./.venv/bin/pip install anthropic
+security add-generic-password -s mitimark-anthropic-api-key -a "$USER" -w
+# macOS then asks for the key: paste it there (it is not shown, and not saved in your shell history)
+./.venv/bin/python -m mpf ai status        # says where the key was found, never shows it
+```
+
+On GitHub Actions the key is the secret `ANTHROPIC_API_KEY`. The weekly update then runs `mpf ai run`:
+
+- **Sorting check** (Step 2): the hard cases (needs a check, Strong, borderline Possible, conflicting ratings,
+  about 30% of listed projects) go to `claude-haiku-5-5`. Its answer is used only when its quote is in the notice
+  word for word; when it disagrees with the rules it wins for the hard-structure list and the project is listed in
+  `review/disagreements.csv`. Projects that fail the marine gate are never sent. The stage cap still comes last.
+- **Summaries** (Step 3): two plain sentences per listed project, labelled "written by AI" on the project page.
+  A summary you write in the review file wins.
+- Answers are saved in `data/ai_cache.json` by a hash of the notice text, so nothing is classified twice. The
+  Batch API (half price) is used; a batch not finished in 20 minutes is collected on the next run.
+- **Cost:** hard cap `ai.monthly_cap_usd` (5 dollars). Every call is logged in `data/ai_usage.jsonl`; the month
+  total is in `data/ai_ledger.json` and printed at the end of each run.
+
+`python -m mpf ai find` (Step 4) runs a capped web search (at most 10 searches) for projects the readers missed and
+writes `review/candidates_to_review.csv` (never the site; each candidate needs your yes). If Haiku cannot search, it
+stops and prints the Sonnet cost; `--allow-sonnet` runs it with at most 4 searches. Off in the weekly update unless
+`ai.web_search.enabled: true`.
+
+Step 5 (owner, 2026-11-28). The summary call also reads five facts (builder, structure, size, comment deadline,
+decision date); a fact is kept only when its source words are in the notice. Rules only, no API: Strong and Possible
+projects whose comment deadline is within the closing-soon window come first in the default order; projects decided
+over a year ago (or whose comments closed 18 months ago with no decision) get an "Old" label and sort last in their
+rating (`stale:` in settings); `review/data_check.csv` lists AI dates that differ from the rules' dates. AI parts
+print their cost and send nothing without `--go`:
+
+```bash
+./.venv/bin/python -m mpf ai audit       # 20 random listed projects, a second look (weekly if ai.self_audit.enabled)
+./.venv/bin/python -m mpf ai dupes       # close title pairs: same project? -> review/duplicate_pairs.csv (nothing merged)
+./.venv/bin/python -m mpf ai translate   # French notices only: English quotes on the site, full text in private/translations/
+```
+
+If the key is rejected or the account is out of credit, the run prints a WARNING line and the site uses the rules.
+Put the key's expiry date from the Console in `ai.key_expires` (YYYY-MM-DD) to get a warning 14 days before.
+
 ## Optional LLM summaries
 
 ```bash

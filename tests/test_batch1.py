@@ -107,8 +107,8 @@ def _items():
 
 def test_shortlist_puts_approved_leads_first_and_leaves_out_freshwater():
     recs = _records(_items())
-    fresh = [r for r in recs if r["freshwater"]]
-    assert [r["title"] for r in fresh] == ["Lake Breakwater"]
+    # Since 2026-11-28 freshwater fails the marine gate (mpf/assess.py): the lake project is not listed at all.
+    assert not [r for r in recs if r["freshwater"]] and "Lake Breakwater" not in [r["title"] for r in recs]
     picks = site.shortlist(recs, "hard-structure", 10)
     # Approved projects are capped at Possible (owner, 2026-11-19), so the Strong one under review comes first.
     assert [r["title"] for r in picks] == ["Breakwater at Test SCH", "Approved Breakwater"]
@@ -139,8 +139,8 @@ def test_cards_hide_unpublished_counts_explain_jargon_and_mark_freshwater(tmp_pa
     html = (tmp_path / "projects.html").read_text(encoding="utf-8")
     assert "<dt>Comments received</dt>" not in html
     assert '<abbr title="Small Craft Harbour: a fishing or recreational harbour run by Fisheries and Oceans Canada">SCH</abbr>' in html
-    assert 'data-fresh="1"' in html and "&middot; Freshwater" in html             # the card says so
-    assert "On a lake or river (freshwater)." in (tmp_path / "p" / "iaac-3.html").read_text(encoding="utf-8")
+    # Freshwater fails the marine gate (owner, 2026-11-28): no freshwater card or page is written.
+    assert 'data-fresh="1"' not in html and not (tmp_path / "p" / "iaac-3.html").exists()
     assert 'id="t-fresh"' in html and 'id="show-weak"' in html and "' weak ' + (hw === 1" in html and 'id="country-bar"' in html
     assert "Approved, may not be built yet" in html and "productView()" in html
     assert "transform:rotate" not in html

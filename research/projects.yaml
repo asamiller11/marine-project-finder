@@ -403,3 +403,13 @@
       text: "NAVFAC Northwest awarded a multiple-award construction contract for marine piers and waterfront facilities in July 2026 (awardees include Manson Construction, Triton Marine Construction, DOD Marine Constructors JV and Michels). Its use for this project is not confirmed; these firms are the likely bidders."
       source: https://www.navfac.navy.mil/Home/News-Detail/Article/4562776/new-macc-contract-award-supports-marine-pier-and-facility-construction-for-navf/
       checked: search
+
+# Stage from hand-checked research (owner, 2026-11-28): `stage: under construction` caps the project at Weak, as when
+# the notice itself says so. The notice (BC EAO) does not say it; the sources below do.
+"bc_eao:588511e1aaecd9001b8272e7":
+  stage: under construction
+  facts:
+    - kind: timeline
+      text: "Construction more than 65% complete in 2026, operations targeted for 2027."
+      source: https://woodfibrelng.ca/news/2026/03/18/two-major-modules-in-seven-days-push-woodfibre-lng-to-65-completion/
+      checked: search

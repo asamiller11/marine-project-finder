@@ -1,0 +1,72 @@
+key,profile,expected,title,note
+nl_ea:2434,hard-structure,strong,Port aux Basques Navigation Improvement Project,"Rock from the channel reused to upgrade the Pikes Island breakwater, plus new infill."
+au_epbc:2026-10601,hard-structure,strong,High Sea Wind - offshore wind farm Commonwealth component,"Up to 117 fixed-bottom turbines, foundations not chosen yet. Very early."
+au_epbc:2026-10600,hard-structure,possible,High Sea Wind - Offshore wind farm Victorian component,"Near-shore part: cables buried, rock armour only if cables cannot be buried."
+ca_coastal:6-24-0663,hard-structure,possible,St. Malo Association et al. Oceanside,"After-the-fact approval of a rock revetment that is mostly built; 2,450 tons of new rock."
+nl_ea:2379,hard-structure,possible,Point Rousse Port Expansion,"Second berth with infill, armourstone and rock causeways; decision made."
+iaac:90863,hard-structure,possible,Cabot Trail - La Bloc Beach Coastal Erosion Protection,Rock revetment with armourstone in a national park; comments open.
+ceqanet:2025040995-3,hard-structure,possible,Berkeley Water Transportation Pier Ferry,New public pier and new breakwater.
+iaac:90784,hard-structure,possible,"Wharf Reconstruction at Harbour Breton SCH, NL",Like-for-like timber crib wharf rebuild.
+qc_ree:3211-04-070,hard-structure,exclude,Projet de construction et d'exploitation d'un terminal portuaire à Sorel-Tracy,"upstream of tidal limit, mostly a new floating quay (federal impact assessment). Fails the marine gate, so off the site (owner, 2026-11-28)."
+bc_eao:5885119eaaecd9001b822f80,hard-structure,possible,Richmond Island Milltown Marina and Boatyard,Marina on the tidal Fraser; mostly floating docks.
+bc_eao:58851225aaecd9001b82ba28,hard-structure,possible,McMillan Island Erosion,1.29 km of shoreline erosion protection on the tidal Fraser.
+scot_marine:monopile and additional ecc variation application section 36 and marine licence ,hard-structure,possible,Monopile and Additional ECC Variation Application – Section 36 and Marine Licence – EIAR Non-Technical Summary,"Berwick Bank: switch to monopile foundations and a new export cable route, under review."
+au_epbc:2026-10573,hard-structure,weak,Star of the South Offshore Wind Farm Geophysical and Geotechnical Investigations,Seabed surveys and test drilling only; nothing is built.
+bc_eao:5b61e3726952ca0024cf687c,hard-structure,weak,Ridley Island Energy Export Facility (formerly known as Vopak Pacific Canada),"Already under construction; the 578,000 m3 is tank storage, not rock."
+bc_eao:588511e1aaecd9001b8272e7,hard-structure,weak,Woodfibre LNG,"Already under construction; the 250,000 m3 is floating storage tanks."
+developer:cmal-port-ellen-terminal,hard-structure,weak,"Port Ellen Terminal Development, Islay","Under construction, builder appointed (McLaughlin & Harvey), dredging started."
+qc_ree:3211-04-075,hard-structure,weak,Prolongement des postes à quai B1-B2 au port de Bécancour,Chosen design is one mooring dolphin over about 15 x 40 m.
+noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-angoon,hard-structure,weak,"Alaska Department of Transportation and Public Facilities' Angoon Ferry Terminal Modification Project in Angoon, Alaska",Ferry terminal piling job; permit decided.
+noaa_ita:incidental-take-authorization-alaska-department-transportation-pile-driving-and-removal,hard-structure,weak,"Reissuance of Alaska Department of Transportation and Public Facilities Pile Driving and Removal to Improve the Auke Bay East Ferry Terminal in Juneau, Alaska",Ferry terminal piling job (Auke Bay); permit reissued.
+noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-prince,hard-structure,weak,"Alaska Department of Transportation and Public Facilities' Prince William Sound Ferry Terminal Improvement Projects in Cordova, Chenega, and Tatitlek, Alaska",Ferry terminal piling jobs; permits decided.
+noaa_ita:incidental-take-authorization-port-alaskas-construction-activities-port-alaska-modernization,hard-structure,weak,"Modification of Port of Alaska's Modernization Program Phase 2B: Cargo Terminal Replacement Project in Anchorage, Alaska",Cargo terminal replacement already under construction.
+ceqanet:2026110864,hard-structure,weak_or_off,Memorandum of Understanding for Pier J Turning Basin Dredging and Peninsula Beach Sand Placement,Sand dredging and beach placement; no structure.
+ceqanet:2025061097-2,hard-structure,weak_or_off,Sediment and Geotechnical Sampling – First Amendment to Harbor Development Permit No. 23-040(1),Sediment sample borings only.
+ceqanet:2026110748,hard-structure,exclude,WWTP Reservoir Pond Levee Rehabilitation (DR-4699),Inland sewage pond levees in Fresno County; not marine.
+iaac:90726,hard-structure,exclude,Port Colborne Bulk Biofuels Storage and Marine Refuelling Facility,Fuel pipeline on the Welland Canal; freshwater.
+nl_ea:2434,all,listed,Port aux Basques Navigation Improvement Project,"(scoring v2 set, marine) Port aux Basques navigation channel and wharf works"
+iaac:90783,all,listed,"Wharf Reconstruction at Carmanville SCH, NL","(scoring v2 set, marine) Wharf reconstruction at a small craft harbour"
+iaac:90863,all,listed,Cabot Trail - La Bloc Beach Coastal Erosion Protection,"(scoring v2 set, marine) Coastal erosion protection (armour stone) at La Bloc Beach"
+ceqanet:2021110263-5,all,listed,Berths 148-151 (Phillips 66) Marine Oil Terminal and Wharf Improvements Project,"(scoring v2 set, marine) Marine oil terminal berths and wharf improvements"
+scot_marine:00012497,all,listed,Capital Dredging and Sea Deposit- Port of Greenock,"(scoring v2 set, marine) Capital dredging and sea deposit at Greenock"
+scot_marine:screening request tobermory ferry terminal scr 0134,all,listed,Screening Request – Tobermory Ferry Terminal – SCR-0134,"(scoring v2 set, marine) New ferry terminal works"
+scot_marine:SCOP-0076,all,listed,Environmental Impact Assessment Scoping and HRA Screening Opinion - Moray FLOW-Park - Moray Firth - SCOP-0076,"(scoring v2 set, marine) Offshore wind farm scoping"
+scot_marine:00011025,all,listed,Electricity Works Decision Notice - Muir Mhor Offshore Wind Farm,"(scoring v2 set, marine) Offshore wind farm decision"
+scot_marine:bowdun offshore wind farm east of aberdeenshire,all,listed,Bowdun Offshore Wind Farm – East of Aberdeenshire,"(scoring v2 set, marine) Offshore wind farm"
+au_epbc:2026-10601,all,listed,High Sea Wind - offshore wind farm Commonwealth component,"(scoring v2 set, marine) Offshore wind farm (Commonwealth waters)"
+au_epbc:2026-10528,all,listed,Dungeness Breakwater and Dredging,"(scoring v2 set, marine) Breakwater and dredging"
+ca_coastal:3-26-0524,all,listed,"West Cliff Armoring, Adaptation, and Access, Santa Cruz","(scoring v2 set, marine) Coastal cliff armoring at Santa Cruz"
+scot_marine:00012349,all,weak_or_off,"Construction of Boatpark - Kintyre Sea Sports Centre, Low Askomil, Campbeltown","(scoring v2 set, borderline) Boat park with capital dredge and sea disposal"
+iaac:90228,all,weak_or_off,Regional Assessment of Oil and Gas Exploratory Drilling in the Canada-Nova Scotia Offshore Area,"(scoring v2 set, borderline) Regional assessment of offshore drilling: not one project"
+bc_eao:5c82a7f3f7883500246b2f33,all,weak_or_off,Delta Grinding Facility,"(scoring v2 set, borderline) Grinding facility on the Fraser River"
+ns_ea:beaver-dam-mine-project,all,exclude,Beaver Dam Mine Project,"(scoring v2 set, inland) Gold mine"
+iaac:90878,all,exclude,Hydro One D6 Transmission Relocation Project,"(scoring v2 set, inland) Transmission line relocation"
+ca_coastal:3-26-0973,all,exclude,"Caltrans Highway 1 Improvements, Monterey County","(scoring v2 set, inland) Highway improvements"
+bc_eao:588511f6aaecd9001b828816,all,exclude,Aley Mine,"(scoring v2 set, inland) Inland mine"
+iaac:90890,hard-structure,possible,Rehabilitation of wharves 3 and 4A at the Port of Trois-Rivières,"Repairs to existing sheet-pile wharves plus riprap in scour holes: real in-water work but a repair, not a new structure. (Claude's fresh check 2026-11-28, owner to confirm)"
+au_epbc:2026-10613,hard-structure,weak,Bunbury Offshore Wind Project,"This referral is only the geophysical and geotechnical site surveys; the wind farm itself comes later. (Claude's fresh check 2026-11-28, owner to confirm)"
+au_epbc:2026-10673,hard-structure,possible,Gold Coast Oceanway Project,Mainly a beachfront footpath; seawall repairs are done alongside it. (Owner's rating 2026-11-29: Possible on hard-structure and on the full list.)
+bc_eao:5f7229183f4bc0002165e839,hard-structure,strong,GCT Deltaport Expansion - Berth Four,"New 560 m berth and a 44 ha terminal expansion on reclaimed land at Roberts Bank, still under review. (Owner's rating 2026-11-29: Strong.)"
+nl_ea:2393,hard-structure,possible,St. John’s Dockyard Upgrades,"New steel-pile deck replacing piers, dredging, new marine lift and additional berths; approved, so capped at Possible. (Claude's fresh check 2026-11-28, owner to confirm)"
+qc_ree:3211-04-069,hard-structure,possible,"Projet d'agrandissement, de reconstruction et de dragage des installations portuaires de Matane","Port expansion, reconstruction and dredging at Matane, impact study filed July 2026. The notice is only a document list, so the rules see little. (Claude's fresh check 2026-11-28, owner to confirm)"
+test:hudson-yonkers-revetment,hard-structure,strong,"TEST NOTICE - Yonkers Waterfront Revetment and Living Shoreline, Hudson River","Made-up test: new revetment, oyster reef breakwater units, tidal Hudson estuary."
+test:hudson-troy-bulkhead,hard-structure,possible,"TEST NOTICE - Replacement of the River Street Bulkhead, Troy, Hudson River","Made-up test: tidal Hudson below the Federal Dam; bulkhead replaced in kind, so Possible at most."
+test:hudson-fort-edward-bank,all,exclude,"TEST NOTICE - Riverbank Stabilization at Fort Edward, Hudson River",Made-up test: Hudson above the Federal Dam at Troy is freshwater.
+test:nyharbor-red-hook-wharf,hard-structure,strong,"TEST NOTICE - Red Hook Container Terminal Wharf Expansion, Upper New York Bay","Made-up test: new wharf extension, berths and rock armour in Upper New York Bay."
+test:gulf-corpus-oyster-breakwater,hard-structure,strong,"TEST NOTICE - Oyster Reef Breakwater and Living Shoreline, Corpus Christi Bay, Texas",Made-up test: oyster reef breakwaters and living shoreline on the Gulf coast.
+test:gulf-lake-charles-surge-barrier,hard-structure,listed,"TEST NOTICE - Calcasieu Ship Channel Storm Surge Barrier, Louisiana",Made-up test: storm surge barrier on a tidal ship channel counts as hard structure.
+test:gulf-bayou-bulkhead,hard-structure,listed,"TEST NOTICE - New Bulkhead and Dock on Bayou Lafourche at Port Fourchon, Louisiana",Made-up test: new bulkhead and dock on a bayou: bayous are marine.
+test:gulf-pontchartrain-shoreline,hard-structure,listed,"TEST NOTICE - Lake Pontchartrain Shoreline Protection at Mandeville, Louisiana","Made-up test: Lake Pontchartrain is tidal and brackish, not a freshwater lake."
+test:gulf-inland-mitigation-bank,all,weak_or_off,"TEST NOTICE - Bayou Bend Wetland Mitigation Bank, Tangipahoa Parish, Louisiana","Made-up test: inland wetland mitigation bank, no hard structure: never Strong."
+test:gulf-barataria-marsh-creation,all,possible,"TEST NOTICE - Barataria Basin Marsh Creation with Dredged Sediment, Louisiana","Made-up test: marsh creation with no hard structure: Possible at most, never Strong."
+test:greatlakes-erie-marina,all,exclude,"TEST NOTICE - Marina Breakwater Extension, Lake Erie, Ohio",Made-up test: the Great Lakes are freshwater even when the notice says marine.
+au_epbc:2026-10673,all,possible,Gold Coast Oceanway Project,Owner's rating 2026-11-29: Possible on the full list too (a profile would lift it to Strong).
+qc_ree:3211-02-235,hard-structure,weak,Programme décennal de protection des berges de la rivière aux Outardes et du fleuve Saint-Laurent,"Ten-year riprap programme approved by decree in 2009 (Decret 147-2009); phases II and III already built (follow-up reports 2020-2022), so the work is under way. (Claude's check 2026-11-29 from the self-audit, owner to confirm)"
+test:hudson-westpoint-brook,hard-structure,exclude,"TEST NOTICE - Stream Bed and Bank Restoration on Sinclair Brook, West Point","West Point: a stream above the tide that drains to the Hudson is freshwater and stays off (owner, 2026-11-30)"
+test:hudson-westpoint-south-dock,hard-structure,listed,"TEST NOTICE - South Dock Wharf Rebuild and Riprap, West Point, Hudson River","West Point is on the tidal Hudson (Battery to the Federal Dam at Troy): shore works there are marine (owner, 2026-11-30)"
+qc_ree:3211-02-235,all,weak,Programme décennal de protection des berges de la rivière aux Outardes et du fleuve Saint-Laurent,"Status: 'Décision rendue' is a decision; follow-up reports on built phases mean the work is under way (owner, 2026-11-30)"
+scot_marine:screening request tobermory ferry terminal scr 0134,hard-structure,possible,Screening Request – Tobermory Ferry Terminal – SCR-0134,"Tiny local works (120 m aligning structure, 350 m2 reclaimed): not Strong (owner, 2026-11-30)"
+la_coastal:P20260808,hard-structure,weak,Laketown Shoreline Protection,"Louisiana list title names shoreline protection: Weak at least (owner, 2026-11-30)"
+la_coastal:P20260808,all,weak,Laketown Shoreline Protection,"Louisiana list title names shoreline protection: Weak at least on the full list (owner, 2026-11-30)"
+la_coastal:P20260888,all,weak,Bayou St. Vincent Dredging,"Louisiana list title names dredging: Weak at least on the full list (owner, 2026-11-30)"
+la_coastal:P20260888,hard-structure,exclude,Bayou St. Vincent Dredging,"Dredging is not a hard structure: the Louisiana floor does not add it to the hard-structure view (owner, 2026-11-30)"

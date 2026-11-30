@@ -47,8 +47,23 @@ _START = re.compile(
 _START_FR = re.compile(r"\b(?:les travaux|la construction)\s+(?:devraient|doivent|vont|pourraient)\s+(?:débuter|commencer)\s+"
                        r"(?:en|au|à l.)\s*(?:(printemps|été|automne|hiver)\s+)?(\d{4})", re.IGNORECASE)
 _NOAA_EFFECTIVE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})")
+# Status and title: "under construction" anywhere means this project.
 _UNDER_CONSTRUCTION = re.compile(r"\bunder construction\b|\bconstruction (?:has |have )?(?:began|begun|started|commenced)\b|"
                                  r"\bconstruction is (?:now )?(?:underway|under way|ongoing|in progress)\b", re.IGNORECASE)
+# Notice text (owner, 2026-11-28): only wording about this project, for every type of work. "Projects that are already
+# operating, under construction or consented" (a list of other projects) does not count.
+_UNDER_CONSTRUCTION_TEXT = re.compile(
+    r"\b(?:the|this) (?:project|works?|facility|terminal|development|wind farm|scheme)\s+(?:is|are) (?:now |currently )?under construction\b|"
+    r"\b(?:construction|works) (?:on the project |of the project )?(?:has |have )?(?:began|begun|started|commenced)\b|"
+    r"\bconstruction is (?:now )?(?:underway|under way|ongoing|in progress)\b|"
+    r"\b(?:is|are) (?:currently |now )?building\b|"
+    r"\b(?:main |construction |marine works )?contract (?:has been |was )?awarded\b|\bawarded the (?:main |construction |marine )?contract\b|"
+    r"\b(?:contractor|builder|construction partner)s? (?:has been |have been |was |were )?(?:appointed|selected|engaged|mobili[sz]ed)\b|"
+    r"\btravaux (?:ont |sont )(?:débuté|commencé|en cours)|"
+    # Follow-up reports on a phase that is already built (Outardes, 2026-11-30: "Suivi 1 de la phase II de
+    # l'enrochement"), or post-construction monitoring: the works are under way.
+    r"\bsuivi \d* ?de la phase [IVX\d]+\b|\bpost-construction monitoring\b|\bphase [IVX\d]+ (?:was|has been) (?:completed|built)\b",
+    re.IGNORECASE)
 _PRE_APPLICATION = re.compile(r"pre-application|\bscreening opinion\b|\bscoping (?:opinion|report|request)\b|\bscreening (?:opinion )?request\b|"
                               r"initial project description|\bplanning phase\b", re.IGNORECASE)
 
@@ -102,7 +117,7 @@ def _months_until(start: dict, today: date) -> int:
 
 def win_stage(row: dict, stage_kind: str, start: dict | None, today: date) -> str:
     text = f"{row.get('status_raw') or ''} {row.get('stage') or ''} {row.get('title') or ''}"
-    if _UNDER_CONSTRUCTION.search(text) or _UNDER_CONSTRUCTION.search(row.get("full_text") or ""):
+    if _UNDER_CONSTRUCTION.search(text) or _UNDER_CONSTRUCTION_TEXT.search(row.get("full_text") or ""):
         return "under_construction"
     if stage_kind == "decided":
         return "under_construction" if start and _months_until(start, today) < 0 else "decided"
