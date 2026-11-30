@@ -63,6 +63,14 @@ def private_person(name: str) -> bool:
     return _person(n)
 
 
+def safe_doc_url(href: str) -> str:
+    """Only an https link to the state's SONRIS server is kept as the card's link; anything else falls back to the
+    list page (a link copied from a page must never become a javascript: or other link on our site)."""
+    from urllib.parse import urlparse
+    u = urlparse((href or "").strip())
+    return href.strip() if u.scheme == "https" and u.netloc == "sonlite.dnr.state.la.us" else ""
+
+
 def parse_page(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     out = []
@@ -99,7 +107,7 @@ def parse_page(html: str) -> list[dict]:
                         "parish": parish.group(1) if parish else "",
                         "notice_date": _date(notice.group(1)) if notice else None,
                         "comment_deadline": _date(until.group(1)) if until else None,
-                        "doc_url": title_a["href"] if title_a else ""})
+                        "doc_url": safe_doc_url(title_a["href"]) if title_a else ""})
     return out
 
 

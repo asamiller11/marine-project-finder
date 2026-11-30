@@ -84,3 +84,9 @@ def test_private_person_test():
     for name in ("Green Wave Robotics", "Example Landfill, LLC", "USAG-West Point", "Terrebonne Port Commission",
                  "Assumption Parish Police Jury", "Hampton Oyster Company LLC", "Warren Paving, Inc."):
         assert not pp(name), name
+
+
+def test_louisiana_doc_link_must_be_https_sonris():
+    assert la_coastal.safe_doc_url("javascript:alert(1)") == ""
+    assert la_coastal.safe_doc_url("https://evil.example/redirectUrl.jsp") == ""
+    assert la_coastal.safe_doc_url("https://sonlite.dnr.state.la.us/dnrservices/redirectUrl.jsp?dID=1").startswith("https://sonlite")
