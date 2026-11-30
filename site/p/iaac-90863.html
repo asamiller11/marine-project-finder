@@ -26,12 +26,14 @@
 --shadow:0 12px 32px rgba(11,60,93,.08);--r:22px;--r-sm:14px;--sec:96px;--curve:64px;
 --track:#ffffff;--chip-on-bg:#D3EAF2;--chip-on-text:#0B3C5D;--row:#F3F9FB;--pale:#E8F4F8;
 --ct0:#DCEEF6;--ct1:#D7EFEC;--ct2:#DDF0E5;--cdiv:40px;
+--old-bg:#FBF0D9;--old-text:#6A4A0C;--old-line:#EBD3A0;
 --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--navy:#082C44;--text:#E3EEF2;--coral-text:#F2A28E;--link:#8ACDE2;--muted:#A6BCC6;
 --card:#12303F;--band-white:#0D2533;--band-tint:#0A1C27;--soft:#102B39;--line:#1F4456;--line-strong:#2F5A6E;
 --strong-bg:#3D241D;--possible-bg:#153D4F;--possible-text:#D4ECF4;--weak-bg:#1B3644;--weak-text:#BCCDD5;
 --shadow:0 12px 32px rgba(0,0,0,.35);--track:#12303F;--chip-on-bg:#24566B;--chip-on-text:#ffffff;--row:#163747;
---ct0:#0F2838;--ct1:#0D2B30;--ct2:#102D29}}
+--ct0:#0F2838;--ct1:#0D2B30;--ct2:#102D29;
+--old-bg:#4A3A1C;--old-text:#F5E3BC;--old-line:#6B5426}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{transition:none!important;animation:none!important}}
@@ -173,7 +175,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .t-weak,.t-watch,.t-none{color:var(--weak-text);background:var(--weak-bg)}
 .stage-badge{font-weight:500;color:var(--text);background:none;border:1px solid var(--line-strong)}
 .badge.score{display:inline;padding:0;background:none;color:var(--text);font-size:inherit;font-weight:700;white-space:normal}
-.badge.old{background:var(--tint);color:var(--text);font-weight:500;margin-left:8px}
+.badge.old{background:var(--old-bg);color:var(--old-text);border:1px solid var(--old-line);border-radius:16px;font-weight:500;white-space:normal;max-width:100%}
 .ai-facts{margin:.6rem 0 0}.ai-facts ul{margin:.2rem 0 0;padding-left:1.2rem;font-size:.95rem}.quotes-en{margin:.6rem 0 0;padding-left:1.2rem;font-size:.95rem}
 .deadline{color:var(--coral-text);font-weight:700}
 .center{text-align:center;margin:28px 0 0}
