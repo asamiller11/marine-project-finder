@@ -150,3 +150,14 @@ def test_spain_notices_are_all_sent_to_the_ai_check():
             "iaac:B": {"key": "iaac:B", "source": "iaac", "full_text": "x", "is_test_set": 0}}
     job, info = build_job([], rows, s)
     assert [k for k, *_ in job.items] == ["es_boe:A"]
+
+
+def test_spanish_notices_listed_by_the_ai_get_a_summary(monkeypatch):
+    from mpf import ai, ai_summary
+    s = load_settings()
+    answers = {"es_boe:A": {"answer": {"verified": True, "marine": "yes", "rating": "possible"}},
+               "es_boe:B": {"answer": {"verified": True, "marine": "yes", "rating": "weak"}}}
+    monkeypatch.setattr(ai, "load_answers", lambda settings, task: answers if task == "sort" else {})
+    rows = {k: {"key": k, "source": "es_boe", "full_text": "Muelle nuevo.", "is_test_set": 0} for k in ("es_boe:A", "es_boe:B")}
+    job = ai_summary.build_job([], rows, s)
+    assert [k for k, *_ in job.items] == ["es_boe:A"]

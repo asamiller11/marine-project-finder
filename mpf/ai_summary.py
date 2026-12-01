@@ -244,6 +244,19 @@ def build_job(records: list[dict], rows_by_key: dict, settings: dict) -> ai.Job:
         if listed and row and rec.get("summary_note") != "reviewed" and rec.get("tier") != "watch":
             text = notice_text(row, int(conf.get("max_notice_chars", 40000)))
             job.add(rec["id"], text, params_for(text, conf))
+    # AI-listed sources (Spain): the rules-only view never lists them, so add the notices the saved AI sorting check
+    # lists (checked quote, marine, Strong or Possible). Same rule as ai_sort.apply_ai_listing.
+    from mpf.ai_sort import TASK as SORT_TASK, ai_listed_sources
+    sources = ai_listed_sources(settings) - set(conf.get("hold_sources") or [])
+    if sources:
+        sort_answers = ai.load_answers(settings, SORT_TASK) if settings.get("data_dir") else {}
+        have = {k for k, *_ in job.items}
+        for key, row in sorted(rows_by_key.items()):
+            a = (sort_answers.get(key) or {}).get("answer") or {}
+            if row.get("source") in sources and key not in have and a.get("verified") and a.get("marine") == "yes" \
+                    and a.get("rating") in ("strong", "possible"):
+                text = notice_text(row, int(conf.get("max_notice_chars", 40000)))
+                job.add(key, text, params_for(text, conf))
     return job
 
 
