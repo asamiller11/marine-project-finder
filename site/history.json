@@ -921,12 +921,6 @@
 "tier": "strong",
 "title": "2025 - 109065 - Høring - Ansøgning om tilladelse til genopretning af 4 stenrev i Lillebælt, Haderslev, Aabenraa og Sønderborg Kommuner"
 },
-"dk_mst:2025-83975": {
-"comment_deadline": "2026-01-30",
-"stage_kind": "closed",
-"tier": "strong",
-"title": "2025 - 83975 - Høring - Ansøgning om tilladelse til reetablering af stenrev ved Helgenæs, Syddjurs Kommune"
-},
 "scot_marine:outer berth construction capital dredging and sea deposit port of leith": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -951,12 +945,6 @@
 "tier": "strong",
 "title": "Sandy Bay Ferry Terminal"
 },
-"gb_pins:EN0110036": {
-"comment_deadline": null,
-"stage_kind": "unknown",
-"tier": "strong",
-"title": "Gwynt Glas Offshore Wind Farm"
-},
 "au_epbc:2026-10655": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -968,12 +956,6 @@
 "stage_kind": "assessment",
 "tier": "strong",
 "title": "Bowdun Offshore Wind Farm – East of Aberdeenshire"
-},
-"scot_marine:dounreay trì floating wind demonstration project pac report": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "Dounreay Trì Floating Wind Demonstration Project - PAC Report"
 },
 "iaac:90841": {
 "comment_deadline": null,
@@ -987,11 +969,23 @@
 "tier": "strong",
 "title": "2025-112406 - Høring: Ansøgning om udplantningen af ålegræs i forbindelse med Danmark planter ålegræs"
 },
+"scot_marine:aberdeen harbour expansion pre application consultation report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Aberdeen Harbour Expansion - Pre-application consultation report"
+},
 "au_epbc:2026-10500": {
 "comment_deadline": null,
 "stage_kind": "assessment",
 "tier": "strong",
 "title": "Bribie Island Bridge Upgrade Project"
+},
+"scot_marine:07017/07018 – PAC Report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Deep Water Port - Glumaig Bay, Stornoway - 07017/07018"
 },
 "gb_pins:EN0210010": {
 "comment_deadline": null,
@@ -1023,6 +1017,18 @@
 "tier": "strong",
 "title": "Toukley Desalination Water Treatment Plant (The Project)"
 },
+"gr_diavgeia:Ψ3Σ3ΟΡ5Π-ΒΚΟ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "ΟΡΙΣΜΟΣ ΑΠΟΦΑΙΝΟΜΕΝΩΝ ΟΡΓΑΝΩΝ ΓΙΑ ΤΟ ΕΡΓΟ ΜΕ ΤΙΤΛΟ: «ΕΠΕΚΤΑΣΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΛΙΜΕΝΑ ΑΝΑΦΗΣ"
+},
+"gr_diavgeia:ΨΟΒΝΩΗ5-4Φ5": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Τροποποίηση (1η) ορισμού επιβλεπόντων της μελέτης με τίτλο: “ΜΕΛΕΤΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΕΝΕΤΙΚΟΥ ΛΙΜΕΝΑ ΧΑΝΙΩΝ"
+},
 "iaac:90890": {
 "comment_deadline": "2026-12-13",
 "stage_kind": "open",
@@ -1053,6 +1059,12 @@
 "tier": "possible",
 "title": "Berths 148-151 (Phillips 66) Marine Oil Terminal and Wharf Improvements Project"
 },
+"dk_mst:2025-83975": {
+"comment_deadline": "2026-01-30",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2025 - 83975 - Høring - Ansøgning om tilladelse til reetablering af stenrev ved Helgenæs, Syddjurs Kommune"
+},
 "scot_marine:additional information public notice ardersier port expansion phase 2": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -1065,6 +1077,12 @@
 "tier": "possible",
 "title": "Breakwater Reconstruction at Port Morien Fisheries and Oceans Canada - Small Craft Harbour, Cape Breton County, Nova Scotia"
 },
+"scot_marine:dounreay trì floating wind demonstration project pac report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Dounreay Trì Floating Wind Demonstration Project - PAC Report"
+},
 "scot_marine:00011025": {
 "comment_deadline": null,
 "stage_kind": "decided",
@@ -1076,6 +1094,12 @@
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "Gold Coast Oceanway Project"
+},
+"gb_pins:EN0110036": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "Gwynt Glas Offshore Wind Farm"
 },
 "au_epbc:2026-10453": {
 "comment_deadline": null,
@@ -1172,18 +1196,6 @@
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "Dungeness Breakwater and Dredging"
-},
-"scot_marine:aberdeen harbour expansion pre application consultation report": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Aberdeen Harbour Expansion - Pre-application consultation report"
-},
-"scot_marine:07017/07018 – PAC Report": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Deep Water Port - Glumaig Bay, Stornoway - 07017/07018"
 },
 "gb_pins:EN010144": {
 "comment_deadline": null,
@@ -1527,12 +1539,6 @@
 "tier": "possible",
 "title": "Μελέτη Περιβαλλοντικών Επιπτώσεων (ΜΠΕ): Υφιστάμενα λιμενικά έργα στην παραλία «Κλιματσιάς"
 },
-"gb_pins:EN0210008": {
-"comment_deadline": null,
-"stage_kind": "unknown",
-"tier": "possible",
-"title": "East Irish Sea Transmission Project"
-},
 "scot_marine:marine licence pre application consultation salamander offshore wind farm": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -1551,12 +1557,6 @@
 "tier": "possible",
 "title": "Pre-Application Consultation – Buchan Offshore Wind Farm – Moray Firth"
 },
-"dk_mst:2026-11942": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "2026 - 11942 - Høring - ansøgning om tilladelse til etablering af badebro nord for Oddevejen 6 Middelfart"
-},
 "scot_marine:00012432/00011450": {
 "comment_deadline": null,
 "stage_kind": "decided",
@@ -1574,24 +1574,6 @@
 "stage_kind": "closed",
 "tier": "possible",
 "title": "2025 - 111355 - Høring - Ansøgning om klimasikring mm i Bogense Havn, Nordfyns Kommune"
-},
-"dk_mst:2026-19299": {
-"comment_deadline": "2026-11-12",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "2026 - 19299 - Høring - Ansøgning om havbad ud for Stigsborg Brygge, Ålborg Kommune"
-},
-"dk_mst:2026-28938": {
-"comment_deadline": "2026-07-09",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "2026 - 28938 - Høring - Ansøgning om tilladelse til etableringen af to fortøjningspæle - Olfert Fischers Vej 14, Svendborg Kommune"
-},
-"dk_mst:2026-68806": {
-"comment_deadline": "2026-09-09",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "2026 - 68806 - Høring - Ansøgning om etablering af sauna på vandet i Vindeby Lystbådehavn Svendborg kommune"
 },
 "iaac:90780": {
 "comment_deadline": null,
@@ -1647,12 +1629,6 @@
 "tier": "possible",
 "title": "Wind Catching Systems AS - Wind Catching Demo"
 },
-"gr_diavgeia:93ΑΔ469ΗΞ3-ΚΘΙ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Αντικείμενο της σύμβασης είναι η ανάδειξη αναδόχου ο οποίος θα αναλάβει την προμήθεια, εγκατάσταση και τη θέση σε λειτουργία δύο ίδιων μπαταριών – συσσωρευτών ενέργειας και του εξοπλισμού που απαιτείτ"
-},
 "gr_diavgeia:9ΨΔΡΟΕΒΓ-9ΩΡ": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -1664,18 +1640,6 @@
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "ΕΓΚΡΙΣΗ ΕΠΙΚΑΙΡΟΠΟΙΗΜΕΝΟΥ Π/Υ ΤΟΥ ΕΡΓΟΥ: ΄΄ ΠΡΟΣΘΗΚΗ ΠΡΟΒΛΗΤΩΝ ΕΝΤΟΣ ΛΙΜΕΝΑ ΚΑΡΛΟΒΑΣΟΥ΄΄"
-},
-"gr_diavgeia:9ΣΥΣΟΡ0Ψ-ΧΛΔ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "ΕΚΠΟΝΗΣΗ ΜΕΛΕΤΩΝ ΑΠΟΚΑΤΑΣΤΑΣΗΣ ΖΗΜΙΩΝ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΚΑΙ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΑΓΙΑΣ ΑΝΝΑΣ - Δ.Κ. ΑΓ. ΑΡΣΕΝΙΟΥ - ΔΗΜΟΥ ΝΑΞΟΥ & ΜΙΚΡΩΝ ΚΥΚΛΑΔΩΝ"
-},
-"gr_diavgeia:ΡΗΖΕΟΡ5Π-ΓΞΚ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "ΕΠΕΚΤΑΣΗ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΣΙΚΙΝΟΥ"
 },
 "gr_diavgeia:ΨΨΘ06-Μ25": {
 "comment_deadline": null,
@@ -1689,35 +1653,11 @@
 "tier": "possible",
 "title": "Επέκταση προβλήτας και κρηπιδωμάτων Λιμένα Στυλίδας"
 },
-"gr_diavgeia:ΨΔ4ΔΟΡ1Φ-ΟΗΤ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "ΚΑΤΕΔΑΦΙΣΗ ΑΥΘΑΙΡΕΤΩΝ ΕΞΕΔΡΩΝ / ΠΡΟΒΛΗΤΩΝ ΣΤΗΝ ΚΕΡΚΥΡΑ"
-},
-"gr_diavgeia:98ΦΦ469ΗΞΥ-5Α5": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Προμήθεια και Εγκατάσταση Πλωτών Κυματοθραυστών και Προβλητών στον Λιμένα Λαυρίου"
-},
 "gr_diavgeia:9ΥΧ8465Θ49-Η5Ψ": {
 "comment_deadline": null,
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "Προμήθεια υλικών για εργασίες συντήρησης του κυματοθραύστη και της δεύτερης (μεσαίας) προβλήτας του τουριστικού λιμένα Όρμου Πανάγιας"
-},
-"gr_diavgeia:ΨΝΨΛ465Θ49-8ΜΧ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Προμήθεια υλικών συντήρησης των πλωτών προβλητών Τουριστικού Λιμένα Όρμου Παναγίας"
-},
-"gr_diavgeia:Ρ0ΞΒ465Θ49-ΛΣΩ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Συντήρηση του κυματοθραύστη και της δεύτερης (μεσαίας) προβλήτας του Τουριστικού Λιμένα Όρμου Παναγίας"
 },
 "gr_diavgeia:Ρ4ΙΨΩΚΤ-ΖΗΦ": {
 "comment_deadline": null,
@@ -1725,29 +1665,35 @@
 "tier": "possible",
 "title": "Τεχνική ανάλυση για την βελτίωση-αποκατάσταση του καταστρώματος της προβλήτας της Ν. Καλλικράτειας"
 },
-"gr_diavgeia:ΨΕΝΩ469ΗΞΝ-Ζ3Α": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Τοπογραφική – Βυθομετρική Αποτύπωση Αποσπασμένου Κυματοθραύστη Βόρειου Λιμένα Πατρών & Δυτικού Προβλήτα Ρίου"
-},
 "dk_mst:2025-10144": {
 "comment_deadline": null,
 "stage_kind": "decided",
 "tier": "possible",
 "title": "2025 - 10144 - Lovliggørende tilladelse til udskiftningen af et broanlæg, samt etableringen af en bølgebryder i Gershøj Havn, Lejre Kommune"
 },
-"dk_mst:2025-4641": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "possible",
-"title": "2025 - 4641 - Tilladelse til badebro ved Næssund gl. mole i Næssund Havn, Morsø Kommune"
-},
 "gr_diavgeia:ΡΕΘΧΟΞ5Φ-9Υ5": {
 "comment_deadline": null,
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "3η Τροποποίηση της αρ. 5/2025 Απόφασης με θέμα την Έγκριση σύναψης Προγραμματικής Σύμβασης του Δημοτικού Λιμενικού Ταμείου Ιεράπετρας με τον Δήμο Ιεράπετρας για τη σύναψη και παρακολούθηση της πράξης:"
+},
+"es_boe:BOE-B-2026-36980": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Anuncio de la Autoridad Portuaria de Barcelona por el que se hace pública la aprobación de la revisión de la concesión administrativa titularidad de Creuers del Port de Barcelona, S.A., destinada a la construcción y explotación de la nueva Estación Marítima C en el muelle Adosado del puerto de Barcelona. Exp. 2026/001832."
+},
+"es_boe:BOE-B-2026-37173": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Anuncio de la Demarcación de Costas en Cantabria sobre proyecto de estructura de contención de pie de muelle en el exterior oeste del puerto de Santoña, promovido por la Dirección General de Aguas y Puertos del Gobierno de Cantabria. Referencia: AUT02/26/39/0088."
+},
+"es_boe:BOE-B-2026-37952": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Anuncio del Servicio Provincial de Costas de Gipuzkoa por el que se somete a Información Pública la solicitud de adscripción formulada por la Dirección de Puertos, Asuntos Marítimos y Litoral del Departamento de Alimentación, Desarrollo Rural, Agricultura y Pesca del Gobierno Vasco, para la ocupación de bienes de dominio público marítimo-terrestre con destino a la construcción del futuro vial de acceso al muelle de carga del puerto de Orio en la margen izquierda de la ría del Oria, en los términos municipales de Aia y Orio (Gipuzkoa). Ref.: ADS01/26/20/0001."
 },
 "gb_pins:EN010115": {
 "comment_deadline": null,
@@ -1778,6 +1724,12 @@
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "Projet d'agrandissement, de reconstruction et de dragage des installations portuaires de Matane"
+},
+"es_boe:BOE-B-2026-37122": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Resolución de la Autoridad Portuaria de Castellón por la que se acuerda la modificación de la concesión administrativa titularidad de Masol Iberia Biofuel, S.L.U. en el Puerto de Castellón."
 },
 "scot_marine:00011784": {
 "comment_deadline": null,
@@ -1815,18 +1767,6 @@
 "tier": "possible",
 "title": "Έγκριση σύναψης Προγραμματικής σύμβασης μεταξύ της Περιφέρειας Κρήτης, του Δήμου Ιεράπετρας και του Δημοτικού Λιμενικού Ταμείου Ιεράπετρας για την υλοποίηση του έργου «Απάμμωση για την αποκατάσταση λιμενοβραχίονα αλιευτικού καταφυγίου Μακρύ Γιαλού"
 },
-"gr_diavgeia:97ΘΙΟΡΗ0-Ν78": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "ΑΠΕΥΘΕΙΑΣ ΑΝΑΘΕΣΗ ΕΡΓΑΣΙΩΝ ΓΙΑ ΤΗΝ ΣΥΝΤΗΡΗΣΗ ΚΑΙ ΕΠΙΣΚΕΥΗ ΜΟΝΙΜΩΝ ΕΓΚΑΤΑΣΤΑΣΕΩΝ ΣΤΟ ΛΙΜΑΝΙ ΚΑΙ ΣΤΟΝ ΛΙΜΕΝΟΒΡΑΧΙΟΝΑ ΑΡΓΟΣΤΟΛΙΟΥ."
-},
-"gr_diavgeia:97ΗΠ465ΧΘΞ-Φ4Μ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Αποκατάσταση ζημιών στον κυματοθραύστη λιμένα Ν. Θηρασιάς"
-},
 "gr_diavgeia:ΨΡΔ94653ΠΩ-88Ο": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -1850,24 +1790,6 @@
 "stage_kind": "assessment",
 "tier": "possible",
 "title": "ΜΕΛΕΤΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΕΝ. ΛΙΜ. ΧΑΝΙΩΝ"
-},
-"gr_diavgeia:Ψ3Σ3ΟΡ5Π-ΒΚΟ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "ΟΡΙΣΜΟΣ ΑΠΟΦΑΙΝΟΜΕΝΩΝ ΟΡΓΑΝΩΝ ΓΙΑ ΤΟ ΕΡΓΟ ΜΕ ΤΙΤΛΟ: «ΕΠΕΚΤΑΣΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΛΙΜΕΝΑ ΑΝΑΦΗΣ"
-},
-"gr_diavgeia:63Π8ΩΨΞ-ΗΘΗ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Προμήθεια υλικών και συντήρηση του κυματοθραύστη του τουριστικού καταφυγίου Αμφιλοχίας"
-},
-"gr_diavgeia:ΨΟΒΝΩΗ5-4Φ5": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Τροποποίηση (1η) ορισμού επιβλεπόντων της μελέτης με τίτλο: “ΜΕΛΕΤΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΕΝΕΤΙΚΟΥ ΛΙΜΕΝΑ ΧΑΝΙΩΝ"
 },
 "iaac:90322": {
 "comment_deadline": "2026-12-15",
@@ -1911,6 +1833,36 @@
 "tier": "weak",
 "title": "2025 - 120026 - Tilladelse til udplantningen af dværg ålegræs i vadehavet på 5 lokaliteter, Esbjerg Kommune og Tønder Kommune."
 },
+"dk_mst:2025-4641": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 4641 - Tilladelse til badebro ved Næssund gl. mole i Næssund Havn, Morsø Kommune"
+},
+"dk_mst:2026-11942": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "2026 - 11942 - Høring - ansøgning om tilladelse til etablering af badebro nord for Oddevejen 6 Middelfart"
+},
+"dk_mst:2026-19299": {
+"comment_deadline": "2026-11-12",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026 - 19299 - Høring - Ansøgning om havbad ud for Stigsborg Brygge, Ålborg Kommune"
+},
+"dk_mst:2026-28938": {
+"comment_deadline": "2026-07-09",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026 - 28938 - Høring - Ansøgning om tilladelse til etableringen af to fortøjningspæle - Olfert Fischers Vej 14, Svendborg Kommune"
+},
+"dk_mst:2026-68806": {
+"comment_deadline": "2026-09-09",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026 - 68806 - Høring - Ansøgning om etablering af sauna på vandet i Vindeby Lystbådehavn Svendborg kommune"
+},
 "au_epbc:2026-10532": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -1946,6 +1898,12 @@
 "stage_kind": "assessment",
 "tier": "weak",
 "title": "Captive breeding and translocation of red handfish."
+},
+"gb_pins:EN0210008": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "weak",
+"title": "East Irish Sea Transmission Project"
 },
 "qc_ree:3211-02-235": {
 "comment_deadline": null,
@@ -1995,6 +1953,24 @@
 "tier": "weak",
 "title": "Woodfibre LNG"
 },
+"gr_diavgeia:97ΘΙΟΡΗ0-Ν78": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΑΠΕΥΘΕΙΑΣ ΑΝΑΘΕΣΗ ΕΡΓΑΣΙΩΝ ΓΙΑ ΤΗΝ ΣΥΝΤΗΡΗΣΗ ΚΑΙ ΕΠΙΣΚΕΥΗ ΜΟΝΙΜΩΝ ΕΓΚΑΤΑΣΤΑΣΕΩΝ ΣΤΟ ΛΙΜΑΝΙ ΚΑΙ ΣΤΟΝ ΛΙΜΕΝΟΒΡΑΧΙΟΝΑ ΑΡΓΟΣΤΟΛΙΟΥ."
+},
+"gr_diavgeia:93ΑΔ469ΗΞ3-ΚΘΙ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Αντικείμενο της σύμβασης είναι η ανάδειξη αναδόχου ο οποίος θα αναλάβει την προμήθεια, εγκατάσταση και τη θέση σε λειτουργία δύο ίδιων μπαταριών – συσσωρευτών ενέργειας και του εξοπλισμού που απαιτείτ"
+},
+"gr_diavgeia:97ΗΠ465ΧΘΞ-Φ4Μ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Αποκατάσταση ζημιών στον κυματοθραύστη λιμένα Ν. Θηρασιάς"
+},
 "gr_diavgeia:9ΛΩΦ7Λ7-ΒΤΧ": {
 "comment_deadline": null,
 "stage_kind": "assessment",
@@ -2006,6 +1982,54 @@
 "stage_kind": "assessment",
 "tier": "weak",
 "title": "ΒΥΘΟΚΟΡΗΣΗ ΚΑΙ ΕΠΙΣΚΕΥΗ ΚΡΗΠΙΔΩΜΑΤΩΝ ΛΙΜΕΝΑ ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ ΠΟΡΤΟ ΡΑΦΤΗ"
+},
+"gr_diavgeia:9ΣΥΣΟΡ0Ψ-ΧΛΔ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΕΚΠΟΝΗΣΗ ΜΕΛΕΤΩΝ ΑΠΟΚΑΤΑΣΤΑΣΗΣ ΖΗΜΙΩΝ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΚΑΙ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΑΓΙΑΣ ΑΝΝΑΣ - Δ.Κ. ΑΓ. ΑΡΣΕΝΙΟΥ - ΔΗΜΟΥ ΝΑΞΟΥ & ΜΙΚΡΩΝ ΚΥΚΛΑΔΩΝ"
+},
+"gr_diavgeia:ΡΗΖΕΟΡ5Π-ΓΞΚ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΕΠΕΚΤΑΣΗ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΣΙΚΙΝΟΥ"
+},
+"gr_diavgeia:ΨΔ4ΔΟΡ1Φ-ΟΗΤ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΚΑΤΕΔΑΦΙΣΗ ΑΥΘΑΙΡΕΤΩΝ ΕΞΕΔΡΩΝ / ΠΡΟΒΛΗΤΩΝ ΣΤΗΝ ΚΕΡΚΥΡΑ"
+},
+"gr_diavgeia:98ΦΦ469ΗΞΥ-5Α5": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Προμήθεια και Εγκατάσταση Πλωτών Κυματοθραυστών και Προβλητών στον Λιμένα Λαυρίου"
+},
+"gr_diavgeia:63Π8ΩΨΞ-ΗΘΗ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Προμήθεια υλικών και συντήρηση του κυματοθραύστη του τουριστικού καταφυγίου Αμφιλοχίας"
+},
+"gr_diavgeia:ΨΝΨΛ465Θ49-8ΜΧ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Προμήθεια υλικών συντήρησης των πλωτών προβλητών Τουριστικού Λιμένα Όρμου Παναγίας"
+},
+"gr_diavgeia:Ρ0ΞΒ465Θ49-ΛΣΩ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Συντήρηση του κυματοθραύστη και της δεύτερης (μεσαίας) προβλήτας του Τουριστικού Λιμένα Όρμου Παναγίας"
+},
+"gr_diavgeia:ΨΕΝΩ469ΗΞΝ-Ζ3Α": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Τοπογραφική – Βυθομετρική Αποτύπωση Αποσπασμένου Κυματοθραύστη Βόρειου Λιμένα Πατρών & Δυτικού Προβλήτα Ρίου"
 },
 "dk_mst:2025-12346": {
 "comment_deadline": "2026-10-30",
@@ -2713,6 +2737,11 @@
 "es_boe:BOE-B-2026-36980": [
 {
 "date": "2026-11-12",
+"type": "new",
+"text": "First listed"
+},
+{
+"date": "2026-12-01",
 "type": "new",
 "text": "First listed"
 }
@@ -4991,6 +5020,27 @@
 }
 ],
 "no_nve:23648": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"es_boe:BOE-B-2026-37173": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"es_boe:BOE-B-2026-37952": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"es_boe:BOE-B-2026-37122": [
 {
 "date": "2026-12-01",
 "type": "new",
