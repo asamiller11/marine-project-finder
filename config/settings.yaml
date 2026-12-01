@@ -15,6 +15,11 @@ http:
     dec.ny.gov: 8
     www.nan.usace.army.mil: 8
     www.dce.louisiana.gov: 8
+    # New countries (owner, 2026-11-30): gentle, one request at a time.
+    www.nve.no: 6
+    mst.dk: 6
+    www.ymparisto.fi: 6
+    diavgeia.gov.gr: 6
   # List pages (which change) are re-fetched at most this often.
   # Detail pages (one project) are fetched once and never again.
   list_page_max_age_hours: 20
@@ -84,7 +89,10 @@ sources:
   scot_marine:
     enabled: true
     # Each project page costs one request at a 10 second crawl delay, plus one for its first attached PDF.
-    max_projects: 30
+    # Every project on the current listings (owner, 2026-11-30: all, not only the newest 30). About 100 today; pages
+    # are read once and kept, so after the first run only new projects cost requests. The full archive (140 listing
+    # pages, about 8,400 documents) is not read: at the 10 second delay it would take about two days.
+    max_projects: 250
     fetch_pdf: true
     max_pdf_mb: 5
     # Notices about one project filed under different references, merged into one entry (newest notice kept).
@@ -162,6 +170,47 @@ sources:
     min_days_between_reads: 6
     # Decided projects are kept for this many days after the decision (big projects take years to build).
     lookback_days: 1095
+  no_nve:
+    # Norway, NVE licensing cases (grid and offshore wind) from the JSON list behind nve.no/konsesjon/konsesjonssaker
+    # (robots.txt allows /umbraco/api/license/getall, checked 2026-11-30). Two requests per weekly run. No quotes.
+    enabled: true
+    min_days_between_reads: 6
+    lookback_days: 1095
+    # Owner (2026-11-30): permission granted, reply pending in the log. File the reply's date and exact wording here, and
+    # follow any conditions it sets (attribution wording, link requirement).
+    permission: {basis: a, from: "Norwegian Water Resources and Energy Directorate (NVE)", date: "", quote: "",
+                 reported_by_owner: "2026-11-30", status: "permission granted, reply pending in the log"}
+  dk_mst:
+    # Denmark, Miljøstyrelsen notices on the territorial sea and state coastal protection (mst.dk sitemap, robots.txt
+    # allows all, checked 2026-11-30). Sitemap once a week, each new notice page once. No quotes.
+    enabled: true
+    min_days_between_reads: 6
+    lookback_days: 365
+    max_pages_per_run: 400
+    # Owner (2026-11-30): permission granted, reply pending in the log. File the reply's date and exact wording here, and
+    # follow any conditions it sets (attribution wording, link requirement).
+    permission: {basis: a, from: "Miljøstyrelsen (Danish Environmental Protection Agency)", date: "", quote: "",
+                 reported_by_owner: "2026-11-30", status: "permission granted, reply pending in the log"}
+  fi_syke:
+    # Finland, environmental impact assessment (YVA) project pages on ymparisto.fi named for marine work (sitemap,
+    # robots.txt allows the pages; /search/ is never read). Three sitemap pages a week, each project page once. No quotes.
+    enabled: true
+    min_days_between_reads: 6
+    lookback_days: 1095
+    # Owner (2026-11-30): permission granted, reply pending in the log. File the reply's date and exact wording here, and
+    # follow any conditions it sets (attribution wording, link requirement).
+    permission: {basis: a, from: "Finnish Environment Institute (Syke)", date: "", quote: "",
+                 reported_by_owner: "2026-11-30", status: "permission granted, reply pending in the log"}
+  gr_diavgeia:
+    # Greece, Diavgeia open-data search (robots.txt allows it). Licence: CC BY 4.0 and Law 3448/2006 commercial reuse
+    # with source credit (termsOfUse, checked 2026-12-01). About a dozen requests a week. No quotes, no person names.
+    enabled: true
+    min_days_between_reads: 6
+    lookback_days: 180
+    # Owner (2026-11-30): permission granted, reply pending in the log. File the reply's date and exact wording here, and
+    # follow any conditions it sets (attribution wording, link requirement).
+    permission: {basis: a, from: "Diavgeia (Greek Ministry of Digital Governance)", date: "", quote: "",
+                 reported_by_owner: "2026-11-30", status: "permission granted, reply pending in the log"}
   fed_register_broad:
     # Federal Register API, broader construction and restoration searches. Public domain. One request per term.
     enabled: false
@@ -358,6 +407,9 @@ ai:
   model: "claude-haiku-5-5"
   effort: low
   monthly_cap_usd: 5            # hard cap: no call is made once this month's spending would pass it
+  # Never sent to the AI (sorting, summaries, translation, audit) until the owner approves each one after seeing its
+  # cost estimate (owner, 2026-11-30). Remove a source from this list to let the weekly run use the AI on it.
+  hold_sources: [gb_pins, no_nve, dk_mst, fi_syke, gr_diavgeia, es_boe]
   keychain_service: "mitimark-anthropic-api-key"
   key_expires: ""               # copy the key's expiry date from the Console (YYYY-MM-DD, or "never"); warns 14 days before
   key_warn_days: 14

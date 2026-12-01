@@ -5,16 +5,20 @@ from mpf.sources.ca_coastal import CACoastalSource
 from mpf.sources.ceqanet import CEQAnetSource
 from mpf.sources.dfo_far import DFOFARSource
 from mpf.sources.dk_hoering import DKHoeringSource
+from mpf.sources.dk_mst import DKMSTSource
 from mpf.sources.es_boe import ESBOESource
 from mpf.sources.fed_register import FedRegisterSource
 from mpf.sources.fed_register_broad import FedRegisterBroadSource
+from mpf.sources.fi_syke import FISykeSource
 from mpf.sources.fr_eolien import FREolienSource
 from mpf.sources.fr_mce import FRMCESource
 from mpf.sources.gb_pins import GBPINSSource
+from mpf.sources.gr_diavgeia import GRDiavgeiaSource
 from mpf.sources.iaac import IAACSource
 from mpf.sources.la_coastal import LACoastalSource
 from mpf.sources.nl_ea import NLEASource
 from mpf.sources.nl_sru import NLSRUSource
+from mpf.sources.no_nve import NONVESource
 from mpf.sources.noaa_ita import NOAAITASource
 from mpf.sources.ns_ea import NSEASource
 from mpf.sources.ny_dos import NYDOSSource
@@ -57,12 +61,17 @@ SOURCES = {
     "usace_nan": USACENANSource,
     # England and Wales, Planning Inspectorate major projects (Open Government Licence v3.0; owner, 2026-11-30).
     "gb_pins": GBPINSSource,
+    # Norway, Denmark, Finland, Greece (owner, 2026-11-30: permission reported granted, replies to be filed).
+    "no_nve": NONVESource,
+    "dk_mst": DKMSTSource,
+    "fi_syke": FISykeSource,
+    "gr_diavgeia": GRDiavgeiaSource,
 }
 
 # Live sources the scheduled GitHub run reads (the DFO test set and drop folder are local only).
 LIVE_SOURCES = ["iaac", "nl_ea", "bc_eao", "dk_hoering", "scot_marine", "es_boe", "fr_eolien", "fed_register",
                 "noaa_ita", "fed_register_broad", "fr_mce", "nl_sru", "ca_coastal", "ns_ea", "ceqanet", "qc_ree", "au_epbc",
-                "nysdec_enb", "usace_nan", "la_coastal", "gb_pins"]
+                "nysdec_enb", "usace_nan", "la_coastal", "gb_pins", "no_nve", "dk_mst", "fi_syke", "gr_diavgeia"]
 
 # A page each source must be able to reach, for `python -m mpf check-access`.
 CHECK_URLS = {
@@ -82,4 +91,8 @@ CHECK_URLS = {
     "usace_nan": "https://www.nan.usace.army.mil/Missions/Regulatory/Public-Notices/",
     "la_coastal": "https://www.dce.louisiana.gov/page/coastal-management-public-notices",
     "gb_pins": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/api/applications-download",
+    "no_nve": "https://www.nve.no/konsesjon/konsesjonssaker/",
+    "dk_mst": "https://mst.dk/sitemap.xml",
+    "fi_syke": "https://www.ymparisto.fi/sitemap.xml",
+    "gr_diavgeia": "https://diavgeia.gov.gr/luminapi/opendata/search/advanced?q=subject%3A%22%CE%BA%CF%85%CE%BC%CE%B1%CF%84%CE%BF%CE%B8%CF%81%CE%B1%CF%8D%CF%83%CF%84%22&size=1",
 }

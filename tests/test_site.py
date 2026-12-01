@@ -289,7 +289,7 @@ def test_mostly_canada_note_and_empty_country_note():
     assert site.balance_note(recs).startswith("For now the site is mostly Canada: 3 of the 4 listed notices")
     from mpf.coverage import load_coverage
     rows = site.coverage_rows(load_coverage(), {"CA": 3, "GB": 1})
-    assert "Source read; no marine project hearings found in this run." in rows      # Denmark, 0 items
+    assert "Sources read; no marine project notices found in this run." in rows      # Denmark, 0 items
     rows = site.coverage_rows(load_coverage(), {"CA": 3, "DK": 2})
     assert "no marine project hearings found" not in rows
 

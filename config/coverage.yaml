@@ -134,6 +134,31 @@ sources:
     agency: "Planning Inspectorate (England and Wales)"
     attribution: "Contains public sector information licensed under the Open Government Licence v3.0."
     quotes_allowed: false
+  no_nve:
+    name: "NVE licensing cases (konsesjonssaker): grid, subsea cables and offshore wind"
+    url: "https://www.nve.no/konsesjon/konsesjonssaker/"
+    languages: ["no"]
+    agency: "Norwegian Water Resources and Energy Directorate (NVE)"
+    quotes_allowed: false
+  dk_mst:
+    name: "Miljøstyrelsen public notices: territorial sea and state coastal protection"
+    url: "https://mst.dk/offentliggoerelser/soeterritoriet"
+    languages: [da]
+    agency: "Miljøstyrelsen (Danish Environmental Protection Agency)"
+    quotes_allowed: false
+  fi_syke:
+    name: "Environmental impact assessment (YVA) projects, ymparisto.fi"
+    url: "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/hankkeiden-ymparistovaikutusten-arviointimenettely-yva/yva-hankkeet"
+    languages: [fi]
+    agency: "Finnish Environment Institute (Syke), ymparisto.fi"
+    quotes_allowed: false
+  gr_diavgeia:
+    name: "Diavgeia, Greek public decisions (marine works)"
+    url: "https://diavgeia.gov.gr/"
+    languages: [el]
+    agency: "Diavgeia"
+    attribution: "Creative Commons Attribution 4.0 (Greece)."
+    quotes_allowed: false
   es_boe:
     name: "Boletín Oficial del Estado (BOE) open data"
     url: "https://www.boe.es/datosabiertos/"
@@ -141,7 +166,7 @@ sources:
     agency: "Agencia Estatal Boletín Oficial del Estado (www.boe.es)"
 
 # Languages with fewer keyword tests. Items in these languages are marked as less tested.
-less_tested_languages: [fr, da, es, "no", nl]
+less_tested_languages: [fr, da, es, "no", nl, fi, el]
 
 countries:
   - code: "CA"
@@ -177,8 +202,8 @@ countries:
       - {name: "Massachusetts", status: coming_soon, note: "The MEPA Environmental Monitor is a JavaScript application."}
       - {name: "Texas", status: coming_soon, note: "Public notices are mostly boundary surveys and leases."}
 
-  - {code: "NO", name: Norway, status: coming_soon, sources: [], note: "regjeringen.no blocks automated access (its robots.txt answers HTTP 403), and NVE's case list needs JavaScript."}
-  - {code: "DK", name: Denmark, status: partial, sources: [dk_hoering], note: "National consultation portal only, filtered with Danish marine keywords (less tested).", empty_note: "Source read; no marine project hearings found in this run."}
+  - {code: "NO", name: Norway, status: partial, sources: [no_nve], note: "NVE licensing cases: subsea power cables, sea crossings, quays and offshore wind (titles in Norwegian, less tested). Ministry decisions on regjeringen.no are not read (its robots.txt blocks automated access)."}
+  - {code: "DK", name: Denmark, status: partial, sources: [dk_mst, dk_hoering], note: "Miljøstyrelsen notices on works in the territorial sea and state coastal protection, plus the national consultation portal (Danish, less tested).", empty_note: "Sources read; no marine project notices found in this run."}
   - {code: "FR", name: France, status: coming_soon, sources: [], note: "No usable source yet. The offshore wind site's legal notice forbids copying or publishing its content without written permission; the national impact-assessment dataset and the compensation-measures files are disallowed by robots.txt. A permission request has been drafted."}
   - {code: "NL", name: Netherlands, status: coming_soon, sources: [], note: "Official publications search and API are disallowed by robots.txt, and Platform Participatie's project list needs JavaScript."}
   - {code: "ES", name: Spain, status: coming_soon, sources: [], note: "Not listed for now. The national gazette (BOE) is still read every week, but its marine notices are almost all port leases and licences, not construction projects. Regional bulletins are not read."}
@@ -197,9 +222,9 @@ countries:
   - {code: "PT", name: Portugal, status: coming_soon, sources: [], note: "participa.gov.pt is a JavaScript application with no documented feed."}
   - {code: "IT", name: Italy, status: coming_soon, sources: [], note: "The national assessment portal said its service was temporarily disabled."}
   - {code: "SE", name: Sweden, status: coming_soon, sources: [], note: "No national registry found; notices are spread over 21 county boards."}
-  - {code: "FI", name: Finland, status: coming_soon, sources: [], note: "lausuntopalvelu.fi blocks automated access (its robots.txt answers HTTP 403)."}
+  - {code: "FI", name: Finland, status: partial, sources: [fi_syke], note: "Environmental impact assessments for offshore wind, harbours, fairways, dredging and sea cables (Finnish, less tested). lausuntopalvelu.fi is not read (its robots.txt blocks automated access)."}
   - {code: "PL", name: Poland, status: coming_soon, sources: [], note: "No project registry found."}
-  - {code: "GR", name: Greece, status: coming_soon, sources: [], note: "robots.txt disallows the registry's project pages."}
+  - {code: "GR", name: Greece, status: partial, sources: [gr_diavgeia], note: "Public decisions on Diavgeia about breakwaters, port works, piers, coastal protection, dredging and subsea cables (Greek, less tested). Decisions are often study or contract steps, so dates and stages are approximate."}
   - code: "AU"
     name: Australia
     region_label: "State or territory"

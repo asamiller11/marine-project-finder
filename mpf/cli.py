@@ -439,6 +439,9 @@ def _records_for_ai(settings, with_ai: bool):
     records, _ = site.build_public_records(conn, review.read_review(_review_path(settings)), st, today(),
                                            previous=site.load_previous(ROOT / "site"))
     rows = {r["key"]: dict(r) for r in conn.execute("SELECT * FROM items")}
+    # Sources the owner has not yet approved for AI (cost estimate first, owner 2026-11-30): never sent to the AI.
+    held = set((settings.get("ai") or {}).get("hold_sources") or [])
+    records = [r for r in records if r.get("source") not in held]
     return records, rows
 
 
