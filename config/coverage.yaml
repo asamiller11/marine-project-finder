@@ -16,6 +16,9 @@ sources:
     url: "https://iaac-aeic.gc.ca/050/evaluations"
     languages: [en, fr]
     agency: "Impact Assessment Agency of Canada, Canadian Impact Assessment Registry"
+    # Facts only (owner, 2026-12-01): the Agency refused permission to reuse Registry information commercially, so no
+    # quoted or copied sentences anywhere. Shown: project name, proponent, place, stage, dates, our own summary, link.
+    quotes_allowed: false
   nl_ea:
     name: "Newfoundland and Labrador environmental assessment"
     url: "https://www.gov.nl.ca/eccc/env-assessment/projects-list/"
@@ -173,15 +176,20 @@ countries:
     name: Canada
     region_label: "Province or territory"
     status: partial
-    sources: [nl_ea, ns_ea, bc_eao, qc_ree]
-    # The federal Canadian Impact Assessment Registry (iaac) is OFF: the Agency refused commercial use (owner, 2026-12-01).
-    # Provinces it alone covered (NB, PEI, Ontario, Manitoba, the territories) are no longer listed.
-    note: "The British Columbia, Newfoundland and Labrador, Nova Scotia and Quebec provincial registries. Federal-only projects (for example most small craft harbour wharves) are not covered."
+    sources: [iaac, nl_ea, ns_ea, bc_eao, qc_ree]
+    note: "Federal assessments across Canada, plus the British Columbia, Newfoundland and Labrador, Nova Scotia and Quebec provincial registries."
     regions:
-      - {name: "Newfoundland and Labrador", status: covered, sources: [nl_ea]}
-      - {name: "British Columbia", status: covered, sources: [bc_eao], note: "Provincial Environmental Assessment Office projects, used with written permission (November 2026)."}
-      - {name: "Quebec", status: covered, sources: [qc_ree], note: "Provincial environmental assessment register (ports, wharves and works in wetlands and waterways), used with written authorization (November 2026)."}
-      - {name: "Nova Scotia", status: covered, sources: [ns_ea], note: "Provincial environmental assessment projects, used with written permission (November 2026)."}
+      - {name: "Newfoundland and Labrador", status: covered, sources: [nl_ea, iaac]}
+      - {name: "British Columbia", status: covered, sources: [bc_eao, iaac], note: "Provincial Environmental Assessment Office projects, used with written permission (November 2026), plus the federal registry."}
+      - {name: "Quebec", status: covered, sources: [qc_ree, iaac], note: "Provincial environmental assessment register (ports, wharves and works in wetlands and waterways), used with written authorization (November 2026), plus the federal registry."}
+      - {name: "Nova Scotia", status: covered, sources: [ns_ea, iaac], note: "Provincial environmental assessment projects, used with written permission (November 2026), plus the federal registry."}
+      - {name: "New Brunswick", status: partial, sources: [iaac], note: "Federal registry only."}
+      - {name: "Prince Edward Island", status: partial, sources: [iaac], note: "Federal registry only."}
+      - {name: "Ontario", status: partial, sources: [iaac], note: "Federal registry only."}
+      - {name: "Manitoba", status: partial, sources: [iaac], note: "Federal registry only."}
+      - {name: "Nunavut", status: partial, sources: [iaac], note: "Federal registry only."}
+      - {name: "Northwest Territories", status: partial, sources: [iaac], note: "Federal registry only."}
+      - {name: "Yukon", status: partial, sources: [iaac], note: "Federal registry only."}
 
   - code: "US"
     name: "United States"

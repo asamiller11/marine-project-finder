@@ -47,11 +47,14 @@ labels_file: labels/labels.csv
 # No source uses an exception today.
 sources:
   iaac:
-    # OFF (owner, 2026-12-01): the Agency REFUSED commercial use. Its reply (Canadian Impact Assessment Registry,
-    # Communications Division), filed by the owner 2026-12-01: "the Impact Assessment Agency of Canada is unable to
-    # provide permission to use Registry information for commercial purposes." Do not switch back on without a new
-    # written yes. The Agency's open-data copy (geo.ca map service) is robots-disallowed for all bots: not a way round.
-    enabled: false
+    # FACTS ONLY (owner, 2026-12-01): the Agency REFUSED permission to use Registry information commercially. Its reply
+    # (Canadian Impact Assessment Registry, Communications Division), filed by the owner 2026-12-01: "the Impact
+    # Assessment Agency of Canada is unable to provide permission to use Registry information for commercial purposes."
+    # The owner chose to keep the projects with nothing copied: no quotes (config/coverage.yaml quotes_allowed: false),
+    # summaries in our own words, facts and a link only. health fails if facts_only is removed or quotes are allowed.
+    # The Agency's open-data copy (geo.ca map service) is robots-disallowed for all bots: never read it.
+    enabled: true
+    facts_only: true
     permission: {basis: refused, from: "Impact Assessment Agency of Canada (Canadian Impact Assessment Registry)",
                  date: "", quote: "the Impact Assessment Agency of Canada is unable to provide permission to use Registry information for commercial purposes.",
                  reported_by_owner: "2026-12-01"}

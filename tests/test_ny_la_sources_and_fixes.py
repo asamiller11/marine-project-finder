@@ -93,7 +93,7 @@ def test_new_sources_credit_the_offices_and_show_no_quotes():
         assert source_conf(key)["agency"] == agency
         assert source_conf(key)["quotes_allowed"] is False and quotes_allowed(key) is False
         assert source_display_name(key)
-    assert quotes_allowed("iaac") is True and quotes_allowed("scot_marine") is False
+    assert quotes_allowed("nl_ea") is True and quotes_allowed("iaac") is False and quotes_allowed("scot_marine") is False
 
 
 def test_no_quotes_reach_a_record_from_a_no_quote_source():

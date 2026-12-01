@@ -325,4 +325,6 @@ def test_refused_source_is_listed_by_name_only_when_permission_was_not_refused()
     settings = {"sources": {"iaac": {"enabled": False, "permission": {"basis": "refused"}},
                             "nl_ea": {"enabled": True}}}
     assert site.refused_sources(settings) == {"iaac"}
+    facts_only = {"sources": {"iaac": {"enabled": True, "facts_only": True, "permission": {"basis": "refused"}}}}
+    assert site.refused_sources(facts_only) == set()          # kept on, facts only: still credited as the source
     assert site.refused_sources({"sources": {"nl_ea": {"enabled": True, "permission": {"basis": "a"}}}}) == set()

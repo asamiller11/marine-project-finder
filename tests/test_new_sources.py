@@ -36,17 +36,20 @@ def test_permission_sources_are_registered_with_a_permission_record():
         assert perm["basis"] == "a" and perm["from"]
 
 
-def test_iaac_is_off_because_the_agency_refused_commercial_use(tmp_path):
-    """IAAC replied it cannot give permission for commercial use (owner, 2026-12-01): off, and health fails if on."""
+def test_iaac_is_facts_only_because_the_agency_refused_commercial_use(tmp_path):
+    """IAAC refused commercial use; the owner kept the projects with nothing copied (2026-12-01). Health passes only
+    in facts-only mode with quotes off, or with the source off."""
     from mpf.health import check_permissions_and_site
+    from mpf.site import quotes_allowed
     settings = load_settings()
     conf = settings["sources"]["iaac"]
-    assert conf["enabled"] is False and conf["permission"]["basis"] == "refused"
-    assert "unable to provide permission" in conf["permission"]["quote"]
-    res = dict((m.split(":")[0], ok) for ok, m in check_permissions_and_site(settings, tmp_path) if ":" in m)
-    assert res["iaac"] is True
-    on = {"sources": {"iaac": dict(conf, enabled=True)}}
-    assert not dict((m.split(":")[0], ok) for ok, m in check_permissions_and_site(on, tmp_path) if ":" in m)["iaac"]
+    assert conf["permission"]["basis"] == "refused" and "unable to provide permission" in conf["permission"]["quote"]
+    assert conf["enabled"] is True and conf["facts_only"] is True and quotes_allowed("iaac") is False
+    res = lambda st: dict((m.split(":")[0], ok) for ok, m in check_permissions_and_site(st, tmp_path) if ":" in m)
+    assert res(settings)["iaac"] is True
+    assert res({"sources": {"iaac": dict(conf, enabled=False)}})["iaac"] is True
+    no_facts = {k: v for k, v in conf.items() if k != "facts_only"}
+    assert res({"sources": {"iaac": no_facts}})["iaac"] is False
 
 
 def test_ceqanet_search_rows_and_water_titles():

@@ -383,8 +383,12 @@
       source: https://iaac-aeic.gc.ca/050/evaluations/proj/89367
       checked: search
 
-# "nl_ea:2410": its only fact came from the federal Registry (proj/90056), removed 2026-12-01 after IAAC refused
-# commercial use. Re-add it only from another source.
+"nl_ea:2410":
+  facts:
+    - kind: structure
+      text: "120 m rubble mound breakwater with a footprint of about 8,000 m2, plus a 230 m effluent pipeline extension."
+      source: https://iaac-aeic.gc.ca/050/evaluations/proj/90056
+      checked: search
 
 "iaac:90831":
   facts:

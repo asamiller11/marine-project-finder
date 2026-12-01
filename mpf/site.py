@@ -203,9 +203,11 @@ def quotes_allowed(key: str | None) -> bool:
 
 
 def refused_sources(settings: dict) -> set:
-    """Sources whose permission was refused (permission.basis: refused): never shown, named or linked."""
+    """Switched-off sources whose permission was refused: not named or linked. A refused source kept on in facts-only
+    mode (owner, 2026-12-01) is still credited and linked as the source."""
     return {n for n, c in (settings.get("sources") or {}).items()
-            if isinstance(c, dict) and str((c.get("permission") or {}).get("basis", "")).lower() == "refused"}
+            if isinstance(c, dict) and str((c.get("permission") or {}).get("basis", "")).lower() == "refused"
+            and not c.get("enabled")}
 
 
 def enabled_sources(settings: dict) -> set | None:

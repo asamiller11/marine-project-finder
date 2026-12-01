@@ -181,10 +181,16 @@ def check_permissions_and_site(settings: dict, site_dir: Path) -> list[tuple[boo
     out = []
     for name, conf in (settings.get("sources") or {}).items():
         perm = (conf or {}).get("permission") if isinstance(conf, dict) else None
-        # A source whose owner refused permission must stay off (IAAC refused commercial use, owner 2026-12-01).
+        # A source whose owner refused permission is off, or on in facts-only mode with no quotes (IAAC refused
+        # commercial use; the owner chose facts only, 2026-12-01).
         if perm and str(perm.get("basis", "")).lower() == "refused":
             on = bool((conf or {}).get("enabled"))
-            out.append((not on, f"{name}: permission REFUSED; source is {'ON (switch it off)' if on else 'off'}."))
+            from mpf.site import quotes_allowed
+            facts = bool((conf or {}).get("facts_only")) and not quotes_allowed(name)
+            ok = not on or facts
+            state = "off" if not on else "on, facts only (no quotes)" if facts else \
+                "ON WITH COPIED TEXT (set facts_only: true and quotes_allowed: false, or switch it off)"
+            out.append((ok, f"{name}: permission REFUSED; source is {state}."))
             continue
         if not (conf or {}).get("enabled") or not perm:
             continue
