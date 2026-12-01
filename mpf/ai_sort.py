@@ -215,9 +215,10 @@ def apply_owner_rating_all(rec: dict, owner_ratings: dict, tiers_conf: dict) -> 
 
 def apply_ai_listing(rec: dict, tiers_conf: dict, cap: str = "possible") -> None:
     """For an AI-listed source: shown only when a checked AI answer (quote found word for word) says marine work is
-    built (strong, possible or weak). Its tier is the AI's, at most `cap`. With no such answer it stays off the site."""
+    built (strong or possible). Its tier is the AI's, at most `cap`. With no such answer it stays off the site."""
     a = rec.get("ai") or {}
-    ok = a.get("verified") and a.get("marine") == "yes" and a.get("rating") in ("strong", "possible", "weak")
+    # Weak answers are leases and concessions with no hard structure (first Spain run, 2026-12-01: 34 of 38): not listed.
+    ok = a.get("verified") and a.get("marine") == "yes" and a.get("rating") in ("strong", "possible")
     if not ok:
         why = "Not listed: shown only after the AI check finds marine construction (Spain)"
         rec.update(tier="notrel", tier_label=TIER_LABELS["notrel"], tier_reason=why)

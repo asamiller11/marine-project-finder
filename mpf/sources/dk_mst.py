@@ -82,7 +82,10 @@ def parse_notice(html: str) -> dict:
                 break
     body = " ".join(p for p in paras if not p.startswith(("Vi gør opmærksom", "Bemærk om")))
     app = re.search(r"ansøgning fra ([^,.]{2,80}?) om\b", body)
-    kommune = re.search(r"([A-ZÆØÅ][\wæøåÆØÅ-]+(?:[ -][A-ZÆØÅ][\wæøåÆØÅ-]+)?) [Kk]ommuner?\b", title)
+    # "Jammerbugt Kommune", or several: "Haderslev og Sønderborg Kommuner" (the whole list, not its last name).
+    name = r"[A-ZÆØÅ][\wæøåÆØÅ-]+(?:[ -][A-ZÆØÅ][\wæøåÆØÅ-]+)?"
+    kommune = re.search(rf"({name}(?:(?:, | og ){name})* og {name}) [Kk]ommuner\b", title) or \
+        re.search(rf"({name}) [Kk]ommune\b", title)
     return {"title": title, "text": body[:6000], "date_posted": posted, "comment_deadline": deadline,
             "applicant": clean(app.group(1)) if app else "", "kommune": kommune.group(0) if kommune else ""}
 

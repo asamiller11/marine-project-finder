@@ -102,8 +102,8 @@ sources:
     enabled: true
     # Its notices are mostly port leases and licences, not construction projects (audit 2026-11-12), and the Spanish
     # rules read them poorly. Owner (2026-12-01): sort Spain with the AI. public: "ai" = every notice goes to the AI
-    # check once (saved), and a notice is shown only when the checked answer says marine construction, at most
-    # Possible. public: false hides Spain again.
+    # check once (saved), and a notice is shown only when the checked answer rates it Strong or Possible marine
+    # construction, and then at most Possible. public: false hides Spain again.
     public: "ai"
     lookback_days: 21
     max_items: 60

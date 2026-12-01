@@ -61,6 +61,8 @@ def test_denmark_notice_page_facts():
     assert n["applicant"] == "Energinet" and n["comment_deadline"] == "2026-02-20" and n["date_posted"] == "2026-01-26"
     assert n["kommune"] == "Jammerbugt Kommune"
     assert da_date("3. marts 2026") == "2026-03-03"
+    two = parse_notice(PAGE.replace("Vust, Jammerbugt Kommune", "Lillebælt, Haderslev og Sønderborg Kommuner"))
+    assert two["kommune"] == "Lillebælt, Haderslev og Sønderborg Kommuner"
     assert stage_of("Tilladelse til stenrev") == "permit granted: decision made"
     assert stage_of(n["title"]).startswith("consultation")
     it = DKMSTSource.make_item(DKMSTSource.__new__(DKMSTSource),
@@ -138,7 +140,7 @@ def test_spain_is_listed_only_with_a_checked_ai_answer_and_at_most_possible():
     apply_ai_listing(strong, T)
     assert strong["tier"] == "possible" and strong["profiles"]["hard-structure"]["tier"] == "possible"
     weak = rec({"verified": True, "marine": "yes", "rating": "weak"}); apply_ai_listing(weak, T)
-    assert weak["tier"] == "weak"
+    assert weak["tier"] == "notrel"                     # a lease or concession with no hard structure stays off
 
 
 def test_spain_notices_are_all_sent_to_the_ai_check():
