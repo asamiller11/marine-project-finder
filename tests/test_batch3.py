@@ -20,11 +20,11 @@ TIERS = S["tiers"]
 TODAY = date(2026, 11, 13)
 
 
-# Spain: read and scored, not on the site; the coverage page says why.
-def test_spain_is_read_but_not_public():
-    assert S["sources"]["es_boe"]["enabled"] is True and S["sources"]["es_boe"]["public"] is False
+# Spain: read and scored; listed only through the AI check (owner, 2026-12-01); the coverage page says why.
+def test_spain_is_read_and_listed_only_by_the_ai_check():
+    assert S["sources"]["es_boe"]["enabled"] is True and S["sources"]["es_boe"]["public"] == "ai"
     es = next(c for c in load_coverage()["countries"] if c["code"] == "ES")
-    assert es["status"] == "coming_soon" and "still read every week" in es["note"]
+    assert es["status"] == "partial" and "AI check" in es["note"]
 
 
 def test_non_public_source_never_reaches_the_site():
