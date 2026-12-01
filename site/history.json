@@ -14,720 +14,10 @@
 "2026-11-23",
 "2026-11-25",
 "2026-11-27",
-"2026-11-30"
+"2026-11-30",
+"2026-12-01"
 ],
 "base": {
-"nl_ea:2434": {
-"comment_deadline": "2026-10-20",
-"stage_kind": "closed",
-"tier": "strong",
-"title": "Port aux Basques Navigation Improvement Project"
-},
-"scot_marine:SCOP-0076": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "Environmental Impact Assessment Scoping and HRA Screening Opinion - Moray FLOW-Park - Moray Firth - SCOP-0076"
-},
-"scot_marine:screening request tobermory ferry terminal scr 0134": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "Screening Request – Tobermory Ferry Terminal – SCR-0134"
-},
-"scot_marine:00012497": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "Capital Dredging and Sea Deposit- Port of Greenock"
-},
-"au_epbc:2026-10600": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "High Sea Wind - Offshore wind farm Victorian component"
-},
-"au_epbc:2026-10601": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "High Sea Wind - offshore wind farm Commonwealth component"
-},
-"au_epbc:2026-10573": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "Star of the South Offshore Wind Farm Geophysical and Geotechnical Investigations"
-},
-"au_epbc:2026-10655": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "In-situ cement additive trial"
-},
-"au_epbc:2026-10613": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "strong",
-"title": "Bunbury Offshore Wind Project"
-},
-"iaac:90890": {
-"comment_deadline": "2026-12-13",
-"stage_kind": "open",
-"tier": "possible",
-"title": "Rehabilitation of wharves 3 and 4A at the Port of Trois-Rivières"
-},
-"iaac:90862": {
-"comment_deadline": "2026-11-30",
-"stage_kind": "open",
-"tier": "possible",
-"title": "Fort Alexander First Nation, Sagkeeng, Shoreline Stabilization Phase III, Part B"
-},
-"iaac:90726": {
-"comment_deadline": "2026-12-11",
-"stage_kind": "open",
-"tier": "possible",
-"title": "Port Colborne Bulk Biofuels Storage and Marine Refuelling Facility"
-},
-"ceqanet:2021110263-5": {
-"comment_deadline": "2027-01-04",
-"stage_kind": "open",
-"tier": "possible",
-"title": "Berths 148-151 (Phillips 66) Marine Oil Terminal and Wharf Improvements Project"
-},
-"iaac:90863": {
-"comment_deadline": "2026-11-28",
-"stage_kind": "open",
-"tier": "possible",
-"title": "Cabot Trail - La Bloc Beach Coastal Erosion Protection"
-},
-"scot_marine:bowdun offshore wind farm east of aberdeenshire": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Bowdun Offshore Wind Farm – East of Aberdeenshire"
-},
-"scot_marine:00011025": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "possible",
-"title": "Electricity Works Decision Notice - Muir Mhor Offshore Wind Farm"
-},
-"nl_ea:2379": {
-"comment_deadline": "2026-01-16",
-"stage_kind": "decided",
-"tier": "possible",
-"title": "Point Rousse Port Expansion"
-},
-"iaac:90841": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Department of National Defence Canadian Patrol Submarine Project at CFB Halifax – Phase 2, Construction and Infrastructure"
-},
-"qc_ree:3211-04-070": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Projet de construction et d'exploitation d'un terminal portuaire à Sorel-Tracy"
-},
-"scot_marine:additional information public notice ardersier port expansion phase 2": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Additional Information Public Notice - Ardersier Port Expansion Phase 2"
-},
-"au_epbc:2026-10528": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Dungeness Breakwater and Dredging"
-},
-"au_epbc:2026-10673": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Gold Coast Oceanway Project"
-},
-"scot_marine:00012570": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Pentland Floating Offshore Wind Farm – Dounreay, Caithness – Micro-pile Anchor Trial"
-},
-"iaac:90831": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Breakwater Reconstruction at Port Morien Fisheries and Oceans Canada - Small Craft Harbour, Cape Breton County, Nova Scotia"
-},
-"bc_eao:5885119eaaecd9001b822f80": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Richmond Island Milltown Marina and Boatyard"
-},
-"scot_marine:00011402": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Marine Licence Variation Application– Pontoon Upgrades – Eyemouth Harbour Pontoons, Eyemouth"
-},
-"au_epbc:2026-10692": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Main Beach Parade Pedestrian Access to Foreshore."
-},
-"iaac:90777": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Wharf Reconstruction at the Red Head Small Craft Harbour, Kings County, Prince Edward Island"
-},
-"ceqanet:2020090171-10": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Ocean Beach Climate Change Adaptation Project"
-},
-"bc_eao:5f7229183f4bc0002165e839": {
-"comment_deadline": "2023-03-31",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "GCT Deltaport Expansion - Berth Four"
-},
-"bc_eao:5885117caaecd9001b820cd6": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Vancouver Airport Fuel Delivery"
-},
-"bc_eao:588511e1aaecd9001b8272e7": {
-"comment_deadline": "2025-08-02",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "Woodfibre LNG"
-},
-"iaac:90797": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Suncor Dredging - West Dock Berth"
-},
-"scot_marine:00012531": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Berwick Bank Wind Farm– Piling Trial"
-},
-"ca_coastal:5-21-0866": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "possible",
-"title": "OCTA & SCRRA, San Clemente"
-},
-"ceqanet:2026110748": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "WWTP Reservoir Pond Levee Rehabilitation (DR-4699)"
-},
-"iaac:90783": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Wharf Reconstruction at Carmanville SCH, NL"
-},
-"bc_eao:58851225aaecd9001b82ba28": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "McMillan Island Erosion"
-},
-"iaac:90805": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Reconstruction of Marginal Wharf and Launchway at Blue Beach SCH, NL"
-},
-"bc_eao:5b61e3726952ca0024cf687c": {
-"comment_deadline": "2021-08-22",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "Ridley Island Energy Export Facility (formerly known as Vopak Pacific Canada)"
-},
-"au_epbc:2026-10684": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Tasman Ring Network Marine Route Survey for Submarine Telecommunication Cable"
-},
-"nl_ea:2410": {
-"comment_deadline": "2026-06-26",
-"stage_kind": "decided",
-"tier": "possible",
-"title": "Petty Harbour Breakwater"
-},
-"iaac:90784": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Wharf Reconstruction at Harbour Breton SCH, NL"
-},
-"iaac:90782": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Wharf Reconstruction at Mary's Harbour SCH, NL"
-},
-"iaac:90780": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "possible",
-"title": "Breakwater Rehabilitation at Fortune SCH, NL"
-},
-"bc_eao:5885120eaaecd9001b82a11f": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "South Arm Jetty Tidal Marsh"
-},
-"ca_coastal:6-24-0663": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "St. Malo Association et al. Oceanside"
-},
-"au_epbc:2026-10627": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Aquaculture research in the Blue Economy Zone: stocking salmon and cultivating seaweed"
-},
-"scot_marine:00012432/00011450": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "possible",
-"title": "Rock Armour Installation - Stromeferry"
-},
-"qc_ree:3211-02-235": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "possible",
-"title": "Programme décennal de protection des berges de la rivière aux Outardes et du fleuve Saint-Laurent"
-},
-"fed_register:2026-20789": {
-"comment_deadline": "2026-11-12",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "City and Borough of Juneau's Seawalk Extension Project, Juneau, Alaska"
-},
-"fed_register:2026-21419": {
-"comment_deadline": "2026-11-19",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "U.S. Navy's TRF Wharf Interface Repairs Project at U.S. Naval Submarine Base Kings Bay, Georgia"
-},
-"fed_register:2026-17614": {
-"comment_deadline": "2026-09-28",
-"stage_kind": "closed",
-"tier": "possible",
-"title": "Year 1 of the Bremerton Waterfront Infrastructure Improvements Project in Puget Sound, Washington"
-},
-"iaac:90857": {
-"comment_deadline": "2026-11-27",
-"stage_kind": "open",
-"tier": "weak",
-"title": "Floating Dock Relocation at Belleoram SCH, NL"
-},
-"iaac:90322": {
-"comment_deadline": "2026-12-15",
-"stage_kind": "open",
-"tier": "weak",
-"title": "Reconstruction of Wharf 402 - Mont-Louis Harbour, Gaspésie"
-},
-"ceqanet:2026110429": {
-"comment_deadline": "2026-12-31",
-"stage_kind": "open",
-"tier": "weak",
-"title": "State Route 1 Rock Slope Protection Project"
-},
-"qc_ree:3211-04-054": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Agrandissement des installations portuaires en eau profonde de Salaberry-de-Valleyfield"
-},
-"bc_eao:63654a5d99a2870022a0621b": {
-"comment_deadline": "2023-02-22",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Bamberton Projects"
-},
-"ceqanet:2025040995-3": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Berkeley Water Transportation Pier Ferry"
-},
-"scot_marine:00012528": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Bridge Maintenance - Kingston Bridge, River Clyde, Glasgow"
-},
-"scot_marine:monopile and additional ecc variation application section 36 and marine licence ": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Monopile and Additional ECC Variation Application – Section 36 and Marine Licence – EIAR Non-Technical Summary"
-},
-"ceqanet:2026110728": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Morro Bay Marina Electrical Repairs"
-},
-"qc_ree:3211-04-069": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Projet d'agrandissement, de reconstruction et de dragage des installations portuaires de Matane"
-},
-"iaac:90624": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Rock Bay Harbour Ferry Project - Dredging and Dock Construction"
-},
-"iaac:90781": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Wharf Reconstruction at Hermitage SCH, NL"
-},
-"scot_marine:00011429": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "EGL3 Cable - Sandford Bay, Peterhead to the English Border"
-},
-"scot_marine:00011026": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Muir Mhor Offshore Wind Farm – Offshore Transmission Infrastructure"
-},
-"scot_marine:00011118/00012509": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Subsea Cable Replacement - Loch a Choire, Loch Linnhe"
-},
-"iaac:90856": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Canadian Patrol Submarine Project – Phase 1: Deconstruction of Existing D-Jetty and Associated Infrastructure at CFB Esquimalt"
-},
-"ceqanet:2025080070-2": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Hayward Marsh Restoration Project: Construction Phase 1"
-},
-"iaac:90830": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Heidelberg Materials Barclay Point Barge Offloading Facility"
-},
-"scot_marine:00012440": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Moorings and Pontoon - Kenmore, Loch Torrindon"
-},
-"qc_ree:3211-02-316": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Programme décennal de dragage aux installations portuaires de Port-Cartier"
-},
-"qc_ree:3211-02-344": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Programme décennal de dragage aux installations portuaires de la minière Rio Tinto IOC à Sept-Îles (2027-2036)"
-},
-"qc_ree:3211-02-327": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Programme décennal de dragage des installations portuaires de Rimouski"
-},
-"qc_ree:3211-04-073": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Projet d'agrandissement du port de Bécancour sur le territoire de la ville de Bécancour"
-},
-"qc_ree:3211-04-074": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Projet de construction d’un terminal portuaire de traverse au port de Gros-Cacouna"
-},
-"qc_ree:3211-04-071": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Projet de réaménagement du terminal n°5 au port de Baie-Comeau"
-},
-"qc_ree:3211-04-075": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Prolongement des postes à quai B1-B2 au port de Bécancour"
-},
-"ceqanet:2025061097-2": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Sediment and Geotechnical Sampling – First Amendment to Harbor Development Permit No. 23-040(1)"
-},
-"ceqanet:2018028143-2": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Villa Creek Estuary Restoration Project (Amendment No. 1 to Streambed Alteration Agreement No. EPIMS-SLO-58208-R4)"
-},
-"iaac:90307": {
-"comment_deadline": "2026-11-01",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Raising of the COOP Wharf- L'Étang-du-Nord Harbour – Magdalen Islands"
-},
-"scot_marine:screening opinion berth reconstruction montrose port scr 0103": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Screening Opinion- Berth Reconstruction- Montrose Port- SCR-0103"
-},
-"ceqanet:2026110864": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Memorandum of Understanding for Pier J Turning Basin Dredging and Peninsula Beach Sand Placement"
-},
-"qc_ree:3211-02-323": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Programme décennal de dragage d'entretien au quai de Rivière-du-Loup"
-},
-"bc_eao:588511d0aaecd9001b826192": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "LNG Canada Export Terminal"
-},
-"scot_marine:00012343": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Morven North Offshore Wind Array – 61km off Aberdeenshire Coast"
-},
-"scot_marine:00012345": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Morven South Offshore Wind Array – 86km off Aberdeenshire Coast"
-},
-"iaac:90786": {
-"comment_deadline": null,
-"stage_kind": "assessment",
-"tier": "weak",
-"title": "Wharf Reconstruction at Wigwam Point SCH, NL"
-},
-"nl_ea:2357": {
-"comment_deadline": "2025-07-04",
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Chapel’s Cove Breakwater"
-},
-"ca_coastal:5-26-0129": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Tahiti Marina Apartment and Docks LLC"
-},
-"bc_eao:5c82a7f3f7883500246b2f33": {
-"comment_deadline": "2020-03-16",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Delta Grinding Facility"
-},
-"iaac:90491": {
-"comment_deadline": "2026-11-24",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Hopkins Slipway Extension – Canadian Coast Guard Academy"
-},
-"bc_eao:60edc23bc69c5e0023a12539": {
-"comment_deadline": "2024-12-12",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Ksi Lisims LNG"
-},
-"iaac:90794": {
-"comment_deadline": "2026-11-23",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Lazy Head Marine Terminal Project"
-},
-"bc_eao:588511e3aaecd9001b8274d4": {
-"comment_deadline": "2023-06-09",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Roberts Bank Terminal 2"
-},
-"iaac:90698": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Shoreline Protection - Whitby, Ontario"
-},
-"scot_marine:00012484": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Seagrass Planting - SE of Isle of Berneray, Sound of Harris, Western Isles"
-},
-"scot_marine:00012474": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Fortum Energy Limited UK (per Orcades Marine Management Consultants Ltd)- Decommissioning of Penguin 1- Billia Croo (EMEC), Orkney"
-},
-"scot_marine:00010232/00011498 & 00010230/00011497 & 00010231": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Approval Letter - Green Volt Offshore Windfarm - East of Aberdeenshire Coast"
-},
-"scot_marine:00011654": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Capital Dredging & Sea Disposal - Peterhead Bay Marina and Port Henry"
-},
-"scot_marine:00011153 / 00011950": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Construction of Ferry Terminal and Land Reclamation - Corran Narrows, Loch Linnhe"
-},
-"nl_ea:2429": {
-"comment_deadline": "2026-09-11",
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Crémaillère Harbour Marine Port Development Resubmission"
-},
-"developer:cmal-port-ellen-terminal": {
-"comment_deadline": null,
-"stage_kind": "unknown",
-"tier": "weak",
-"title": "Port Ellen Terminal Development, Islay"
-},
-"nl_ea:2393": {
-"comment_deadline": "2026-04-10",
-"stage_kind": "decided",
-"tier": "weak",
-"title": "St. John’s Dockyard Upgrades"
-},
-"iaac:90822": {
-"comment_deadline": "2026-11-05",
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Stormwater Outfall Rehabilitation and Coastal Protection Project, Pessamit"
-},
-"ca_coastal:3-26-0524": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "West Cliff Armoring, Adaptation, and Access, Santa Cruz"
-},
-"scot_marine:00011784": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Rock Armour Reventment Works- Old Rosskeen Bridge, West of Invergordon"
-},
-"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-angoon": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Alaska Department of Transportation and Public Facilities' Angoon Ferry Terminal Modification Project in Angoon, Alaska"
-},
-"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-prince": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Alaska Department of Transportation and Public Facilities' Prince William Sound Ferry Terminal Improvement Projects in Cordova, Chenega, and Tatitlek, Alaska"
-},
-"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-cold": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Alaska Department of Transportation and Public Facilities’ Cold Bay Ferry Terminal Reconstruction Project in Cold Bay, Alaska"
-},
-"fed_register:2026-20222": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Marine Structure Maintenance and Pile Replacement Program in Puget Sound, Washington"
-},
-"noaa_ita:incidental-take-authorization-port-alaskas-construction-activities-port-alaska-modernization": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Modification of Port of Alaska's Modernization Program Phase 2B: Cargo Terminal Replacement Project in Anchorage, Alaska"
-},
-"fed_register:2026-18024": {
-"comment_deadline": "2026-09-18",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "Oregon Department of Transportation's Yaquina Bay Dolphin Replacement Project in Newport, Oregon"
-},
-"fed_register:2026-18458": {
-"comment_deadline": "2026-10-13",
-"stage_kind": "closed",
-"tier": "weak",
-"title": "PetroMarine Services Juneau Rock Dump Terminal Reconstruction Project, Juneau, Alaska"
-},
-"noaa_ita:incidental-take-authorization-alaska-department-transportation-pile-driving-and-removal": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Reissuance of Alaska Department of Transportation and Public Facilities Pile Driving and Removal to Improve the Auke Bay East Ferry Terminal in Juneau, Alaska"
-},
-"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-tongass": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Reissuance of Alaska Department of Transportation and Public Facilities' Ferry Berth Construction Tongass Narrows Project"
-},
-"noaa_ita:incidental-take-authorization-tradepoint-til-terminal-llcs-sparrows-point-container-terminal": {
-"comment_deadline": null,
-"stage_kind": "decided",
-"tier": "weak",
-"title": "Tradepoint TiL Terminal, LLC's Sparrows Point Container Terminal Project in Baltimore County, MD"
-}
-},
-"base_date": "2026-11-27",
-"current": {
 "au_epbc:2026-10755": {
 "comment_deadline": "2026-12-13",
 "stage_kind": "open",
@@ -1563,6 +853,1719 @@
 "title": "Vancouver Airport Fuel Delivery"
 }
 },
+"base_date": "2026-11-30",
+"current": {
+"au_epbc:2025-10409": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Blue Mackerel Offshore Wind Project"
+},
+"au_epbc:2025-10401": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Gippsland 1 Offshore Wind Farm"
+},
+"au_epbc:2026-10601": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "High Sea Wind - offshore wind farm Commonwealth component"
+},
+"nl_ea:2434": {
+"comment_deadline": "2026-10-20",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "Port aux Basques Navigation Improvement Project"
+},
+"au_epbc:2026-10600": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "High Sea Wind - Offshore wind farm Victorian component"
+},
+"scot_marine:SCOP-0076": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Environmental Impact Assessment Scoping and HRA Screening Opinion - Moray FLOW-Park - Moray Firth - SCOP-0076"
+},
+"au_epbc:2026-10598": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Shute Harbour Boating Facility"
+},
+"scot_marine:00012497": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Capital Dredging and Sea Deposit- Port of Greenock"
+},
+"nysdec_enb:2-6102-00528/00021": {
+"comment_deadline": "2026-11-19",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "Brooklyn - Pier 12 - Brooklyn Cruise Terminal"
+},
+"nysdec_enb:1-4726-00453/00013": {
+"comment_deadline": "2026-11-13",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "Town of Huntington - North Shore Land Alliance"
+},
+"dk_mst:2025-109065": {
+"comment_deadline": "2026-06-18",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "2025 - 109065 - Høring - Ansøgning om tilladelse til genopretning af 4 stenrev i Lillebælt, Haderslev, Aabenraa og Sønderborg Kommuner"
+},
+"dk_mst:2025-83975": {
+"comment_deadline": "2026-01-30",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "2025 - 83975 - Høring - Ansøgning om tilladelse til reetablering af stenrev ved Helgenæs, Syddjurs Kommune"
+},
+"scot_marine:outer berth construction capital dredging and sea deposit port of leith": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Outer Berth Construction, Capital Dredging and Sea Deposit - Port Of Leith"
+},
+"ceqanet:2025080070-2": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Hayward Marsh Restoration Project: Construction Phase 1"
+},
+"ceqanet:2020090171-10": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Ocean Beach Climate Change Adaptation Project"
+},
+"au_epbc:2026-10505": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Sandy Bay Ferry Terminal"
+},
+"gb_pins:EN0110036": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "strong",
+"title": "Gwynt Glas Offshore Wind Farm"
+},
+"au_epbc:2026-10655": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "In-situ cement additive trial"
+},
+"scot_marine:bowdun offshore wind farm east of aberdeenshire": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Bowdun Offshore Wind Farm – East of Aberdeenshire"
+},
+"scot_marine:dounreay trì floating wind demonstration project pac report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Dounreay Trì Floating Wind Demonstration Project - PAC Report"
+},
+"iaac:90841": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Department of National Defence Canadian Patrol Submarine Project at CFB Halifax – Phase 2, Construction and Infrastructure"
+},
+"dk_mst:2025-112406": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "2025-112406 - Høring: Ansøgning om udplantningen af ålegræs i forbindelse med Danmark planter ålegræs"
+},
+"au_epbc:2026-10500": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Bribie Island Bridge Upgrade Project"
+},
+"gb_pins:EN0210010": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "strong",
+"title": "Eastern Green Link 5"
+},
+"bc_eao:5f7229183f4bc0002165e839": {
+"comment_deadline": "2023-03-31",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "GCT Deltaport Expansion - Berth Four"
+},
+"iaac:90307": {
+"comment_deadline": "2026-11-01",
+"stage_kind": "closed",
+"tier": "strong",
+"title": "Raising of the COOP Wharf- L'Étang-du-Nord Harbour – Magdalen Islands"
+},
+"iaac:90805": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Reconstruction of Marginal Wharf and Launchway at Blue Beach SCH, NL"
+},
+"au_epbc:2026-10457": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "strong",
+"title": "Toukley Desalination Water Treatment Plant (The Project)"
+},
+"iaac:90890": {
+"comment_deadline": "2026-12-13",
+"stage_kind": "open",
+"tier": "possible",
+"title": "Rehabilitation of wharves 3 and 4A at the Port of Trois-Rivières"
+},
+"ceqanet:2026110429": {
+"comment_deadline": "2026-12-31",
+"stage_kind": "open",
+"tier": "possible",
+"title": "State Route 1 Rock Slope Protection Project"
+},
+"la_coastal:P20260728": {
+"comment_deadline": "2026-12-02",
+"stage_kind": "open",
+"tier": "possible",
+"title": "11406 LA-14 Pier and Bulkhead Additions"
+},
+"au_epbc:2026-10755": {
+"comment_deadline": "2026-12-13",
+"stage_kind": "open",
+"tier": "possible",
+"title": "Bernacchi-1 Submarine Cable Installation"
+},
+"ceqanet:2021110263-5": {
+"comment_deadline": "2027-01-04",
+"stage_kind": "open",
+"tier": "possible",
+"title": "Berths 148-151 (Phillips 66) Marine Oil Terminal and Wharf Improvements Project"
+},
+"scot_marine:additional information public notice ardersier port expansion phase 2": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Additional Information Public Notice - Ardersier Port Expansion Phase 2"
+},
+"iaac:90831": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Breakwater Reconstruction at Port Morien Fisheries and Oceans Canada - Small Craft Harbour, Cape Breton County, Nova Scotia"
+},
+"scot_marine:00011025": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Electricity Works Decision Notice - Muir Mhor Offshore Wind Farm"
+},
+"au_epbc:2026-10673": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Gold Coast Oceanway Project"
+},
+"au_epbc:2026-10453": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Maroochy River - Dredging and Beach Nourishment"
+},
+"scot_marine:monopile and additional ecc variation application section 36 and marine licence ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Monopile and Additional ECC Variation Application – Section 36 and Marine Licence – EIAR Non-Technical Summary"
+},
+"gb_pins:EN010136": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Morgan Offshore Wind Project: Generation Assets"
+},
+"scot_marine:00011026": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Muir Mhor Offshore Wind Farm – Offshore Transmission Infrastructure"
+},
+"ca_coastal:5-21-0866": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "OCTA & SCRRA, San Clemente"
+},
+"scot_marine:00012570": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pentland Floating Offshore Wind Farm – Dounreay, Caithness – Micro-pile Anchor Trial"
+},
+"nl_ea:2379": {
+"comment_deadline": "2026-01-16",
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Point Rousse Port Expansion"
+},
+"scot_marine:pre application consultation construction of export cable firth of forth": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation – Construction of export cable – Firth of Forth"
+},
+"scot_marine:screening request tobermory ferry terminal scr 0134": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Screening Request – Tobermory Ferry Terminal – SCR-0134"
+},
+"ca_coastal:6-24-0663": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "St. Malo Association et al. Oceanside"
+},
+"scot_marine:00011429": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "EGL3 Cable - Sandford Bay, Peterhead to the English Border"
+},
+"fi_syke:laineen-merituulivoimahanke-perameri": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Laineen merituulivoimahanke, Perämeri"
+},
+"gb_pins:EN010121": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Morecambe Offshore Windfarm Generation Assets"
+},
+"scot_marine:pre application consultation algal farm south pabay isle of skye": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation - Algal Farm - South Pabay, Isle of Skye"
+},
+"au_epbc:2026-10480": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Bonaparte Carbon Capture and Storage Project"
+},
+"au_epbc:2026-10528": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Dungeness Breakwater and Dredging"
+},
+"scot_marine:aberdeen harbour expansion pre application consultation report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Aberdeen Harbour Expansion - Pre-application consultation report"
+},
+"scot_marine:07017/07018 – PAC Report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Deep Water Port - Glumaig Bay, Stornoway - 07017/07018"
+},
+"gb_pins:EN010144": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "Dogger Bank D Wind Farm"
+},
+"gb_pins:EN0210009": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "Tarchon Interconnector Project"
+},
+"dk_mst:2025-109046": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 109046 - Tilladelse til genopretning af stenrev, samt etablering af formidlingsrev, syd for Skovshoved Havn, Gentofte Kommune"
+},
+"dk_mst:2025-109051": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 109051 - Tilladelse til genopretning af stenrev nord for Skovshoved Havn, Gentofte Kommune"
+},
+"dk_mst:2025-36316": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 36316 - Tilladelse til genetablering af stenrev på Dronningedyssen, Isse-fjorden."
+},
+"dk_mst:2025-40940": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 40940 - Tilladelse til etablering af stenrev ud for Sjællands nordkyst"
+},
+"dk_mst:2025-48370": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 48370 - Tilladelse til etablering af stenrev ved Hou Røn og Søby Rev i Odder Kommune"
+},
+"dk_mst:2025-49790": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 49790 Tilladelse til reetablering af stenrev ved Helnæshoved og Lyø, Lillebælt"
+},
+"iaac:90777": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wharf Reconstruction at the Red Head Small Craft Harbour, Kings County, Prince Edward Island"
+},
+"fed_register:2026-20789": {
+"comment_deadline": "2026-11-12",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "City and Borough of Juneau's Seawalk Extension Project, Juneau, Alaska"
+},
+"nysdec_enb:2-6202-01696/00014": {
+"comment_deadline": "2026-11-19",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "Manhattan - 79th St Marina"
+},
+"fi_syke:merituulivoimahanke-ebba-pyhajoki-raahe": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Merituulivoimahanke Ebba, Pyhäjoki, Raahe"
+},
+"scot_marine:notice of pre application consultation caledonia offshore wind farm": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Notice of Pre-Application Consultation - Caledonia Offshore Wind Farm"
+},
+"bc_eao:5885119eaaecd9001b822f80": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Richmond Island Milltown Marina and Boatyard"
+},
+"iaac:90624": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Rock Bay Harbour Ferry Project - Dredging and Dock Construction"
+},
+"scot_marine:00011402": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Marine Licence Variation Application– Pontoon Upgrades – Eyemouth Harbour Pontoons, Eyemouth"
+},
+"fi_syke:merituulivoimahanke-edith-narpio-ja-merikaapelit-narpio-korsnas-ja-kaskinen": {
+"comment_deadline": "2026-10-12",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "Merituulivoimahanke Edith, Närpiö ja merikaapelit, Närpiö, Korsnäs ja Kaskinen"
+},
+"scot_marine:pre application consultation algal farm gairloch highlands": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation - Algal Farm - Gairloch, Highlands"
+},
+"scot_marine:pre application consultation notification bridge and rock revetment reconfigurat": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation Notification - Bridge and Rock Revetment Reconfiguration - Broughty Ferry"
+},
+"au_epbc:2026-10596": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Ironbark Creek Underbridge Replacement"
+},
+"au_epbc:2026-10692": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Main Beach Parade Pedestrian Access to Foreshore."
+},
+"fed_register:2026-17614": {
+"comment_deadline": "2026-09-28",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "Year 1 of the Bremerton Waterfront Infrastructure Improvements Project in Puget Sound, Washington"
+},
+"gb_pins:EN020033": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "LionLink Interconnector"
+},
+"gb_pins:EN0110006": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "Mersey Tidal Power Project"
+},
+"au_epbc:2025-10397": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Northern Water Desalination Plant and Water Transfer System Infrastructure Project"
+},
+"bc_eao:5885120eaaecd9001b82a11f": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "South Arm Jetty Tidal Marsh"
+},
+"fi_syke:korsnasin-merituulivoimapuisto-ja-merikaapelireitit-korsnas": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Korsnäsin merituulivoimapuisto ja merikaapelireitit, Korsnäs"
+},
+"scot_marine:pre application consultation caol transfer outfall pipe replacement loch linnhe ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation - Caol Transfer Outfall Pipe Replacement - Loch Linnhe, Fort William"
+},
+"dk_mst:2026-44150": {
+"comment_deadline": "2026-08-10",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2026 - 44150 - Høring - ansøgning om tillladelse til ændringer i Hornbæk Havn, bestående af blandt andet gravning, etablering af nye stensætninger og broer, Havnevej 34, Hornbæk, Helsingør Kommune"
+},
+"scot_marine:00012484": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Seagrass Planting - SE of Isle of Berneray, Sound of Harris, Western Isles"
+},
+"bc_eao:58851225aaecd9001b82ba28": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "McMillan Island Erosion"
+},
+"scot_marine:00009078": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pontoons - Eyemouth Harbour, Borders"
+},
+"fi_syke:tyrskyn-merituulivoimapuisto-ja-energiansiirto-merialueella-selkameri": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Tyrskyn merituulivoimapuisto ja energiansiirto merialueella, Selkämeri"
+},
+"gb_pins:EN020022": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "AQUIND Interconnector"
+},
+"fi_syke:vedenalainen-estlink-3-sahkokaapeli-suomenlahdella-viro": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Vedenalainen Estlink 3 - sähkökaapeli Suomenlahdella, Viro"
+},
+"dk_mst:2026-35858": {
+"comment_deadline": "2026-07-01",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2026-35858 - Høring: Ansøgning om tilladelse til at sandcappe og udplante ålegræs - Egensedybet i Odense Fjord"
+},
+"nl_ea:2410": {
+"comment_deadline": "2026-06-26",
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Petty Harbour Breakwater"
+},
+"iaac:90797": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Suncor Dredging - West Dock Berth"
+},
+"iaac:90783": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wharf Reconstruction at Carmanville SCH, NL"
+},
+"au_epbc:2026-10449": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Bowen Wharf Geophysical Surveys"
+},
+"iaac:90863": {
+"comment_deadline": "2026-11-28",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "Cabot Trail - La Bloc Beach Coastal Erosion Protection"
+},
+"nl_ea:2357": {
+"comment_deadline": "2025-07-04",
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Chapel’s Cove Breakwater"
+},
+"iaac:90491": {
+"comment_deadline": "2026-11-24",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "Hopkins Slipway Extension – Canadian Coast Guard Academy"
+},
+"gb_pins:EN0210005": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "Morven Hawthorn Pit Grid Connection Project"
+},
+"scot_marine:pre application consultation salamander offshore wind farm november 2023": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation - Salamander Offshore Wind Farm - November 2023"
+},
+"scot_marine:pre application consultation notice pac stromar offshore wind farm": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation Notice (PAC) - Stromar Offshore Wind Farm"
+},
+"ceqanet:2018028143-2": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Villa Creek Estuary Restoration Project (Amendment No. 1 to Streambed Alteration Agreement No. EPIMS-SLO-58208-R4)"
+},
+"dk_mst:2025-4520": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "2025 - 4520 - 2. offentlighedsfase vedr. generationsforurening ved Himmark Strand"
+},
+"dk_mst:2026-39849": {
+"comment_deadline": "2026-09-04",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2026-39849 - Høring - Ansøgning om tilladelse til at etablere badebro ved Glyngøre, ud for matrikel 23 fv, Glynge By, Glyngøre, Skive Kommune"
+},
+"au_epbc:2026-10569": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Browse Carbon Capture and Storage Project"
+},
+"fed_register:2026-21419": {
+"comment_deadline": "2026-11-19",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "U.S. Navy's TRF Wharf Interface Repairs Project at U.S. Naval Submarine Base Kings Bay, Georgia"
+},
+"dk_mst:2025-4772": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "2025 - 4772 - Supplerende høring om Helhedsplan Tangkrogen, Aarhus Kommune"
+},
+"bc_eao:63654a5d99a2870022a0621b": {
+"comment_deadline": "2023-02-22",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "Bamberton Projects"
+},
+"ceqanet:2025040995-3": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Berkeley Water Transportation Pier Ferry"
+},
+"iaac:90782": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wharf Reconstruction at Mary's Harbour SCH, NL"
+},
+"gr_diavgeia:ΡΧΧΨ46ΜΓΤΤ-89Α": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΜΕΛΕΤΗ ΠΕΡΙΒΑΛΛΟΝΤΙΚΩΝ ΕΠΙΠΤΩΣΕΩΝ (ΜΠΕ): ΥΦΙΣΤΑΜΕΝΑ ΛΙΜΕΝΙΚΑ ΕΡΓΑ ΣΤΗΝ ΠΑΡΑΛΙΑ «ΚΛΙΜΑΤΣΙΑΣ» ΚΟΙΝΟΤΗΤΑΣ ΣΠΑΡΤΙΩΝ, Δ.Ε. ΛΕΙΒΑΘΟΥΣ ΔΗΜΟΥ ΑΡΓΟΣΤΟΛΙΟΥ, AΠΟΤΕΛΟΥΜΕΝΑ ΑΠΟ: Α) ΜΕΜΟΝΩΜΕΝΗ ΠΡΟΒΛΗΤΑ ΜΕ ΕΡΓΑ ΒΑΡΥ"
+},
+"gr_diavgeia:6ΧΖΞ46ΜΓΤΤ-ΑΦΨ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Μελέτη Περιβαλλοντικών Επιπτώσεων (ΜΠΕ): Υφιστάμενα λιμενικά έργα στην παραλία «Κλιματσιάς"
+},
+"gb_pins:EN0210008": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "possible",
+"title": "East Irish Sea Transmission Project"
+},
+"scot_marine:marine licence pre application consultation salamander offshore wind farm": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Marine Licence Pre-Application Consultation - Salamander Offshore Wind Farm"
+},
+"scot_marine:pre application consultation cable works scotland to england green link 2 sandfo": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation - Cable Works - Scotland to England Green Link 2, Sandford Bay, Peterhead to Fraisthorpe Sands, England"
+},
+"scot_marine:00011358, 00011359 & s.36 Consent": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Pre-Application Consultation – Buchan Offshore Wind Farm – Moray Firth"
+},
+"dk_mst:2026-11942": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "2026 - 11942 - Høring - ansøgning om tilladelse til etablering af badebro nord for Oddevejen 6 Middelfart"
+},
+"scot_marine:00012432/00011450": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Rock Armour Installation - Stromeferry"
+},
+"iaac:90784": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wharf Reconstruction at Harbour Breton SCH, NL"
+},
+"dk_mst:2025-111355": {
+"comment_deadline": "2026-05-22",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2025 - 111355 - Høring - Ansøgning om klimasikring mm i Bogense Havn, Nordfyns Kommune"
+},
+"dk_mst:2026-19299": {
+"comment_deadline": "2026-11-12",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2026 - 19299 - Høring - Ansøgning om havbad ud for Stigsborg Brygge, Ålborg Kommune"
+},
+"dk_mst:2026-28938": {
+"comment_deadline": "2026-07-09",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2026 - 28938 - Høring - Ansøgning om tilladelse til etableringen af to fortøjningspæle - Olfert Fischers Vej 14, Svendborg Kommune"
+},
+"dk_mst:2026-68806": {
+"comment_deadline": "2026-09-09",
+"stage_kind": "closed",
+"tier": "possible",
+"title": "2026 - 68806 - Høring - Ansøgning om etablering af sauna på vandet i Vindeby Lystbådehavn Svendborg kommune"
+},
+"iaac:90780": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Breakwater Rehabilitation at Fortune SCH, NL"
+},
+"scot_marine:kincardine offshore windfarm pre application consultation report": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Kincardine Offshore Windfarm - Pre-application Consultation Report"
+},
+"no_nve:14068": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Marin Energi Testsenter AS - Melding for Flex2power - Eigersund kommune - Rogaland"
+},
+"scot_marine:00012343": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Morven North Offshore Wind Array – 61km off Aberdeenshire Coast"
+},
+"scot_marine:00012345": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Morven South Offshore Wind Array – 86km off Aberdeenshire Coast"
+},
+"no_nve:19377": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Sørlige Nordsjø II havvindanlegg med nettilknytning"
+},
+"no_nve:26079": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Utsira Nord - Prosjektområde 2 - Utsira og Karmøy kommuner, Rogaland"
+},
+"no_nve:26078": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Utsira Nord - Prosjektområde 3 - Utsira og Karmøy kommuner, Rogaland"
+},
+"no_nve:20399": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wind Catching Systems AS - Wind Catching Demo"
+},
+"gr_diavgeia:93ΑΔ469ΗΞ3-ΚΘΙ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Αντικείμενο της σύμβασης είναι η ανάδειξη αναδόχου ο οποίος θα αναλάβει την προμήθεια, εγκατάσταση και τη θέση σε λειτουργία δύο ίδιων μπαταριών – συσσωρευτών ενέργειας και του εξοπλισμού που απαιτείτ"
+},
+"gr_diavgeia:9ΨΔΡΟΕΒΓ-9ΩΡ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΔΗΜΟΣΙΕΥΣΗ ΠΕΡΙΛΗΨΗΣ ΑΝΟΙΧΤΟΥ ΗΛΕΚΤΡΟΝΙΚΟΥ ΔΙΑΓΩΝΙΣΜΟΥ ΕΡΓΟΥ ΜΕ ΤΙΤΛΟ ΕΠΙΣΚΕΥΗ ΠΑΡΑΛΙΑΚΟΥ ΚΡΗΠΙΔΟΤΟΙΧΟΥ & ΑΝΩΔΟΜΩΝ ΔΥΤΙΚΟΥ ΤΜΗΜΑΤΟΣ ΚΕΝΤΡΙΚΟΥ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΑΔΑΜΑΝΤΑ"
+},
+"gr_diavgeia:9Φ9ΖΟΞΤ2-0ΛΨ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΕΓΚΡΙΣΗ ΕΠΙΚΑΙΡΟΠΟΙΗΜΕΝΟΥ Π/Υ ΤΟΥ ΕΡΓΟΥ: ΄΄ ΠΡΟΣΘΗΚΗ ΠΡΟΒΛΗΤΩΝ ΕΝΤΟΣ ΛΙΜΕΝΑ ΚΑΡΛΟΒΑΣΟΥ΄΄"
+},
+"gr_diavgeia:9ΣΥΣΟΡ0Ψ-ΧΛΔ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΕΚΠΟΝΗΣΗ ΜΕΛΕΤΩΝ ΑΠΟΚΑΤΑΣΤΑΣΗΣ ΖΗΜΙΩΝ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΚΑΙ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΑΓΙΑΣ ΑΝΝΑΣ - Δ.Κ. ΑΓ. ΑΡΣΕΝΙΟΥ - ΔΗΜΟΥ ΝΑΞΟΥ & ΜΙΚΡΩΝ ΚΥΚΛΑΔΩΝ"
+},
+"gr_diavgeia:ΡΗΖΕΟΡ5Π-ΓΞΚ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΕΠΕΚΤΑΣΗ ΠΡΟΒΛΗΤΑ ΛΙΜΕΝΑ ΣΙΚΙΝΟΥ"
+},
+"gr_diavgeia:ΨΨΘ06-Μ25": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Εκτέλεση Εργασιών Αποκατάστασης Ανοδομής Προβλήτα Π1 Κορμού Ναυστάθμου Σαλαμίνας"
+},
+"gr_diavgeia:6Σ6Α4653ΠΩ-ΛΛ7": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Επέκταση προβλήτας και κρηπιδωμάτων Λιμένα Στυλίδας"
+},
+"gr_diavgeia:ΨΔ4ΔΟΡ1Φ-ΟΗΤ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΚΑΤΕΔΑΦΙΣΗ ΑΥΘΑΙΡΕΤΩΝ ΕΞΕΔΡΩΝ / ΠΡΟΒΛΗΤΩΝ ΣΤΗΝ ΚΕΡΚΥΡΑ"
+},
+"gr_diavgeia:98ΦΦ469ΗΞΥ-5Α5": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Προμήθεια και Εγκατάσταση Πλωτών Κυματοθραυστών και Προβλητών στον Λιμένα Λαυρίου"
+},
+"gr_diavgeia:9ΥΧ8465Θ49-Η5Ψ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Προμήθεια υλικών για εργασίες συντήρησης του κυματοθραύστη και της δεύτερης (μεσαίας) προβλήτας του τουριστικού λιμένα Όρμου Πανάγιας"
+},
+"gr_diavgeia:ΨΝΨΛ465Θ49-8ΜΧ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Προμήθεια υλικών συντήρησης των πλωτών προβλητών Τουριστικού Λιμένα Όρμου Παναγίας"
+},
+"gr_diavgeia:Ρ0ΞΒ465Θ49-ΛΣΩ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Συντήρηση του κυματοθραύστη και της δεύτερης (μεσαίας) προβλήτας του Τουριστικού Λιμένα Όρμου Παναγίας"
+},
+"gr_diavgeia:Ρ4ΙΨΩΚΤ-ΖΗΦ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Τεχνική ανάλυση για την βελτίωση-αποκατάσταση του καταστρώματος της προβλήτας της Ν. Καλλικράτειας"
+},
+"gr_diavgeia:ΨΕΝΩ469ΗΞΝ-Ζ3Α": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Τοπογραφική – Βυθομετρική Αποτύπωση Αποσπασμένου Κυματοθραύστη Βόρειου Λιμένα Πατρών & Δυτικού Προβλήτα Ρίου"
+},
+"dk_mst:2025-10144": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 10144 - Lovliggørende tilladelse til udskiftningen af et broanlæg, samt etableringen af en bølgebryder i Gershøj Havn, Lejre Kommune"
+},
+"dk_mst:2025-4641": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "2025 - 4641 - Tilladelse til badebro ved Næssund gl. mole i Næssund Havn, Morsø Kommune"
+},
+"gr_diavgeia:ΡΕΘΧΟΞ5Φ-9Υ5": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "3η Τροποποίηση της αρ. 5/2025 Απόφασης με θέμα την Έγκριση σύναψης Προγραμματικής Σύμβασης του Δημοτικού Λιμενικού Ταμείου Ιεράπετρας με τον Δήμο Ιεράπετρας για τη σύναψη και παρακολούθηση της πράξης:"
+},
+"gb_pins:EN010115": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Five Estuaries Offshore Wind Farm"
+},
+"gb_pins:TR030007": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Immingham Eastern Ro-Ro Terminal"
+},
+"gb_pins:TR030008": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Immingham Green Energy Terminal"
+},
+"gb_pins:EN010137": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Mona Offshore Wind Farm"
+},
+"qc_ree:3211-04-069": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Projet d'agrandissement, de reconstruction et de dragage des installations portuaires de Matane"
+},
+"scot_marine:00011784": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Rock Armour Reventment Works- Old Rosskeen Bridge, West of Invergordon"
+},
+"nl_ea:2393": {
+"comment_deadline": "2026-04-10",
+"stage_kind": "decided",
+"tier": "possible",
+"title": "St. John’s Dockyard Upgrades"
+},
+"scot_marine:00011118/00012509": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "possible",
+"title": "Subsea Cable Replacement - Loch a Choire, Loch Linnhe"
+},
+"iaac:90781": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wharf Reconstruction at Hermitage SCH, NL"
+},
+"iaac:90786": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Wharf Reconstruction at Wigwam Point SCH, NL"
+},
+"gr_diavgeia:6ΧΗΖΟΞ5Φ-ΞΣ3": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Έγκριση σύναψης Προγραμματικής σύμβασης μεταξύ της Περιφέρειας Κρήτης, του Δήμου Ιεράπετρας και του Δημοτικού Λιμενικού Ταμείου Ιεράπετρας για την υλοποίηση του έργου «Απάμμωση για την αποκατάσταση λιμενοβραχίονα αλιευτικού καταφυγίου Μακρύ Γιαλού"
+},
+"gr_diavgeia:97ΘΙΟΡΗ0-Ν78": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΑΠΕΥΘΕΙΑΣ ΑΝΑΘΕΣΗ ΕΡΓΑΣΙΩΝ ΓΙΑ ΤΗΝ ΣΥΝΤΗΡΗΣΗ ΚΑΙ ΕΠΙΣΚΕΥΗ ΜΟΝΙΜΩΝ ΕΓΚΑΤΑΣΤΑΣΕΩΝ ΣΤΟ ΛΙΜΑΝΙ ΚΑΙ ΣΤΟΝ ΛΙΜΕΝΟΒΡΑΧΙΟΝΑ ΑΡΓΟΣΤΟΛΙΟΥ."
+},
+"gr_diavgeia:97ΗΠ465ΧΘΞ-Φ4Μ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Αποκατάσταση ζημιών στον κυματοθραύστη λιμένα Ν. Θηρασιάς"
+},
+"gr_diavgeia:ΨΡΔ94653ΠΩ-88Ο": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Αποκατάσταση λιμενοβραχίονα αλιευτικού καταφυγίου Μακρύ Γιαλού από φυσικές καταστροφές"
+},
+"gr_diavgeia:9ΤΥ1ΟΡ5Π-ΗΛΝ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΕΠΕΚΤΑΣΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΣΤΟ ΛΙΜΕΝΑ ΑΝΑΦΗΣ"
+},
+"gr_diavgeia:9ΑΒ9ΟΕ1Α-3ΒΜ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Λήψη απόφασης για έγκριση της Τεχνικής Έκθεσης για την αποκατάσταση της λιθορριπής του κυματοθραύστη της επισκευαστικής ζώνης της Μαρίνας Κω και λήψη απόφασης για την έναρξη της διαγωνιστικής διαδικασ"
+},
+"gr_diavgeia:633ΩΟΕΒΕ-ΝΓΗ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΜΕΛΕΤΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΕΝ. ΛΙΜ. ΧΑΝΙΩΝ"
+},
+"gr_diavgeia:Ψ3Σ3ΟΡ5Π-ΒΚΟ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "ΟΡΙΣΜΟΣ ΑΠΟΦΑΙΝΟΜΕΝΩΝ ΟΡΓΑΝΩΝ ΓΙΑ ΤΟ ΕΡΓΟ ΜΕ ΤΙΤΛΟ: «ΕΠΕΚΤΑΣΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΛΙΜΕΝΑ ΑΝΑΦΗΣ"
+},
+"gr_diavgeia:63Π8ΩΨΞ-ΗΘΗ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Προμήθεια υλικών και συντήρηση του κυματοθραύστη του τουριστικού καταφυγίου Αμφιλοχίας"
+},
+"gr_diavgeia:ΨΟΒΝΩΗ5-4Φ5": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "possible",
+"title": "Τροποποίηση (1η) ορισμού επιβλεπόντων της μελέτης με τίτλο: “ΜΕΛΕΤΗ ΚΥΜΑΤΟΘΡΑΥΣΤΗ ΕΝΕΤΙΚΟΥ ΛΙΜΕΝΑ ΧΑΝΙΩΝ"
+},
+"iaac:90322": {
+"comment_deadline": "2026-12-15",
+"stage_kind": "open",
+"tier": "weak",
+"title": "Reconstruction of Wharf 402 - Mont-Louis Harbour, Gaspésie"
+},
+"no_nve:8707": {
+"comment_deadline": "2026-12-06",
+"stage_kind": "open",
+"tier": "weak",
+"title": "66 (132) kV sjøkabel Eiksund-Rjånes"
+},
+"la_coastal:P20260912": {
+"comment_deadline": "2026-12-14",
+"stage_kind": "open",
+"tier": "weak",
+"title": "Lower Lafitte Playground Pier Repairs"
+},
+"la_coastal:P20260888": {
+"comment_deadline": "2026-12-14",
+"stage_kind": "open",
+"tier": "weak",
+"title": "Bayou St. Vincent Dredging"
+},
+"la_coastal:P20260973": {
+"comment_deadline": "2026-12-12",
+"stage_kind": "open",
+"tier": "weak",
+"title": "Warren Paving Larose Yard Maintenance Dredging"
+},
+"gr_diavgeia:9Κ0ΦΟΡΓΜ-ΜΝ3": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "103-2026 3507 12-11-2026 ΑΠ_ΑΝΑΘ_ΥΠΗΡ ΑΞΙΟΛΟΓΗΣΗΣ ΠΡΟΙΟΝΤΩΝ ΒΥΘΟΚΟΡΗΣΗΣ ΛΙΜ ΜΑΣΤΙΧΑΡΙΟΥ-ΚΑΡΔΑΜΑΙΝΑΣ - ΕΛΚΕΘΕ ΑΚΡ.ΑΝΤ"
+},
+"dk_mst:2025-120026": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 120026 - Tilladelse til udplantningen af dværg ålegræs i vadehavet på 5 lokaliteter, Esbjerg Kommune og Tønder Kommune."
+},
+"au_epbc:2026-10532": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Aurora Green Offshore Wind Project Geophysical and Geotechnical Investigations"
+},
+"au_epbc:2026-10556": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Bowen Marine Infrastructure Replacement Project (BMIRP)"
+},
+"scot_marine:00012528": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Bridge Maintenance - Kingston Bridge, River Clyde, Glasgow"
+},
+"au_epbc:2026-10613": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Bunbury Offshore Wind Project"
+},
+"iaac:90856": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Canadian Patrol Submarine Project – Phase 1: Deconstruction of Existing D-Jetty and Associated Infrastructure at CFB Esquimalt"
+},
+"au_epbc:2026-10511": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Captive breeding and translocation of red handfish."
+},
+"qc_ree:3211-02-235": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Programme décennal de protection des berges de la rivière aux Outardes et du fleuve Saint-Laurent"
+},
+"au_epbc:2026-10565": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Project Werribee Geophysical Survey"
+},
+"au_epbc:2025-10386": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Project Wyasa Geophysical Survey"
+},
+"bc_eao:5b61e3726952ca0024cf687c": {
+"comment_deadline": "2021-08-22",
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Ridley Island Energy Export Facility (formerly known as Vopak Pacific Canada)"
+},
+"au_epbc:2026-10573": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Star of the South Offshore Wind Farm Geophysical and Geotechnical Investigations"
+},
+"au_epbc:2026-10684": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Tasman Ring Network Marine Route Survey for Submarine Telecommunication Cable"
+},
+"ca_coastal:3-26-0524": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "West Cliff Armoring, Adaptation, and Access, Santa Cruz"
+},
+"bc_eao:588511e1aaecd9001b8272e7": {
+"comment_deadline": "2025-08-02",
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Woodfibre LNG"
+},
+"gr_diavgeia:9ΛΩΦ7Λ7-ΒΤΧ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΒΥΘΟΚΟΡΗΣΗ ΚΑΙ ΕΠΙΣΚΕΥΗ ΚΡΗΠΙΔΩΜΑΤΩΝ ΛΙΜΕΝΑ ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ"
+},
+"gr_diavgeia:Ρ0ΚΕ7Λ7-ΞΒ9": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΒΥΘΟΚΟΡΗΣΗ ΚΑΙ ΕΠΙΣΚΕΥΗ ΚΡΗΠΙΔΩΜΑΤΩΝ ΛΙΜΕΝΑ ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ ΠΟΡΤΟ ΡΑΦΤΗ"
+},
+"dk_mst:2025-12346": {
+"comment_deadline": "2026-10-30",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025 - 12346 - Høring - Ansøgning om genplacering (bypass) af havbundsmaterialer fra Østerby Havns sejlrende, Læsø Kommune"
+},
+"dk_mst:2025-60902": {
+"comment_deadline": "2026-05-07",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025 - 60902 - Høring - Ansøgning om stenmole ved Strandbyen Havn, Ærø Kommune"
+},
+"dk_mst:2025-84641": {
+"comment_deadline": "2026-10-12",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025 - 84641 - Høring - Ansøgning - badebro Næsby Strand, Slagelse Kommune"
+},
+"dk_mst:2025-105722": {
+"comment_deadline": "2026-08-12",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025-105722 Høring - Ansøgning om genplacering af havbundssediment fra sandpude nord for Thyborøn havn, Lemvig Kommune"
+},
+"dk_mst:2025-10994": {
+"comment_deadline": "2025-10-16",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025-10994 - Høring - Ansøgning om bypass af sejlrendesediment Haverslev Havn, Jammerbugt Kommune"
+},
+"dk_mst:2025-36981": {
+"comment_deadline": "2025-06-09",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025-36981 - Høring: Ansøgning om badeplatform ud for Snekkersten Havn - mat. nr. 54 Snekkersten By, Egebæksvang"
+},
+"dk_mst:2026-29218": {
+"comment_deadline": "2026-08-10",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026 - 29218 - Høring - Ansøgning om tilladelse til etablering af flydebro mellem 2 eksisterende flydebroer til kajakker. Odense kajakklub. Østre Kanalvej 14, 5000 Odense C, Odense Kommune"
+},
+"dk_mst:2026-47237": {
+"comment_deadline": "2026-10-21",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026 - 47237 - Høring - Ansøgning om tilladelse til etablering af badeplatform ud for Strandbjerggårdsvej ved Vollerup, Kalundborg Kommune"
+},
+"dk_mst:2026-32959": {
+"comment_deadline": "2026-11-02",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026-32959 - Høring - Ansøgning om højvandsbeskyttelse på Korsør Bygrunde 320a, 321b, Korsør, Slagelse Kommune"
+},
+"dk_mst:2026-48205": {
+"comment_deadline": "2026-08-10",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2026-48205 Høring: Ansøgning om tilladelse til etablering af skulpturen \"Den store havfrue\" på Østmolen i Lemvig"
+},
+"scot_marine:pre application consultation west of orkney windfarm": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Pre-application Consultation - West of Orkney Windfarm"
+},
+"iaac:90822": {
+"comment_deadline": "2026-11-05",
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Stormwater Outfall Rehabilitation and Coastal Protection Project, Pessamit"
+},
+"dk_mst:2025-4745": {
+"comment_deadline": "2026-07-22",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "2025-4745 – Indkaldelse af idéer og forslag til miljøkonsekvensrapport vedr. udvidelse af Odense Havn og ny sejlrende, Kerteminde Kommune"
+},
+"au_epbc:2026-10434": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Decommissioning Campaign #1 - Stage 2 Transportation and Offloading Operations"
+},
+"iaac:90830": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Heidelberg Materials Barclay Point Barge Offloading Facility"
+},
+"gb_pins:EN010116": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "North Lincolnshire Green Energy Park"
+},
+"fed_register:2026-18458": {
+"comment_deadline": "2026-10-13",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "PetroMarine Services Juneau Rock Dump Terminal Reconstruction Project, Juneau, Alaska"
+},
+"qc_ree:3211-02-344": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Programme décennal de dragage aux installations portuaires de la minière Rio Tinto IOC à Sept-Îles (2027-2036)"
+},
+"qc_ree:3211-02-327": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Programme décennal de dragage des installations portuaires de Rimouski"
+},
+"qc_ree:3211-04-073": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Projet d'agrandissement du port de Bécancour sur le territoire de la ville de Bécancour"
+},
+"qc_ree:3211-04-074": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Projet de construction d’un terminal portuaire de traverse au port de Gros-Cacouna"
+},
+"qc_ree:3211-04-071": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Projet de réaménagement du terminal n°5 au port de Baie-Comeau"
+},
+"qc_ree:3211-04-075": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Prolongement des postes à quai B1-B2 au port de Bécancour"
+},
+"gb_pins:EN020026": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Sea Link"
+},
+"ceqanet:2025061097-2": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Sediment and Geotechnical Sampling – First Amendment to Harbor Development Permit No. 23-040(1)"
+},
+"fed_register:2026-20222": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Marine Structure Maintenance and Pile Replacement Program in Puget Sound, Washington"
+},
+"fed_register:2026-18024": {
+"comment_deadline": "2026-09-18",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Oregon Department of Transportation's Yaquina Bay Dolphin Replacement Project in Newport, Oregon"
+},
+"scot_marine:pre application consultation cable installation thorntonloch beach east lothian": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Pre-Application Consultation - Cable Installation - Thorntonloch beach, East Lothian"
+},
+"scot_marine:pre application consultation submarine electricity cable ard beag skye to loch g": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Pre-Application Consultation - Submarine Electricity Cable - Ard Beag, Skye to Loch Gheocrab, Harris"
+},
+"scot_marine:pre application consultation advert installation of submarine cable kilbrannan s": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Pre-Application Consultation Advert- Installation of Submarine Cable - Kilbrannan Sound"
+},
+"scot_marine:screening opinion berth reconstruction montrose port scr 0103": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Screening Opinion- Berth Reconstruction- Montrose Port- SCR-0103"
+},
+"ca_coastal:5-26-0129": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Tahiti Marina Apartment and Docks LLC"
+},
+"la_coastal:P20260808": {
+"comment_deadline": "2026-11-28",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Laketown Shoreline Protection"
+},
+"ceqanet:2026110864": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Memorandum of Understanding for Pier J Turning Basin Dredging and Peninsula Beach Sand Placement"
+},
+"gb_pins:EN0210003": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Eastern Green Link 3 and Eastern Green Link 4"
+},
+"iaac:90857": {
+"comment_deadline": "2026-11-27",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Floating Dock Relocation at Belleoram SCH, NL"
+},
+"gb_pins:EN010119": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "North Falls Offshore Wind Farm"
+},
+"gr_diavgeia:Ψ5ΕΝ46Μ7ΝΣ-1ΛΣ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "ΔΕΑ-526145_Παροχή υπηρεσιών ενάλιας επίβλεψης για εργασίες θαλασσίων ερευνών για την ηλεκτρική διασύνδεση Κως – Κόρινθος"
+},
+"gr_diavgeia:6ΔΛΤ4653Π8-Ζ7Ο": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Ηλεκτρική Διασύνδεση Δωδεκανήσων με το Ηπειρωτικό Σύστημα"
+},
+"gr_diavgeia:93ΡΞ4653Π8-ΒΔΚ": {
+"comment_deadline": null,
+"stage_kind": "assessment",
+"tier": "weak",
+"title": "Μελέτη, Προμήθεια και Εγκατάσταση Υπογείων και Υποβρυχίων Καλωδίων XLPE 150kV για την καλωδιακή Γ.Μ 150kV Ηγουμενίτσας - Κέρκυρας I στο πλαίσιο ενίσχυσης της τροφοδότησης της Κέρκυρας"
+},
+"dk_mst:2025-102477": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 102477 - Tilladelse til sandcapping samt udplantning af ålegræs ved Egensedybet i Odense Fjord, Nordfyns Kommune."
+},
+"dk_mst:2025-20104": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 20104 - Tilladelse til udplantning af ålegræs i Vejle Fjord"
+},
+"dk_mst:2025-54709": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 54709 - Tilladelse til såning af ålegræs på 3 lokaliteter i Skælskør Fjord, Slagelse Kommune"
+},
+"dk_mst:2026-21597": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21597 - Tilladelse til udplantningen af ålegræs i forbindelse med Danmark planter ålegræs ved Sejerby"
+},
+"dk_mst:2026-21618": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21618 - Tilladelse til udplantningen af ålegræs ved Vellerup, Frederikssund Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21638": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21638 - Tilladelse til udplantningen af ålegræs ved Mikkelborg, Fredensborg Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21763": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21763 - Tilladelse til udplantning af ålegræs ved Helnæs by, Assens Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21787": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21787 - Tilladelse til udplantningen af ålegræs ved Nellemose, Assens Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21806": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21806 - Tilladelse til udplantningen af ålegræs ved Fuglsø, Syddjurs Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21826": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21826 - Tilladelse til udplantningen af ålegræs ved Endelave By, Horsens Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21846": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21846 - Tilladelse til udplantningen af ålegræs ved Strammelse, Svendborg Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21905": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21905 - Tilladelse til udplantningen af ålegræs ved Virksund, Skive Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21927": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21927 - Tilladelse til udplantningen af ålegræs ved Gedesby, Guldborgsund kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21952": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21952 - Tilladelse til udplantningen af ålegræs ved Tunø By, Odder Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-21980": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 21980 - Tilladelse til udplantningen af ålegræs ved Enø By, Næstved Kommune i forbindelse med Danmark planter ålegræs"
+},
+"dk_mst:2026-24609": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2026 - 24609 - Tilladelse til udplantningen af ålegræs ved Udbyhøj, Randers Kommune og Fjellerup, Norddjurs Kommune"
+},
+"scot_marine:00012474": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Fortum Energy Limited UK (per Orcades Marine Management Consultants Ltd)- Decommissioning of Penguin 1- Billia Croo (EMEC), Orkney"
+},
+"dk_mst:2025-4537": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 4537 - Tilladelse til etablering af supplerende udløbsledning."
+},
+"bc_eao:5c82a7f3f7883500246b2f33": {
+"comment_deadline": "2020-03-16",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Delta Grinding Facility"
+},
+"la_coastal:P20260901": {
+"comment_deadline": "2026-11-23",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Dulac Fishing Pier"
+},
+"iaac:90794": {
+"comment_deadline": "2026-11-23",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Lazy Head Marine Terminal Project"
+},
+"bc_eao:588511e3aaecd9001b8274d4": {
+"comment_deadline": "2023-06-09",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Roberts Bank Terminal 2"
+},
+"dk_mst:2025-84643": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 84643 - Tilladelse til opfyld af areal, spunsvæg, flydebroer samt nyttiggørelse af oprensningssediment i Korsør Lystbådehavn ud for matr.nr. 327, Korsør Bygrunde, Slagelse Kommune"
+},
+"dk_mst:2025-98186": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 98186 - Tilladelse til opfyld, spuns, kaj samt 2 flydebroer i Hellerup Havn, Gentofte Kommune"
+},
+"gb_pins:EN020032": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Morgan and Morecambe Offshore Wind Farms Transmission Assets"
+},
+"no_nve:25887": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "132 kV sjøkabel Otteråi-Reksteren (Austevoll-Tysnes)"
+},
+"dk_mst:2025-4564": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 4564 - Tilladelse til uddybning og udvidelse af dele af sejlrenden ved Thyborøn, Lemvig Kommune."
+},
+"dk_mst:2025-73095": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "2025 - 73095 - Lovliggørende tilladelse til uddybning af Borgmesterhavnen og sejlrende, Ringkøbing Skjern Kommune"
+},
+"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-angoon": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Alaska Department of Transportation and Public Facilities' Angoon Ferry Terminal Modification Project in Angoon, Alaska"
+},
+"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-prince": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Alaska Department of Transportation and Public Facilities' Prince William Sound Ferry Terminal Improvement Projects in Cordova, Chenega, and Tatitlek, Alaska"
+},
+"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-cold": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Alaska Department of Transportation and Public Facilities’ Cold Bay Ferry Terminal Reconstruction Project in Cold Bay, Alaska"
+},
+"scot_marine:00010232/00011498 & 00010230/00011497 & 00010231": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Approval Letter - Green Volt Offshore Windfarm - East of Aberdeenshire Coast"
+},
+"scot_marine:00011654": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Capital Dredging & Sea Disposal - Peterhead Bay Marina and Port Henry"
+},
+"scot_marine:00011153 / 00011950": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Construction of Ferry Terminal and Land Reclamation - Corran Narrows, Loch Linnhe"
+},
+"nl_ea:2429": {
+"comment_deadline": "2026-09-11",
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Crémaillère Harbour Marine Port Development Resubmission"
+},
+"gb_pins:EN010125": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Dogger Bank South Offshore Wind Farms"
+},
+"no_nve:20400": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Elektriske anlegg i Håvik transformatorstasjon og tilhørende 66 kV luftledninger, jordkabler og sjøkabel"
+},
+"no_nve:25750": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Konsesjonssøknad Sibelco avd. Stjernøy 22 kV sjøkabel"
+},
+"bc_eao:60edc23bc69c5e0023a12539": {
+"comment_deadline": "2024-12-12",
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Ksi Lisims LNG"
+},
+"bc_eao:588511d0aaecd9001b826192": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "LNG Canada Export Terminal"
+},
+"noaa_ita:incidental-take-authorization-port-alaskas-construction-activities-port-alaska-modernization": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Modification of Port of Alaska's Modernization Program Phase 2B: Cargo Terminal Replacement Project in Anchorage, Alaska"
+},
+"no_nve:26015": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Nye 132 kV sjøkabler over Risøysundet"
+},
+"no_nve:224": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Offshore demonstrasjonsanlegg for flytende energiproduksjon utenfor Karmøy"
+},
+"developer:cmal-port-ellen-terminal": {
+"comment_deadline": null,
+"stage_kind": "unknown",
+"tier": "weak",
+"title": "Port Ellen Terminal Development, Islay"
+},
+"qc_ree:3211-02-316": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Programme décennal de dragage aux installations portuaires de Port-Cartier"
+},
+"qc_ree:3211-02-323": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Programme décennal de dragage d'entretien au quai de Rivière-du-Loup"
+},
+"gb_pins:EN010117": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Rampion 2 Offshore Wind Farm"
+},
+"noaa_ita:incidental-take-authorization-alaska-department-transportation-pile-driving-and-removal": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Reissuance of Alaska Department of Transportation and Public Facilities Pile Driving and Removal to Improve the Auke Bay East Ferry Terminal in Juneau, Alaska"
+},
+"noaa_ita:incidental-take-authorization-alaska-department-transportation-and-public-facilities-tongass": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Reissuance of Alaska Department of Transportation and Public Facilities' Ferry Berth Construction Tongass Narrows Project"
+},
+"la_coastal:P20260644": {
+"comment_deadline": "2026-11-23",
+"stage_kind": "closed",
+"tier": "weak",
+"title": "Site 6 West Slip Dredging and Maintenance Dredging"
+},
+"noaa_ita:incidental-take-authorization-tradepoint-til-terminal-llcs-sparrows-point-container-terminal": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Tradepoint TiL Terminal, LLC's Sparrows Point Container Terminal Project in Baltimore County, MD"
+},
+"bc_eao:5885117caaecd9001b820cd6": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Vancouver Airport Fuel Delivery"
+},
+"no_nve:23648": {
+"comment_deadline": null,
+"stage_kind": "decided",
+"tier": "weak",
+"title": "Zefyros (Hywind demonstrasjonsanlegg)"
+}
+},
 "events": {
 "iaac:90862": [
 {
@@ -1774,6 +2777,11 @@
 "date": "2026-11-19",
 "type": "tier",
 "text": "Tier changed from possible to weak"
+},
+{
+"date": "2026-12-01",
+"type": "tier",
+"text": "Tier changed from weak to possible"
 }
 ],
 "iaac:90786": [
@@ -1946,6 +2954,11 @@
 "date": "2026-11-19",
 "type": "tier",
 "text": "Tier changed from possible to weak"
+},
+{
+"date": "2026-12-01",
+"type": "tier",
+"text": "Tier changed from weak to possible"
 }
 ],
 "scot_marine:00011784": [
@@ -2613,6 +3626,11 @@
 "date": "2026-11-30",
 "type": "tier",
 "text": "Tier changed from strong to possible"
+},
+{
+"date": "2026-12-01",
+"type": "tier",
+"text": "Tier changed from possible to strong"
 }
 ],
 "au_epbc:2026-10601": [
@@ -2698,6 +3716,11 @@
 "date": "2026-11-30",
 "type": "new",
 "text": "First listed"
+},
+{
+"date": "2026-12-01",
+"type": "tier",
+"text": "Tier changed from strong to possible"
 }
 ],
 "au_epbc:2025-10401": [
@@ -2934,6 +3957,1042 @@
 "la_coastal:P20260644": [
 {
 "date": "2026-11-30",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-109065": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-83975": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:outer berth construction capital dredging and sea deposit port of leith": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0110036": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:dounreay trì floating wind demonstration project pac report": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-112406": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0210010": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010136": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation construction of export cable firth of forth": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"fi_syke:laineen-merituulivoimahanke-perameri": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010121": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation algal farm south pabay isle of skye": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:aberdeen harbour expansion pre application consultation report": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:07017/07018 – PAC Report": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010144": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0210009": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-109046": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-109051": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-36316": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-40940": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-48370": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-49790": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"fi_syke:merituulivoimahanke-ebba-pyhajoki-raahe": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:notice of pre application consultation caledonia offshore wind farm": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"fi_syke:merituulivoimahanke-edith-narpio-ja-merikaapelit-narpio-korsnas-ja-kaskinen": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation algal farm gairloch highlands": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation notification bridge and rock revetment reconfigurat": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN020033": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0110006": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"fi_syke:korsnasin-merituulivoimapuisto-ja-merikaapelireitit-korsnas": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation caol transfer outfall pipe replacement loch linnhe ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-44150": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:00009078": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"fi_syke:tyrskyn-merituulivoimapuisto-ja-energiansiirto-merialueella-selkameri": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN020022": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"fi_syke:vedenalainen-estlink-3-sahkokaapeli-suomenlahdella-viro": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-35858": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0210005": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation salamander offshore wind farm november 2023": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation notice pac stromar offshore wind farm": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-4520": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-39849": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-4772": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΡΧΧΨ46ΜΓΤΤ-89Α": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:6ΧΖΞ46ΜΓΤΤ-ΑΦΨ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0210008": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:marine licence pre application consultation salamander offshore wind farm": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation cable works scotland to england green link 2 sandfo": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:00011358, 00011359 & s.36 Consent": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-11942": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-111355": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-19299": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-28938": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-68806": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:kincardine offshore windfarm pre application consultation report": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:14068": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:19377": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:26079": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:26078": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:20399": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:93ΑΔ469ΗΞ3-ΚΘΙ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9ΨΔΡΟΕΒΓ-9ΩΡ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9Φ9ΖΟΞΤ2-0ΛΨ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9ΣΥΣΟΡ0Ψ-ΧΛΔ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΡΗΖΕΟΡ5Π-ΓΞΚ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΨΨΘ06-Μ25": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:6Σ6Α4653ΠΩ-ΛΛ7": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΨΔ4ΔΟΡ1Φ-ΟΗΤ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:98ΦΦ469ΗΞΥ-5Α5": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9ΥΧ8465Θ49-Η5Ψ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΨΝΨΛ465Θ49-8ΜΧ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:Ρ0ΞΒ465Θ49-ΛΣΩ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:Ρ4ΙΨΩΚΤ-ΖΗΦ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΨΕΝΩ469ΗΞΝ-Ζ3Α": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-10144": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-4641": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΡΕΘΧΟΞ5Φ-9Υ5": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010115": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:TR030007": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:TR030008": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010137": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:6ΧΗΖΟΞ5Φ-ΞΣ3": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:97ΘΙΟΡΗ0-Ν78": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:97ΗΠ465ΧΘΞ-Φ4Μ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΨΡΔ94653ΠΩ-88Ο": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9ΤΥ1ΟΡ5Π-ΗΛΝ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9ΑΒ9ΟΕ1Α-3ΒΜ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:633ΩΟΕΒΕ-ΝΓΗ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:Ψ3Σ3ΟΡ5Π-ΒΚΟ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:63Π8ΩΨΞ-ΗΘΗ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:ΨΟΒΝΩΗ5-4Φ5": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:8707": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9Κ0ΦΟΡΓΜ-ΜΝ3": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-120026": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:9ΛΩΦ7Λ7-ΒΤΧ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:Ρ0ΚΕ7Λ7-ΞΒ9": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-12346": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-60902": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-84641": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-105722": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-10994": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-36981": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-29218": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-47237": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-32959": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-48205": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation west of orkney windfarm": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-4745": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010116": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN020026": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation cable installation thorntonloch beach east lothian": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation submarine electricity cable ard beag skye to loch g": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"scot_marine:pre application consultation advert installation of submarine cable kilbrannan s": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN0210003": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010119": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:Ψ5ΕΝ46Μ7ΝΣ-1ΛΣ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:6ΔΛΤ4653Π8-Ζ7Ο": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gr_diavgeia:93ΡΞ4653Π8-ΒΔΚ": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-102477": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-20104": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-54709": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21597": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21618": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21638": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21763": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21787": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21806": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21826": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21846": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21905": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21927": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21952": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-21980": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2026-24609": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-4537": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-84643": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-98186": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN020032": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:25887": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-4564": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"dk_mst:2025-73095": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010125": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:20400": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:25750": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:26015": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:224": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"gb_pins:EN010117": [
+{
+"date": "2026-12-01",
+"type": "new",
+"text": "First listed"
+}
+],
+"no_nve:23648": [
+{
+"date": "2026-12-01",
 "type": "new",
 "text": "First listed"
 }
