@@ -181,6 +181,11 @@ def check_permissions_and_site(settings: dict, site_dir: Path) -> list[tuple[boo
     out = []
     for name, conf in (settings.get("sources") or {}).items():
         perm = (conf or {}).get("permission") if isinstance(conf, dict) else None
+        # A source whose owner refused permission must stay off (IAAC refused commercial use, owner 2026-12-01).
+        if perm and str(perm.get("basis", "")).lower() == "refused":
+            on = bool((conf or {}).get("enabled"))
+            out.append((not on, f"{name}: permission REFUSED; source is {'ON (switch it off)' if on else 'off'}."))
+            continue
         if not (conf or {}).get("enabled") or not perm:
             continue
         filed = all(perm.get(k) for k in ("basis", "from", "date", "quote"))

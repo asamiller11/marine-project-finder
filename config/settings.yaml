@@ -47,12 +47,14 @@ labels_file: labels/labels.csv
 # No source uses an exception today.
 sources:
   iaac:
-    enabled: true
-    # The canada.ca terms need prior written permission for commercial reproduction. Requested 2026-11-17
-    # (information@iaac-aeic.gc.ca, private/permission_requests_2026-11.md, request 1). The owner reports a written yes
-    # (2026-11-23); date and exact words go in below once the reply is filed.
-    permission: {basis: a, from: "Impact Assessment Agency of Canada (information@iaac-aeic.gc.ca)", date: "", quote: "",
-                 reported_by_owner: "2026-11-23"}
+    # OFF (owner, 2026-12-01): the Agency REFUSED commercial use. Its reply (Canadian Impact Assessment Registry,
+    # Communications Division), filed by the owner 2026-12-01: "the Impact Assessment Agency of Canada is unable to
+    # provide permission to use Registry information for commercial purposes." Do not switch back on without a new
+    # written yes. The Agency's open-data copy (geo.ca map service) is robots-disallowed for all bots: not a way round.
+    enabled: false
+    permission: {basis: refused, from: "Impact Assessment Agency of Canada (Canadian Impact Assessment Registry)",
+                 date: "", quote: "the Impact Assessment Agency of Canada is unable to provide permission to use Registry information for commercial purposes.",
+                 reported_by_owner: "2026-12-01"}
     # Besides the open comment list, also read the newest N project pages from the
     # registry sitemap, so we see recent projects whose comment period has closed.
     recent_projects: 150

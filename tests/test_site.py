@@ -306,3 +306,23 @@ def test_every_card_has_an_agency_attribution_line():
     assert "Source: Impact Assessment Agency of Canada" in html
     assert "Source: Agencia Estatal Boletín Oficial del Estado (www.boe.es)." in html
     assert "Hearing by Kystdirektoratet." in html
+
+
+def test_reviewed_record_from_a_switched_off_source_is_not_carried_forward():
+    """IAAC refused permission (owner, 2026-12-01): a reviewed-yes IAAC project must not stay on from the last publish."""
+    conn = _db_with([(Item(source="nl_ea", item_id="1", url="u1", title="Wharf"), {"score": 40})])
+    prev = {k: {"id": k, "source": k.split(":")[0], "title": "Old", "tier": "possible", "score": 40}
+            for k in ("iaac:9", "nl_ea:2")}
+    yes = {k: {"publish": "yes"} for k in prev}
+    on = dict(SETTINGS, sources={"nl_ea": {"enabled": True}, "iaac": {"enabled": False}})
+    records, _ = site.build_public_records(conn, yes, on, TODAY, previous=prev)
+    keys = {r["id"] for r in records}
+    assert "iaac:9" not in keys and "nl_ea:2" in keys
+
+
+def test_refused_source_is_listed_by_name_only_when_permission_was_not_refused():
+    """IAAC refused permission (owner, 2026-12-01): it is not named or linked as a source on the About page."""
+    settings = {"sources": {"iaac": {"enabled": False, "permission": {"basis": "refused"}},
+                            "nl_ea": {"enabled": True}}}
+    assert site.refused_sources(settings) == {"iaac"}
+    assert site.refused_sources({"sources": {"nl_ea": {"enabled": True, "permission": {"basis": "a"}}}}) == set()

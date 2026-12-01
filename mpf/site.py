@@ -202,6 +202,12 @@ def quotes_allowed(key: str | None) -> bool:
     return bool(c.get("quotes_allowed", c.get("quotes", True)))
 
 
+def refused_sources(settings: dict) -> set:
+    """Sources whose permission was refused (permission.basis: refused): never shown, named or linked."""
+    return {n for n, c in (settings.get("sources") or {}).items()
+            if isinstance(c, dict) and str((c.get("permission") or {}).get("basis", "")).lower() == "refused"}
+
+
 def enabled_sources(settings: dict) -> set | None:
     """Sources switched on in settings.yaml, or None when the settings list no sources (tests)."""
     srcs = settings.get("sources")
@@ -520,11 +526,12 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
     tiers_conf = settings.get("tiers", {})
     # Saved AI answers (sorting v3 Steps 2 and 3): read from data/ai_cache.json, never fetched at build time.
     # settings["_no_ai"] builds the rules-only view (used to choose what to send).
-    from mpf import ai as _ai, ai_sort, ai_summary
+    from mpf import ai as _ai, ai_sort, ai_summary, ai_title
     sort_answers = {} if settings.get("_no_ai") else settings.get("_ai_sort", None)
     if sort_answers is None:
         sort_answers = _ai.load_answers(settings, ai_sort.TASK) if settings.get("data_dir") else {}
     tr_answers = {} if settings.get("_no_ai") else _ai.load_answers(settings, "translate") if settings.get("data_dir") else {}
+    title_answers = {} if settings.get("_no_ai") or not settings.get("data_dir") else _ai.load_answers(settings, ai_title.TASK)
     summary_answers = {} if settings.get("_no_ai") else settings.get("_ai_summary", None)
     if summary_answers is None:
         summary_answers = _ai.load_answers(settings, ai_summary.TASK) if settings.get("data_dir") else {}
@@ -545,6 +552,7 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             ai_sort.apply_saved(rec, r, sort_answers, tiers_conf)
             ai_sort.apply_owner_rating(rec, scoring.get("owner_ratings") or {}, tiers_conf)
             ai_summary.apply_saved(rec, r, summary_answers)
+            ai_title.apply_saved(rec, r, title_answers)      # English title for notices in other languages
             if r["source"] in ai_sort.ai_listed_sources(settings):
                 ai_sort.apply_ai_listing(rec, tiers_conf)
             tr_hit = tr_answers.get(r["key"]) or {}
@@ -598,8 +606,12 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
         # If you reviewed only the duplicate, the merged entry still counts as reviewed.
         if decision(review_rows.get(loser)) == "yes":
             records[winner]["reviewed"] = True
-    # Items you reviewed that dropped out of this run's data keep their last published record.
+    # Items you reviewed that dropped out of this run's data keep their last published record, unless their source
+    # is switched off or kept off the site (IAAC refused permission, owner 2026-12-01: nothing from it may stay).
     for key, rec in (previous or {}).items():
+        src = rec.get("source") or key.split(":", 1)[0]
+        if (enabled is not None and src not in enabled) or src in hidden:
+            continue
         if key not in records and key not in losers and decision(review_rows.get(key)) == "yes" \
                 and rec.get("tier") in PUBLISHED_TIERS:   # older or unpublished records are not reused
             rec = dict(rec)
@@ -936,6 +948,7 @@ details.more>summary{display:flex;align-items:center;gap:8px;min-height:44px;col
 .crumbs span:last-child{display:none}
 .page-band h1{color:#fff;margin:0 0 12px;font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:600;max-width:30ch}
 .page-band .place{margin:0;color:var(--on-blue-2);font-size:1.08rem}
+.page-band .orig-title{margin:-4px 0 10px;color:var(--on-blue-2);font-size:.9rem}
 .page-band .status{margin-top:18px}
 .page-band .t-strong{background:#FCEBE6;color:#A9412B}
 .page-band .t-possible{background:#E8F4F8;color:#0B3C5D}
@@ -2085,12 +2098,21 @@ def _fold(title: str, body: str) -> str:
     return f'<details class="more"><summary>{escape(title)}</summary><div>{body}</div></details>' if body.strip() else ""
 
 
+def _original_title_html(rec: dict) -> str:
+    """Under a translated title: the notice's own title, so readers can match it to the official notice."""
+    if not rec.get("title_original"):
+        return ""
+    lang = rec.get("title_lang") or ""
+    return (f'<p class="orig-title">Title translated automatically from {escape(LANG_NAMES.get(lang, lang))}. '
+            f'Original title: <span lang="{escape(lang)}">{escape(rec["title_original"])}</span></p>\n')
+
+
 def _card(rec: dict, country_name: str, less_tested: list, country_order: int = 0, site: dict | None = None,
           prefix: str = "") -> str:
     """Compact list card: name, place, fit and the comment deadline when one is open. The whole card opens the
     project page, which holds everything else (why it scored, who to contact, how to get in, sources)."""
     types = rec["types"] or []
-    search = " ".join([rec["title"], rec["proponent"], rec["province"], country_name, rec["water_body"],
+    search = " ".join([rec["title"], rec.get("title_original") or "", rec["proponent"], rec["province"], country_name, rec["water_body"],
                        rec["summary"], " ".join(types)] +
                       [e["name"] for es in (rec.get("stakeholders") or {}).values() for e in es]).lower()
     deadline, _ = _deadline_text(rec)
@@ -2190,7 +2212,8 @@ def _evidence(rec: dict, quotes_html: str) -> str:
             f'<ul class="quotes">{quotes_html}</ul></details>')
 
 
-LANG_NAMES = {"fr": "French", "da": "Danish", "es": "Spanish", "no": "Norwegian", "nl": "Dutch", "en": "English"}
+LANG_NAMES = {"fr": "French", "da": "Danish", "es": "Spanish", "no": "Norwegian", "nl": "Dutch", "en": "English",
+              "fi": "Finnish", "el": "Greek"}
 
 
 def _summary_html(rec: dict) -> str:
@@ -2860,7 +2883,7 @@ def render_project_page(rec: dict, site: dict, updated: date, country_name: str,
 <a href="../projects.html?country={escape(rec.get('country') or '')}#results">{escape(country_name)}</a><span aria-hidden="true">/</span>
 <span>{escape(rec['title'])}</span></nav>
 <h1>{_plain(escape(rec['title']))}</h1>
-<p class="place">{escape(_place(rec, country_name))}{(" &middot; " + escape(_role(rec, "owner")[0]["name"])) if _role(rec, "owner") else ""}</p>
+{_original_title_html(rec)}<p class="place">{escape(_place(rec, country_name))}{(" &middot; " + escape(_role(rec, "owner")[0]["name"])) if _role(rec, "owner") else ""}</p>
 <p class="status"><span class="badge tier-badge t-{rec['tier']}">{escape(rec['tier_label'])}</span>{_deadline_span(rec)}</p>
 </div></section>
 <div class="band-tint project-body"><div class="wrap">
@@ -3250,6 +3273,10 @@ def write_site(out_dir: Path, records: list[dict], settings: dict, updated: date
     site_conf, tiers = settings.get("site", {}), settings.get("tiers", {})
     site_conf = dict(site_conf, next_update=next_update_time(next_from or updated, settings).isoformat(timespec="minutes"))
     out_dir.mkdir(parents=True, exist_ok=True)
+    # A source whose owner refused permission is not named or linked anywhere (IAAC, owner 2026-12-01).
+    refused = refused_sources(settings)
+    if refused:
+        coverage = dict(coverage, sources={k: v for k, v in (coverage.get("sources") or {}).items() if k not in refused})
     # Snapshot history: compare with the previous update, then add the timeline to each record.
     h = hist.record_snapshot(hist.load(out_dir / "history.json"), records, updated.isoformat())
     hist.annotate(records, h)

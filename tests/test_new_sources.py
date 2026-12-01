@@ -29,11 +29,24 @@ def test_ns_ea_project_page_dates_and_facts():
 
 def test_permission_sources_are_registered_with_a_permission_record():
     settings = load_settings()
-    for name in ("ns_ea", "ceqanet", "qc_ree", "bc_eao", "iaac"):
+    for name in ("ns_ea", "ceqanet", "qc_ree", "bc_eao"):
         assert name in SOURCES and name in LIVE_SOURCES and name in CHECK_URLS
         assert settings["sources"][name]["enabled"] is True
         perm = settings["sources"][name]["permission"]
         assert perm["basis"] == "a" and perm["from"]
+
+
+def test_iaac_is_off_because_the_agency_refused_commercial_use(tmp_path):
+    """IAAC replied it cannot give permission for commercial use (owner, 2026-12-01): off, and health fails if on."""
+    from mpf.health import check_permissions_and_site
+    settings = load_settings()
+    conf = settings["sources"]["iaac"]
+    assert conf["enabled"] is False and conf["permission"]["basis"] == "refused"
+    assert "unable to provide permission" in conf["permission"]["quote"]
+    res = dict((m.split(":")[0], ok) for ok, m in check_permissions_and_site(settings, tmp_path) if ":" in m)
+    assert res["iaac"] is True
+    on = {"sources": {"iaac": dict(conf, enabled=True)}}
+    assert not dict((m.split(":")[0], ok) for ok, m in check_permissions_and_site(on, tmp_path) if ":" in m)["iaac"]
 
 
 def test_ceqanet_search_rows_and_water_titles():
@@ -110,7 +123,7 @@ def test_health_accepts_owner_reported_permission_with_a_reminder(tmp_path):
     assert res["reported"][0] and "reminder" in res["reported"][1]
     assert not res["missing"][0]
     settings = load_settings()
-    for name in ("iaac", "bc_eao", "ns_ea", "ceqanet", "qc_ree"):
+    for name in ("bc_eao", "ns_ea", "ceqanet", "qc_ree"):
         assert settings["sources"][name]["permission"]["reported_by_owner"] == "2026-11-23"
 
 

@@ -485,7 +485,7 @@ def _ai_extra(args, settings, conf, ledger):
 
 def cmd_ai(args, settings):
     """python -m mpf ai status | run | find. Never fails the weekly update."""
-    from mpf import ai, ai_search, ai_sort, ai_summary
+    from mpf import ai, ai_search, ai_sort, ai_summary, ai_title
     if args.action == "status":
         print("\n".join(ai.status(settings)))
         return 0
@@ -513,7 +513,7 @@ def cmd_ai(args, settings):
     share = f"{info['sent']} of {info['listed']} listed projects ({100 * info['sent'] // max(1, info['listed'])}%)"
     print(f"AI sorting check: {share} qualify.")
     cache = ai.Cache(ai.data_dir_of(settings))
-    for job in (sort_job, ai_summary.build_job(records, rows, settings)):
+    for job in (sort_job, ai_summary.build_job(records, rows, settings), ai_title.build_job(records, rows, settings)):
         out = ai.run_job(job, settings, ledger=ledger, cache=cache)
         print(f"  {job.task}: {out['cached']} already saved, {out['asked']} sent, {out['answered']} answers kept, "
               f"{out['rejected']} not used, {out['pending']} waiting in a batch, {out['skipped_cap']} skipped "
