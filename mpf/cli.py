@@ -457,7 +457,7 @@ def _ai_extra(args, settings, conf, ledger):
     else:
         conn = _open(settings)
         conn.row_factory = __import__("sqlite3").Row
-        job = ai_extras.translate_job(ai_extras.french_rows(conn), settings)
+        job = ai_extras.translate_job(ai_extras.french_rows(conn, settings), settings)
     n, usd = ai_extras.estimate(job, settings)
     print(f"{args.action}: {len(job.items)} requests, {n} not yet saved; cost at most ${usd:.4f} "
           f"(this month so far ${ledger.spent:.4f} of ${ledger.cap:.2f}).")

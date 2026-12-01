@@ -100,9 +100,11 @@ sources:
     same_project: ["ardersier port expansion"]
   es_boe:
     enabled: true
-    # Read and scored every run, but not shown on the site: its notices are mostly port leases and licences,
-    # not construction projects (audit 2026-11-12). Set to true to show it again.
-    public: false
+    # Its notices are mostly port leases and licences, not construction projects (audit 2026-11-12), and the Spanish
+    # rules read them poorly. Owner (2026-12-01): sort Spain with the AI. public: "ai" = every notice goes to the AI
+    # check once (saved), and a notice is shown only when the checked answer says marine construction, at most
+    # Possible. public: false hides Spain again.
+    public: "ai"
     lookback_days: 21
     max_items: 60
   fr_eolien:
@@ -409,7 +411,10 @@ ai:
   monthly_cap_usd: 5            # hard cap: no call is made once this month's spending would pass it
   # Never sent to the AI (sorting, summaries, translation, audit) until the owner approves each one after seeing its
   # cost estimate (owner, 2026-11-30). Remove a source from this list to let the weekly run use the AI on it.
-  hold_sources: [gb_pins, no_nve, dk_mst, fi_syke, gr_diavgeia, es_boe]
+  # Owner, 2026-12-01: "yes" to the AI for England and Wales, Norway, Denmark, Finland, Greece and Spain (estimate $0.29).
+  hold_sources: []
+  # Private full translations (private/translations/, never on the site) for listed notices in these languages.
+  translate_languages: [fr, da, "no", fi, el, es]
   keychain_service: "mitimark-anthropic-api-key"
   key_expires: ""               # copy the key's expiry date from the Console (YYYY-MM-DD, or "never"); warns 14 days before
   key_warn_days: 14

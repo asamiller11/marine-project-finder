@@ -197,9 +197,18 @@ def _tr_check(data: dict, text: str) -> dict:
     return {"quotes": quotes, "translation": str(data.get("translation") or "")}
 
 
-def french_rows(conn) -> list[dict]:
-    return [dict(r) for r in conn.execute(
-        "SELECT * FROM items WHERE language='fr' AND is_test_set=0 ORDER BY key")]
+def french_rows(conn, settings: dict | None = None) -> list[dict]:
+    """Notices to translate: every French notice, plus listed notices (score 20 or more) in ai.translate_languages
+    (owner, 2026-12-01: Danish, Norwegian, Finnish, Greek, Spanish). Translations stay private (private/translations/)."""
+    out = [dict(r) for r in conn.execute("SELECT * FROM items WHERE language='fr' AND is_test_set=0 ORDER BY key")]
+    langs = [l for l in ((settings or {}).get("ai") or {}).get("translate_languages") or [] if l != "fr"]
+    held = set(((settings or {}).get("ai") or {}).get("hold_sources") or [])
+    if langs:
+        marks = ",".join("?" * len(langs))
+        out += [dict(r) for r in conn.execute(
+            f"SELECT * FROM items WHERE language IN ({marks}) AND is_test_set=0 AND score >= 20 ORDER BY key", langs)
+            if r["source"] not in held]
+    return out
 
 
 def translate_job(fr_rows: list[dict], settings) -> ai.Job:

@@ -206,7 +206,7 @@ countries:
   - {code: "DK", name: Denmark, status: partial, sources: [dk_mst, dk_hoering], note: "Miljøstyrelsen notices on works in the territorial sea and state coastal protection, plus the national consultation portal (Danish, less tested).", empty_note: "Sources read; no marine project notices found in this run."}
   - {code: "FR", name: France, status: coming_soon, sources: [], note: "No usable source yet. The offshore wind site's legal notice forbids copying or publishing its content without written permission; the national impact-assessment dataset and the compensation-measures files are disallowed by robots.txt. A permission request has been drafted."}
   - {code: "NL", name: Netherlands, status: coming_soon, sources: [], note: "Official publications search and API are disallowed by robots.txt, and Platform Participatie's project list needs JavaScript."}
-  - {code: "ES", name: Spain, status: coming_soon, sources: [], note: "Not listed for now. The national gazette (BOE) is still read every week, but its marine notices are almost all port leases and licences, not construction projects. Regional bulletins are not read."}
+  - {code: "ES", name: Spain, status: partial, sources: [es_boe], note: "National gazette (BOE) notices, sorted by an AI check: most are port leases and licences, so a notice is listed only when the check finds marine construction, and at most as a Possible fit (Spanish, less tested). Regional bulletins are not read.", empty_note: "Source read; the AI check found no marine construction notices in this run."}
   - code: "GB"
     name: "United Kingdom"
     status: partial

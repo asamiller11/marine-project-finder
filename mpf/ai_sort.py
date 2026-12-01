@@ -140,18 +140,30 @@ def why_send(rec: dict, conf: dict, tiers_conf: dict) -> str | None:
     return None
 
 
+def ai_listed_sources(settings: dict) -> set:
+    """Sources listed only by the AI check (sources.<name>.public: "ai"; Spain, owner 2026-12-01): the rules are too
+    weak in that language, so every notice is sent, and a notice is shown only with a checked AI answer."""
+    return {n for n, c in (settings.get("sources") or {}).items() if isinstance(c, dict) and c.get("public") == "ai"}
+
+
 def build_job(records: list[dict], rows_by_key: dict, settings: dict) -> tuple[ai.Job, dict]:
     conf = ai.conf_of(settings)
     tiers_conf = settings.get("tiers", {})
     job = ai.Job(TASK, PROMPT_VERSION, check)
     reasons, listed = {}, 0
+    held = set(conf.get("hold_sources") or [])
+    for key, row in sorted(rows_by_key.items()):
+        if row.get("source") in ai_listed_sources(settings) - held and not row.get("is_test_set"):
+            text = notice_text(row, int(conf.get("max_notice_chars", 40000)))
+            job.add(key, text, params_for(text, conf))
+            reasons[key] = "listed by the AI check only (source in a language the rules read poorly)"
     for rec in records:
         if rec.get("tier") in ("strong", "possible", "weak") or \
                 ((rec.get("profiles") or {}).get(PROFILE) or {}).get("tier") in ("strong", "possible", "weak"):
             listed += 1
         why = why_send(rec, conf, tiers_conf)
         row = rows_by_key.get(rec["id"])
-        if why and row:
+        if why and row and rec["id"] not in reasons:
             text = notice_text(row, int(conf.get("max_notice_chars", 40000)))
             job.add(rec["id"], text, params_for(text, conf))
             reasons[rec["id"]] = why
@@ -199,6 +211,27 @@ def apply_owner_rating_all(rec: dict, owner_ratings: dict, tiers_conf: dict) -> 
         return
     rec.update(tier=t, tier_label=TIER_LABELS[t], score=_band(int(rec.get("score") or 0), t, tiers_conf),
                tier_reason=f"{rec.get('tier_reason') or ''} (Owner's rating: {TIER_LABELS[t].split()[0]}.)".strip())
+
+
+def apply_ai_listing(rec: dict, tiers_conf: dict, cap: str = "possible") -> None:
+    """For an AI-listed source: shown only when a checked AI answer (quote found word for word) says marine work is
+    built (strong, possible or weak). Its tier is the AI's, at most `cap`. With no such answer it stays off the site."""
+    a = rec.get("ai") or {}
+    ok = a.get("verified") and a.get("marine") == "yes" and a.get("rating") in ("strong", "possible", "weak")
+    if not ok:
+        why = "Not listed: shown only after the AI check finds marine construction (Spain)"
+        rec.update(tier="notrel", tier_label=TIER_LABELS["notrel"], tier_reason=why)
+        for q in (rec.get("profiles") or {}).values():
+            q.update(tier="notrel", tier_label=TIER_LABELS["notrel"], score=0, because=why)
+        return
+    new = a["rating"] if TIER_ORDER.index(a["rating"]) >= TIER_ORDER.index(cap) else cap
+    why = f"AI check (Spanish notice, less tested): {TIER_LABELS[new].split()[0]}. {a.get('reason') or ''}".strip()
+    score = _band(int(rec.get("score") or 0), new, tiers_conf)
+    rec.update(tier=new, tier_label=TIER_LABELS[new], score=score, tier_reason=why)
+    a["used"] = True
+    p = (rec.get("profiles") or {}).get(PROFILE)
+    if p is not None:
+        p.update(tier=new, tier_label=TIER_LABELS[new], score=score, because=why)
 
 
 def apply_saved(rec: dict, row: dict, answers: dict, tiers_conf: dict) -> None:

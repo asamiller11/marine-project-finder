@@ -119,6 +119,32 @@ def test_greece_merges_decisions_of_one_project():
 
 
 # --- AI hold list -------------------------------------------------------------------------------------------------
-def test_new_sources_are_held_from_the_ai_until_the_owner_approves():
-    held = set(load_settings()["ai"]["hold_sources"])
-    assert {"gb_pins", "no_nve", "dk_mst", "fi_syke", "gr_diavgeia", "es_boe"} <= held
+def test_owner_approved_the_ai_for_the_new_sources_and_spain_is_ai_listed():
+    s = load_settings()
+    assert not set(s["ai"].get("hold_sources") or []) & {"gb_pins", "no_nve", "dk_mst", "fi_syke", "gr_diavgeia", "es_boe"}
+    assert s["sources"]["es_boe"]["public"] == "ai"
+
+
+def test_spain_is_listed_only_with_a_checked_ai_answer_and_at_most_possible():
+    from mpf.ai_sort import apply_ai_listing
+    def rec(ai):
+        return {"tier": "weak", "score": 25, "ai": ai, "profiles": {"hard-structure": {"tier": "notrel", "score": 0}}}
+    T = {"possible_min": 35, "strong_min": 57, "weak_min": 20}
+    off = rec({"verified": False, "marine": "yes", "rating": "strong"}); apply_ai_listing(off, T)
+    assert off["tier"] == "notrel" and off["profiles"]["hard-structure"]["tier"] == "notrel"
+    lease = rec({"verified": True, "marine": "yes", "rating": "exclude"}); apply_ai_listing(lease, T)
+    assert lease["tier"] == "notrel"
+    strong = rec({"verified": True, "marine": "yes", "rating": "strong", "reason": "New breakwater."})
+    apply_ai_listing(strong, T)
+    assert strong["tier"] == "possible" and strong["profiles"]["hard-structure"]["tier"] == "possible"
+    weak = rec({"verified": True, "marine": "yes", "rating": "weak"}); apply_ai_listing(weak, T)
+    assert weak["tier"] == "weak"
+
+
+def test_spain_notices_are_all_sent_to_the_ai_check():
+    from mpf.ai_sort import build_job
+    s = load_settings()
+    rows = {"es_boe:A": {"key": "es_boe:A", "source": "es_boe", "full_text": "Concesión en el puerto.", "is_test_set": 0},
+            "iaac:B": {"key": "iaac:B", "source": "iaac", "full_text": "x", "is_test_set": 0}}
+    job, info = build_job([], rows, s)
+    assert [k for k, *_ in job.items] == ["es_boe:A"]

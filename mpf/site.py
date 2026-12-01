@@ -545,6 +545,8 @@ def build_public_records(conn: sqlite3.Connection, review_rows: dict, settings: 
             ai_sort.apply_saved(rec, r, sort_answers, tiers_conf)
             ai_sort.apply_owner_rating(rec, scoring.get("owner_ratings") or {}, tiers_conf)
             ai_summary.apply_saved(rec, r, summary_answers)
+            if r["source"] in ai_sort.ai_listed_sources(settings):
+                ai_sort.apply_ai_listing(rec, tiers_conf)
             tr_hit = tr_answers.get(r["key"]) or {}
             if r.get("language") == "fr" and tr_hit.get("answer", {}).get("quotes") and quotes_allowed(r.get("source")) \
                     and tr_hit.get("hash") == _ai.text_hash(ai_sort.notice_text(r)):
