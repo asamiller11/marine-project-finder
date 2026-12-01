@@ -122,3 +122,56 @@
     The Army garrison at West Point proposes to rebuild and extend the South Dock wharf on the Hudson River,
     adding 60 m of new pile-supported deck and 2,500 cubic yards of riprap armour stone along 250 m of the
     riverbank below the high tide line. The Hudson River at West Point is tidal.
+# Interconnector and subsea power cable checks (owner, 2026-11-30). Made-up notices, never on the site.
+- key: "test:ic-protection-landfall"
+  title: "TEST NOTICE - North Sea HVDC Interconnector, offshore cable and landfall"
+  country: GB
+  province: England
+  status_raw: "under review: examination in progress"
+  text: >-
+    The applicant proposes a 1.4 GW HVDC interconnector between England and Denmark. Two subsea HVDC cables would
+    be laid for 180 km across the North Sea seabed. Where the route crosses existing cables and pipelines, concrete
+    mattresses and rock placement would be installed as crossing protection, totalling about 40,000 cubic metres of
+    rock. At the cable landfall the cables would be brought ashore by horizontal directional drilling beneath the
+    beach and foreshore, with an exit pit on the seabed.
+- key: "test:ic-plain-laying"
+  title: "TEST NOTICE - Subsea power cable to Island of Example"
+  country: GB
+  province: Scotland
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes to lay a 33 kV subsea power cable across the sound between the mainland and the Island
+    of Example. The cable would be buried in the seabed by jet trenching along its 4 km route.
+- key: "test:telecom-cable"
+  title: "TEST NOTICE - Submarine telecommunications cable landing, fibre optic system"
+  country: GB
+  province: England
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes to land a new fibre optic submarine telecommunications cable at the beach. Concrete
+    mattresses would protect the cable where it crosses existing cables on the seabed, and the cable would come
+    ashore by horizontal directional drilling under the foreshore.
+- key: "test:alberta-pipeline-hdd"
+  title: "TEST NOTICE - Pipeline river crossing by horizontal directional drilling, Alberta"
+  country: CA
+  province: Alberta
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The company proposes to install a 600 mm natural gas pipeline under the North Saskatchewan River by horizontal
+    directional drilling. The pipeline follows an existing cable corridor and right of way across farmland.
+- key: "test:converter-onshore"
+  title: "TEST NOTICE - Converter station and onshore cable route"
+  country: GB
+  province: England
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The applicant proposes a new HVDC converter station on farmland near the substation, with 6 km of underground
+    onshore cables connecting it to the existing overhead line. No works are proposed in the sea or on the coast.
+- key: "test:interconnect-road"
+  title: "TEST NOTICE - Road interconnect between the harbour road and the bypass"
+  country: CA
+  province: Nova Scotia
+  status_raw: "Public notice, comments invited"
+  text: >-
+    The municipality proposes a new road interconnect linking the harbour road to the highway bypass, with a
+    roundabout and drainage. The work is inland of the harbour and nothing is built in the water.

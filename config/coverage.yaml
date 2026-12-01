@@ -127,6 +127,13 @@ sources:
     url: "https://zoek.officielebekendmakingen.nl/"
     languages: [nl]
     agency: "KOOP, Officiële bekendmakingen"
+  gb_pins:
+    name: "Planning Inspectorate, Nationally Significant Infrastructure Projects (England and Wales)"
+    url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/"
+    languages: [en]
+    agency: "Planning Inspectorate (England and Wales)"
+    attribution: "Contains public sector information licensed under the Open Government Licence v3.0."
+    quotes_allowed: false
   es_boe:
     name: "Boletín Oficial del Estado (BOE) open data"
     url: "https://www.boe.es/datosabiertos/"
@@ -178,12 +185,12 @@ countries:
   - code: "GB"
     name: "United Kingdom"
     status: partial
-    sources: [scot_marine]
-    note: "Scotland only."
+    sources: [scot_marine, gb_pins]
+    note: "Scotland's marine licences, plus England and Wales major projects only (Nationally Significant Infrastructure Projects such as offshore wind farms, interconnectors and large harbours). Smaller English and Welsh harbour and coastal works are not covered."
     regions:
       - {name: "Scotland", status: covered, sources: [scot_marine]}
-      - {name: "England", status: coming_soon, note: "The MMO public register is a JavaScript application."}
-      - {name: "Wales", status: coming_soon, note: "The marine licence register listing was not found in the check."}
+      - {name: "England", status: partial, sources: [gb_pins], note: "Major projects only, from the Planning Inspectorate (offshore wind, interconnectors, large harbours). Smaller works licensed by the MMO are not covered."}
+      - {name: "Wales", status: partial, sources: [gb_pins], note: "Major projects only, from the Planning Inspectorate. Smaller works licensed by Natural Resources Wales are not covered."}
   - {code: "IE", name: Ireland, status: coming_soon, sources: [], note: "MARA's legal notice forbids republishing its content, and data.gov.ie's API is disallowed by robots.txt."}
   - {code: "DE", name: Germany, status: coming_soon, sources: [], note: "UVP-Portal answered HTTP 429 (too many requests) on the first request, so it was treated as blocked."}
   - {code: "BE", name: Belgium, status: coming_soon, sources: [], note: "No readable public registry found."}

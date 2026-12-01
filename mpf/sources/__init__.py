@@ -10,6 +10,7 @@ from mpf.sources.fed_register import FedRegisterSource
 from mpf.sources.fed_register_broad import FedRegisterBroadSource
 from mpf.sources.fr_eolien import FREolienSource
 from mpf.sources.fr_mce import FRMCESource
+from mpf.sources.gb_pins import GBPINSSource
 from mpf.sources.iaac import IAACSource
 from mpf.sources.la_coastal import LACoastalSource
 from mpf.sources.nl_ea import NLEASource
@@ -54,12 +55,14 @@ SOURCES = {
     # Tidal Hudson, New York Harbor and the Louisiana coast (owner, 2026-11-30: the offices said yes).
     "nysdec_enb": NYSDECENBSource,
     "usace_nan": USACENANSource,
+    # England and Wales, Planning Inspectorate major projects (Open Government Licence v3.0; owner, 2026-11-30).
+    "gb_pins": GBPINSSource,
 }
 
 # Live sources the scheduled GitHub run reads (the DFO test set and drop folder are local only).
 LIVE_SOURCES = ["iaac", "nl_ea", "bc_eao", "dk_hoering", "scot_marine", "es_boe", "fr_eolien", "fed_register",
                 "noaa_ita", "fed_register_broad", "fr_mce", "nl_sru", "ca_coastal", "ns_ea", "ceqanet", "qc_ree", "au_epbc",
-                "nysdec_enb", "usace_nan", "la_coastal"]
+                "nysdec_enb", "usace_nan", "la_coastal", "gb_pins"]
 
 # A page each source must be able to reach, for `python -m mpf check-access`.
 CHECK_URLS = {
@@ -78,4 +81,5 @@ CHECK_URLS = {
     "nysdec_enb": "https://dec.ny.gov/sitemap.xml",
     "usace_nan": "https://www.nan.usace.army.mil/Missions/Regulatory/Public-Notices/",
     "la_coastal": "https://www.dce.louisiana.gov/page/coastal-management-public-notices",
+    "gb_pins": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/api/applications-download",
 }

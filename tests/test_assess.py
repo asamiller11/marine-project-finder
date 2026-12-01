@@ -34,9 +34,22 @@ def test_retroactive_and_cables_only_cap_at_possible():
     after = {"title": "Revetment", "full_text": "Application for after-the-fact approval of a rock revetment."}
     assert [t for t, _ in caps(after, {"armour_riprap"}, A)] == ["possible"]
     cables = {"title": "Export cables", "full_text": "If cables cannot be buried, rock armouring will be installed."}
-    assert [t for t, _ in caps(cables, {"scour_protection"}, A)] == ["possible"]
+    assert [t for t, _ in caps(cables, set(), A)] == ["possible"]
     # With wind foundations in the same notice, the cable wording does not cap it.
     assert not caps(cables, {"wind_farm", "scour_protection"}, A)
+
+
+def test_cable_notices_naming_protection_or_landfall_are_not_capped():
+    """Owner, 2026-11-30: cable protection, mattresses, rock placement or landfall works lift the cables-only caps;
+    plain cable laying stays at Possible or below."""
+    cables = {"title": "Export cables", "full_text": "If cables cannot be buried, rock armouring will be installed."}
+    assert not caps(cables, {"cable_protection"}, A)
+    assert not caps(cables, {"cable_landfall"}, A)
+    plain = {"title": "Subsea power cable", "full_text": "A 33 kV subsea power cable will be laid and buried."}
+    assert [t for t, _ in caps(plain, {"subsea_cable"}, A)] == ["possible"]
+    assert not caps(plain, {"subsea_cable", "cable_protection"}, A)
+    assert not caps(plain, {"subsea_cable", "cable_landfall"}, A)
+    assert not caps(plain, {"subsea_cable", "breakwater_jetty"}, A)
 
 
 def test_change_to_an_approved_project_caps_at_possible():

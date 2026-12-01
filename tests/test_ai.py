@@ -257,7 +257,7 @@ def test_web_search_keeps_only_candidates_with_a_seen_source(settings, monkeypat
     text = (tmp_path / "c.csv").read_text()
     assert "Arichat" in text and "Made up" not in text
     # 3 searches at $0.01 each, plus tokens
-    assert ai.Ledger(tmp_path, ai.conf_of(settings)).spent == pytest.approx(0.03 + 0.0002)
+    assert ai.Ledger(tmp_path, ai.conf_of(settings), date(2026, 11, 28)).spent == pytest.approx(0.03 + 0.0002)
 
 
 def test_web_search_not_run_when_estimate_exceeds_cap(settings, tmp_path):

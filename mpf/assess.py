@@ -141,9 +141,14 @@ def caps(row: dict, hs_groups: set, conf: dict, scoring: dict | None = None) -> 
     r = _rx(conf, "retroactive")
     if r and r.search(text):
         out.append(("possible", "approval after the fact for works mostly built"))
+    # Cables (owner, 2026-11-30): a cable notice that names cable protection, mattresses, rock placement or landfall
+    # works is habitat-relevant marine work and may reach Strong; plain cable laying stays at Possible or below.
+    cable_work = bool(hs_groups & set(conf.get("cable_work_groups") or []))
     cc = _rx(conf, "conditional_cable_rock")
-    if cc and cc.search(text) and not (hs_groups & structural):
+    if cc and cc.search(text) and not (hs_groups & structural) and not cable_work:
         out.append(("possible", "cables only; rock only where cables cannot be buried"))
+    elif (hs_groups & set(conf.get("cable_groups") or [])) and not (hs_groups & structural) and not cable_work:
+        out.append(("possible", "plain cable laying; no cable protection or landfall works named"))
     at, ap = _rx(conf, "amendment_title"), _rx(conf, "approved_before")
     if at and at.search(title) and ap and ap.search(text):
         out.append(("possible", "a change to an approved project; the main design is set"))

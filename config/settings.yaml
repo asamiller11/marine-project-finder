@@ -154,6 +154,14 @@ sources:
     min_days_between_reads: 6
     permission: {basis: a, from: "Louisiana Department of Energy and Natural Resources, Office of Coastal Management", date: "",
                  quote: "", reported_by_owner: "2026-11-30"}
+  gb_pins:
+    # England and Wales, Planning Inspectorate: one CSV of every Nationally Significant Infrastructure Project.
+    # robots.txt allows it (checked 2026-11-30). Crown copyright under the Open Government Licence v3.0 (commercial
+    # reuse allowed with the credit line). Major projects only. One request per weekly run. ON (owner, 2026-11-30).
+    enabled: true
+    min_days_between_reads: 6
+    # Decided projects are kept for this many days after the decision (big projects take years to build).
+    lookback_days: 1095
   fed_register_broad:
     # Federal Register API, broader construction and restoration searches. Public domain. One request per term.
     enabled: false

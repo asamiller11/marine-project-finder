@@ -239,7 +239,7 @@ def test_web_search_failing_halfway_keeps_what_was_found(settings, monkeypatch, 
     res = ai_search.run(_search_settings(settings), [], tmp_path / "c.csv", client=client, today=TODAY,
                         log=lambda *_: None)
     assert res["candidates"] == 1 and "stopped halfway" in res["note"] and res["searches"] >= 1
-    assert ai.Ledger(tmp_path, ai.conf_of(settings)).spent > 0          # the first turn is still counted
+    assert ai.Ledger(tmp_path, ai.conf_of(settings), TODAY).spent > 0   # the first turn is still counted
 
 
 def test_salvage_reads_nothing_from_garbage():

@@ -134,8 +134,29 @@ project_types:
     patterns:
       - '\boffshore wind'
       - '\bwind turbine foundations?\b.{0,40}\b(seabed|offshore)'
-      - '\bexport cable|\binter-array cable|\bsubsea cable|\bsubmarine cable'
+      - '\bexport cable|\binter-array cable'
       - '(?#fr)\béolien(ne)?s? en mer|\béolien(ne)?s? extracôti'
+  # Subsea power cables and interconnectors (owner, 2026-11-30): their own type, so they stop being labelled offshore
+  # wind. "Interconnector" counts only with a power, HVDC, subsea or cable word in the same sentence; a sentence about
+  # telecom, fibre or data cables, or gas pipelines, with no power word does not count. "Interconnect(ion)" never counts.
+  subsea_cable:
+    points: 20
+    label: "Subsea power cable or interconnector"
+    # Not a power cable notice: carbon capture, LNG or hydrogen pipelines, or a telecom/fibre cable with no power word.
+    exclude_text: '\bcarbon capture\b|\bCCS\b|\bCO2 (pipelines?|storage|injection)\b|\bLNG\b|\bhydrogen pipelines?\b|^(?![\s\S]*\b(power|electric\w*|HVDC|HVAC|interconnectors?|kV|MW|GW)\b)[\s\S]*\b(telecom\w*|fib(re|er)[- ]?optic\w*)'
+    exclude_sentence: '^(?!.*\b(power|electric\w*|HVDC|HVAC|kV|MW|GW|transmission|high[- ]voltage)\b).*\b(telecom\w*|fib(re|er)[- ]?optic\w*|data|internet|communications?|gas|pipelines?|hydrogen|CO2|carbon dioxide)\b'
+    patterns:
+      - '\binterconnectors?\b(?=[^.;]{0,150}(\b|\d)(power|electric\w*|HVDC|HVAC|subsea|sub-sea|submarine|cables?|grid|MW|GW|kV)\b)'
+      - '(\b|\d)(power|electric\w*|HVDC|HVAC|subsea|sub-sea|submarine|grid|MW|GW|kV)\b[^.;]{0,150}\binterconnectors?\b'
+      - '\b(offshore|subsea|sub-sea|submarine|undersea|HVDC) (high[- ]voltage )?(electricity|power|transmission) (links?|connections?)\b|\belectricity links? between\b'
+      # HVDC only with a sea, subsea, landfall or interconnector word in the same sentence (an onshore converter
+      # station and its land cables do not count; owner, 2026-11-30).
+      - '\b(HVDC|high[- ]voltage direct current)\b(?=[^.;]{0,150}\b(subsea|sub-sea|submarine|undersea|offshore|marine|seabed|sea|landfalls?|interconnectors?|links? between)\b)'
+      - '\b(subsea|sub-sea|submarine|undersea|offshore|marine|seabed|sea|landfalls?|interconnectors?)\b[^.;]{0,150}\b(HVDC|high[- ]voltage direct current)\b'
+      - '\b(subsea|sub-sea|submarine|undersea|marine|offshore) (power |electricity |electrical |HVDC |HVAC |high[- ]voltage |transmission |export |distribution )?cables?\b'
+      - '\bcable landfalls?\b|\bshore crossings?\b'
+      - '\b(cables?|HVDC|HVAC|interconnectors?|electricity|power)\b[^.;]{0,80}\blandfalls?\b|\blandfalls?\b[^.;]{0,80}\b(cables?|HVDC|HVAC|electricity|power)\b'
+      - '(?#fr)\bcâbles? (sous-marins?|électriques? sous-marins?)|\binterconnexion (électrique )?sous-marine'
   outfall_intake:
     points: 8
     label: "Outfall or intake in the water"
@@ -233,10 +254,39 @@ habitat_clues:
       - '(?#fr)\bfond marin|\bsous la ligne des hautes eaux|\blit du fleuve'
   scour_protection:
     points: 6
-    label: "Scour or cable protection"
+    label: "Scour protection or rock placement"
     patterns:
-      - '\bscour protection|\bcable protection|\brock (placement|berm|dump)'
-      - '\bprotection (contre l.affouillement|des câbles)'
+      - '\bscour protection|\brock (placement|berm|dump)'
+      - '\bprotection contre l.affouillement'
+  # Cable protection (owner, 2026-11-30): concrete mattresses, rock placement and crossing protection at cable
+  # crossings and landfalls are hard-structure habitat work (eco-engineered mattresses and rock).
+  cable_protection:
+    points: 8
+    label: "Cable protection (concrete mattresses, rock placement or crossing protection)"
+    # Not a power cable notice: carbon capture, LNG or hydrogen pipelines, or a telecom/fibre cable with no power word.
+    exclude_text: '\bcarbon capture\b|\bCCS\b|\bCO2 (pipelines?|storage|injection)\b|\bLNG\b|\bhydrogen pipelines?\b|^(?![\s\S]*\b(power|electric\w*|HVDC|HVAC|interconnectors?|kV|MW|GW)\b)[\s\S]*\b(telecom\w*|fib(re|er)[- ]?optic\w*)'
+    require_text: '\b(cables?|interconnectors?|HVDC|HVAC|câbles?|\w*kab(e)?l\w*|cable submarino)\b'
+    exclude_sentence: '^(?!.*\b(power|electric\w*|HVDC|HVAC|kV|MW|GW|transmission|high[- ]voltage)\b).*\b(telecom\w*|fib(re|er)[- ]?optic\w*|data|internet|communications?)\b'
+    patterns:
+      - '\bcable protection|\bprotection (of|for) the (export |subsea |interconnector )?cables?\b'
+      - '\b(concrete |rock |protection |protective |cable |articulated |grout )?mattress(es|ing)?\b'
+      - '\brock (placement|berms?|dump\w*|protection|cover)\b'
+      - '\bcrossing protection\b|\bcable crossings?\b|\b(cable|pipeline) and (cable|pipeline) crossings?\b'
+      - '(?#fr)\bprotection des câbles|\bmatelas (en )?béton|\benrochements? de protection des câbles'
+  # Landfall works (owner, 2026-11-30): directional drilling and cable corridors count only when the same sentence
+  # names a landfall, beach, foreshore or seabed (an Alberta pipeline drilled under a river must not count).
+  cable_landfall:
+    points: 8
+    label: "Cable landfall or shore crossing works"
+    # Not a power cable notice: carbon capture, LNG or hydrogen pipelines, or a telecom/fibre cable with no power word.
+    exclude_text: '\bcarbon capture\b|\bCCS\b|\bCO2 (pipelines?|storage|injection)\b|\bLNG\b|\bhydrogen pipelines?\b|^(?![\s\S]*\b(power|electric\w*|HVDC|HVAC|interconnectors?|kV|MW|GW)\b)[\s\S]*\b(telecom\w*|fib(re|er)[- ]?optic\w*)'
+    exclude_sentence: '^(?!.*\b(power|electric\w*|HVDC|HVAC|kV|MW|GW|transmission|high[- ]voltage)\b).*\b(telecom\w*|fib(re|er)[- ]?optic\w*|data|internet|communications?)\b'
+    require_sentence: '\b(landfalls?|beach\w*|foreshore|seabed|sea bed|seafloor|sea floor|intertidal|shore crossings?|nearshore|near-shore)\b'
+    patterns:
+      - '\b(horizontal )?directional drill\w*|\bHDD\b|\bdirect pipe\b|\bopen[- ]cut trench\w*'
+      - '\bcable (route )?corridors?\b'
+      - '\bcable landfalls?\b|\bshore crossings?\b|\blandfall (works|site|point|area|compound|location)s?\b'
+      - '(?#fr)\batterrage\b|\bforage dirigé'
   mitigation_general:
     points: 3
     label: "General mitigation language (weak signal)"
@@ -306,6 +356,11 @@ language_patterns:
       "no": '\butfylling (i|av) sjø'
       nl: '\blandaanwinning|\bopspuiten'
       es: '\bganancia de terrenos al mar|\brelleno (portuario|en el mar)'
+    subsea_cable:
+      da: '\bsøkab(e)?l\w*|\bhavkab(e)?l\w*|\bilandføring\w*|\bjævnstrømsforbindelse\w*'
+      "no": '\bsjøkab(e)?l\w*|\butenlandsforbindelse\w*|\bmellomlandsforbindelse\w*|\bilandføring\w*'
+      nl: '\bzeekabel\w*|\bonderzeese kabel\w*|\baanlanding\w*'
+      es: '\bcables? submarinos?|\binterconexión (eléctrica )?submarina|\benlace submarino'
     offshore_wind:
       da: '\bhavvind|\bhavmøllepark|\bhavvindmøllepark'
       "no": '\bhavvind'
@@ -363,10 +418,15 @@ language_patterns:
       nl: '\bzeebodem'
       es: '\bfondo marino|\blecho marino'
     scour_protection:
-      da: '\berosionsbeskyttelse|\bkabelbeskyttelse'
+      da: '\berosionsbeskyttelse'
       "no": '\berosjonsbeskyttelse|\bsteinfylling'
-      nl: '\bbodembescherming|\bkabelbescherming|\bstortsteen'
-      es: '\bprotección (anti)?socavación|\bprotección del cable'
+      nl: '\bbodembescherming|\bstortsteen'
+      es: '\bprotección (anti)?socavación'
+    cable_protection:
+      da: '\bkabelbeskyttelse|\bstenafdækning|\bbetonmadras\w*'
+      "no": '\bkabelbeskyttelse|\bsteinfylling|\bbetongmadras\w*'
+      nl: '\bkabelbescherming|\bstortsteen|\bbetonmatras\w*'
+      es: '\bprotección del cable|\bcolchones? de hormigón|\bescollera de protección'
     mitigation_general:
       da: '\bafværgeforanstaltninger'
       "no": '\bavbøtende tiltak'
@@ -596,16 +656,17 @@ profiles:
     group_rules: {wharf_dock: {exclude_names: true}}
     short: "Seawalls, bulkheads, piers, wharves, breakwaters, armouring and riprap, where eco-engineered units could replace plain concrete or rock."
     core: [breakwater_jetty, shoreline_protection, bulkhead_marine, wharf_dock, pier_marine, port_terminal, marina_small_craft, infill_causeway, piles, armour_riprap,
-           wind_farm, wind_floating, scour_protection]
+           wind_farm, wind_floating, scour_protection, cable_protection, cable_landfall]
     # scour_protection (owner, 2026-11-28): rock cable or scour protection is hard-structure work too, so a cables-only
     # notice (the near-shore part of a wind farm) is listed on it. It scores low unless other signals add up.
     # The general shoreline group's bulkhead pattern is replaced by bulkhead_marine (no dams or river channels).
     drop_patterns: {shoreline_protection: ['\bbulkhead'], wharf_dock: ['\bpier\b|\bpiers\b']}
     types: {breakwater_jetty: 25, shoreline_protection: 25, bulkhead_marine: 25, wharf_dock: 20, pier_marine: 20, port_terminal: 18,
-            infill_causeway: 15, marina_small_craft: 12, piles: 10, offshore_wind: 10, outfall_intake: 5,
+            infill_causeway: 15, marina_small_craft: 12, piles: 10, offshore_wind: 10, subsea_cable: 10, outfall_intake: 5,
             wind_farm: 25, wind_floating: 12}
     clues: {eco_units: 20, armour_riprap: 12, wind_fixed: 12, habitat_creation: 15, offsetting: 12, fish_habitat: 8, hadd: 8,
-            fisheries_act: 8, marine_footprint: 8, scour_protection: 8, intertidal_marsh: 5, species_at_risk: 4,
+            fisheries_act: 8, marine_footprint: 8, scour_protection: 8, cable_protection: 12, cable_landfall: 10,
+            intertidal_marsh: 5, species_at_risk: 4,
             eelgrass: 4, shellfish_oyster: 4, mitigation_general: 3}
     routine_repair_cap: true
     # Multi-part projects (owner, 2026-11-28; mpf/profiles.py split_components): score the offshore and near-shore
@@ -645,7 +706,7 @@ profiles:
     types: {breakwater_jetty: 8, offshore_wind: 8, outfall_intake: 6, wharf_dock: 4, port_terminal: 4, dredging: 4,
             shoreline_protection: 4}
     clues: {kelp_core: 30, kelp_work: 15, habitat_creation: 8, offsetting: 8, fish_habitat: 6, marine_footprint: 6,
-            species_at_risk: 4, scour_protection: 4}
+            species_at_risk: 4, scour_protection: 4, cable_protection: 4}
   coral:
     label: "Coral"
     short: "Warm- and cold-water coral, coralline habitat and sponge reefs."
@@ -718,6 +779,11 @@ assessment:
   retroactive: '\bafter-the-fact\b|\bafter the fact\b|\bretroactive\w*\b|\bas-built\b|\bunpermitted\b|\bwithout (a |the required )?(coastal development )?permits?\b'
   # Cables only, with rock only where they cannot be buried (no breakwater, wharf, wind foundations etc.). At most Possible.
   conditional_cable_rock: '\bif (the )?(export |inter-array )?cables? (can ?not|cannot|could not|are unable to|is unable to) be buried\b|\bwhere (cable )?burial is not (possible|feasible|achievable)\b|\bwhere (the )?cables? cannot be buried\b'
+  # Plain cable laying (owner, 2026-11-30): a subsea cable or interconnector notice that names no cable protection,
+  # landfall works, scour protection or other structure is at most Possible. Naming protection or landfall works
+  # lifts both this cap and the conditional-rock cap above, so such notices can reach Strong.
+  cable_groups: [subsea_cable]
+  cable_work_groups: [cable_protection, cable_landfall, scour_protection]
   structural_groups: [breakwater_jetty, shoreline_protection, bulkhead_marine, wharf_dock, pier_marine, port_terminal,
                       infill_causeway, marina_small_craft, wind_farm, wind_fixed, wind_floating, armour_riprap]
   # A change to an already approved project: the main design is set. At most Possible.
@@ -740,7 +806,7 @@ assessment:
   floor_profiles: [hard-structure]
   floors:
     wind: [wind_farm, wind_fixed]
-    wind_support: [wind_fixed, scour_protection]
+    wind_support: [wind_fixed, scour_protection, cable_protection]
     structures: [breakwater_jetty, armour_riprap]
     new_berth: '\bnew (quay|quays|berth|berths|wharf|wharves|ferry berth)\b|\b(second|additional) berths?\b|\bconstruction of (a |an |the )?(new )?(quay|berth|wharf)\b|\bnouveau quai\b|\bnouveaux quais\b'
 
