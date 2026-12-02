@@ -175,3 +175,11 @@ def test_old_note_pill_is_readable_in_both_themes_and_lines_up_with_the_badge():
         bg = re.search(r"--old-bg:(#[0-9A-Fa-f]{6})", part).group(1)
         fg = re.search(r"--old-text:(#[0-9A-Fa-f]{6})", part).group(1)
         assert ratio(bg, fg) >= 4.5, (bg, fg)
+
+
+def test_filters_button_matches_the_other_toolbar_buttons(tmp_path):
+    # Owner, 2026-12-01: Filters was filled blue while the buttons beside it were plain.
+    _, html, _ = _built(tmp_path)
+    css = html.split("<style>")[1].split("</style>")[0]
+    assert ".toolbar #filters-btn{background:transparent" in css
+    assert ".toolbar #filters-btn:hover{background:var(--soft)" in css

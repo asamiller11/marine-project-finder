@@ -836,6 +836,8 @@ background:transparent;color:var(--text);cursor:pointer;display:inline-flex;alig
 .toolbar .chip[aria-expanded=true]{background:var(--chip-on-bg);color:var(--chip-on-text)}
 .toolbar .chip .n{color:var(--coral-text);font-weight:700}
 .toolbar .chip[aria-expanded=true] .n{color:var(--chip-on-text)}
+.toolbar #filters-btn{background:transparent;border-color:transparent;color:var(--text);border-radius:999px;font-size:.95rem;font-weight:600;padding:8px 18px}
+.toolbar #filters-btn:hover{background:var(--soft);border-color:transparent}
 .info-panel{margin:20px 0 0;background:var(--card);border-radius:var(--r);padding:28px 32px;box-shadow:var(--shadow);animation:fold-in .28s var(--ease)}
 .info-panel p,.info-panel li{max-width:70ch}
 .info-panel h3{margin:0 0 10px;font-size:1.2rem}
