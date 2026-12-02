@@ -215,6 +215,8 @@ background:transparent;color:var(--text);cursor:pointer;display:inline-flex;alig
 .toolbar .chip[aria-expanded=true]{background:var(--chip-on-bg);color:var(--chip-on-text)}
 .toolbar .chip .n{color:var(--coral-text);font-weight:700}
 .toolbar .chip[aria-expanded=true] .n{color:var(--chip-on-text)}
+.toolbar #filters-btn{background:transparent;border-color:transparent;color:var(--text);border-radius:999px;font-size:.95rem;font-weight:600;padding:8px 18px}
+.toolbar #filters-btn:hover{background:var(--soft);border-color:transparent}
 .info-panel{margin:20px 0 0;background:var(--card);border-radius:var(--r);padding:28px 32px;box-shadow:var(--shadow);animation:fold-in .28s var(--ease)}
 .info-panel p,.info-panel li{max-width:70ch}
 .info-panel h3{margin:0 0 10px;font-size:1.2rem}
@@ -329,6 +331,7 @@ details.more>summary{display:flex;align-items:center;gap:8px;min-height:44px;col
 .crumbs span:last-child{display:none}
 .page-band h1{color:#fff;margin:0 0 12px;font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:600;max-width:30ch}
 .page-band .place{margin:0;color:var(--on-blue-2);font-size:1.08rem}
+.page-band .orig-title{margin:-4px 0 10px;color:var(--on-blue-2);font-size:.9rem}
 .page-band .status{margin-top:18px}
 .page-band .t-strong{background:#FCEBE6;color:#A9412B}
 .page-band .t-possible{background:#E8F4F8;color:#0B3C5D}
@@ -462,7 +465,7 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
 <a class="brand" href="index.html"><svg class="mark" role="img" aria-hidden="true" focusable="false" viewBox="46 26 88 138"><path d="M90 160C90 160 50 112 50 70A40 40 0 0 1 130 70C130 112 90 160 90 160Z" fill="#1B7F9E"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M90 96Q85.1 86.7 78 79M90 96Q90.6 81 90 66M90 96Q94.9 86.7 102 79" stroke-width="8"/><path d="M78 79Q73.2 73.3 67 69M78 79Q77.7 69.9 75.5 61M90 66Q87.9 58.1 84 51M90 66Q92.1 58.1 96 51M102 79Q102.3 69.9 104.5 61M102 79Q106.8 73.3 113 69" stroke-width="6"/></g><g fill="#fff"><circle cx="67" cy="69" r="4.4"/><circle cx="75.5" cy="61" r="4.4"/><circle cx="84" cy="51" r="4.4"/><circle cx="96" cy="51" r="4.4"/><circle cx="104.5" cy="61" r="4.4"/><circle cx="113" cy="69" r="4.4"/></g></svg><span>MitiMark</span></a>
 <p class="tagline top-tagline">Coastal projects, found early.</p>
 <nav class="top" aria-label="Main"><a href="projects.html">Projects</a><a href="projects.html#soon"><span class="hide-sm">Public comment deadlines</span><span class="show-sm" hidden>Deadlines</span></a><a href="projects.html#coverage">Coverage</a><a href="about.html">About</a></nav>
-<p class="updated">Updated <time datetime="2026-12-01">Dec 1</time><span class="next-up">Next update <time datetime="2026-12-07T21:00:00-05:00">Dec 7</time><span class="next-in" data-next="2026-12-07T21:00:00-05:00" data-short="1"></span></span></p>
+<p class="updated">Updated <time datetime="2026-12-01">Dec 1</time><span class="next-up">Next update <time datetime="2026-12-08T23:27:00-05:00">Dec 8</time><span class="next-in" data-next="2026-12-08T23:27:00-05:00" data-short="1"></span></span></p>
 </div></header>
 <main id="main">
 <section class="blue hero"><div class="wrap">
@@ -471,15 +474,15 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
 <p class="lede">For reef builders, living shoreline firms, mitigation banks and other companies engaged in marine mitigation work.</p>
 <p class="ctas"><a class="btn white" href="projects.html">See projects</a><a class="btn outline-white" href="#how">How it works</a></p>
 <ul class="stats">
-<li><a href="projects.html?profile=all#results"><span class="n">289</span><span class="l">Projects tracked</span></a></li>
-<li><a href="projects.html?profile=all#results"><span class="n">29</span><span class="l">Strong fits</span></a></li>
+<li><a href="projects.html?profile=all#results"><span class="n">292</span><span class="l">Projects tracked</span></a></li>
+<li><a href="projects.html?profile=all#results"><span class="n">30</span><span class="l">Strong fits</span></a></li>
 <li><a href="projects.html?profile=all#soon"><span class="n">8</span><span class="l">Public comment deadlines, next 14 days</span></a></li>
 </ul>
 </div><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="back" d="M0 38C240 8 480 68 720 38S1200 8 1440 38V80H0Z"/><path d="M0 56C300 28 520 80 760 54S1180 26 1440 50V80H0Z"/></svg></section>
 
 <section class="band band-white curve-bottom" id="how" aria-labelledby="how-h"><div class="wrap">
 <h2 class="band-h" id="how-h">How it works</h2>
-<p class="band-sub">Updated every week. Last update <time>December 1, 2026</time>. Next update <time datetime="2026-12-07T21:00:00-05:00">December 7, 2026</time><span class="next-in" data-next="2026-12-07T21:00:00-05:00"></span>.</p>
+<p class="band-sub">Updated every week. Last update <time>December 1, 2026</time>. Next update <time datetime="2026-12-08T23:27:00-05:00">December 8, 2026</time><span class="next-in" data-next="2026-12-08T23:27:00-05:00"></span>.</p>
 <ol class="steps">
 <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v6"/><path d="M14 3v4h4"/><path d="M7 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l2.5 2.5"/></svg></span><h3>We scan public notices</h3>
 <p>Official permit and environmental assessment notices from 9 countries, read every week.</p></li>
@@ -497,7 +500,7 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
  data-country-name="Australia" data-country-order="0" data-region="Commonwealth Marine"
  data-types="Offshore wind|Subsea power cable or interconnector|Piles or pile-supported structure" data-stage="assessment" data-wstage="assessment" data-deadline=""
  data-score="100" data-first="2026-11-30" data-old=""
- data-changes="" data-title="blue mackerel offshore wind project" data-search="blue mackerel offshore wind project blue mackerel north pty ltd commonwealth marine australia unknown blue mackerel offshore wind project proposes a one gw wind farm with up to 70 turbines in a 163 km2 licence area about 25 km offshore from giffard, victoria, with export cables coming ashore at mcgaurans beach. the project places turbines, foundations, substations and subsea cables in the sea and a shore crossing at the coast, so it involves marine work. offshore wind subsea power cable or interconnector piles or pile-supported structure blue mackerel north pty ltd">
+ data-changes="" data-title="blue mackerel offshore wind project" data-search="blue mackerel offshore wind project  blue mackerel north pty ltd commonwealth marine australia unknown blue mackerel offshore wind project proposes a one gw wind farm with up to 70 turbines in a 163 km2 licence area about 25 km offshore from giffard, victoria, with export cables coming ashore at mcgaurans beach. the project places turbines, foundations, substations and subsea cables in the sea and a shore crossing at the coast, so it involves marine work. offshore wind subsea power cable or interconnector piles or pile-supported structure blue mackerel north pty ltd">
 <h4><a href="p/au_epbc-2025-10409.html">Blue Mackerel Offshore Wind Project</a></h4>
 <p class="where">Commonwealth Marine, Australia</p>
 <p class="status"><span class="badge tier-badge t-strong">Strong fit</span></p>
@@ -506,7 +509,7 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
  data-country-name="Australia" data-country-order="0" data-region="Commonwealth Marine"
  data-types="Offshore wind|Subsea power cable or interconnector" data-stage="assessment" data-wstage="assessment" data-deadline=""
  data-score="100" data-first="2026-11-30" data-old=""
- data-changes="" data-title="gippsland 1 offshore wind farm" data-search="gippsland 1 offshore wind farm orsted offshore australia 1 pty ltd commonwealth marine australia unknown ørsted proposes the gippsland 1 offshore wind farm, about 56 km offshore with an onshore transmission route near mcgaurans beach and giffard, with up to 200 turbines on fixed foundations and export cables to shore. the project puts turbines, substations, foundations, scour protection and subsea cables into commonwealth and victorian coastal waters and includes a trenchless shore crossing at the landfall, so it involves marine work. offshore wind subsea power cable or interconnector orsted offshore australia 1 pty ltd">
+ data-changes="" data-title="gippsland 1 offshore wind farm" data-search="gippsland 1 offshore wind farm  orsted offshore australia 1 pty ltd commonwealth marine australia unknown ørsted proposes the gippsland 1 offshore wind farm, about 56 km offshore with an onshore transmission route near mcgaurans beach and giffard, with up to 200 turbines on fixed foundations and export cables to shore. the project puts turbines, substations, foundations, scour protection and subsea cables into commonwealth and victorian coastal waters and includes a trenchless shore crossing at the landfall, so it involves marine work. offshore wind subsea power cable or interconnector orsted offshore australia 1 pty ltd">
 <h4><a href="p/au_epbc-2025-10401.html">Gippsland 1 Offshore Wind Farm</a></h4>
 <p class="where">Commonwealth Marine, Australia</p>
 <p class="status"><span class="badge tier-badge t-strong">Strong fit</span></p>
@@ -515,7 +518,7 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
  data-country-name="Australia" data-country-order="0" data-region="Commonwealth Marine"
  data-types="Port or marine terminal|Offshore wind|Subsea power cable or interconnector|Piles or pile-supported structure" data-stage="assessment" data-wstage="assessment" data-deadline=""
  data-score="100" data-first="2026-11-27" data-old=""
- data-changes="" data-title="high sea wind - offshore wind farm commonwealth component" data-search="high sea wind - offshore wind farm commonwealth component high sea wind pty ltd commonwealth marine australia unknown high sea wind pty ltd, a subsidiary of ocean winds, proposes a bottom fixed offshore wind farm with up to 117 turbines in commonwealth waters about 76.3 km off mcgauran&#x27;s beach, gippsland, victoria, along with offshore substations and export cables. it involves marine work because the turbines, foundations, substations, cables and rock or cable protection would be placed on the seabed and in commonwealth waters offshore. port or marine terminal offshore wind subsea power cable or interconnector piles or pile-supported structure high sea wind pty ltd">
+ data-changes="" data-title="high sea wind - offshore wind farm commonwealth component" data-search="high sea wind - offshore wind farm commonwealth component  high sea wind pty ltd commonwealth marine australia unknown high sea wind pty ltd, a subsidiary of ocean winds, proposes a bottom fixed offshore wind farm with up to 117 turbines in commonwealth waters about 76.3 km off mcgauran&#x27;s beach, gippsland, victoria, along with offshore substations and export cables. it involves marine work because the turbines, foundations, substations, cables and rock or cable protection would be placed on the seabed and in commonwealth waters offshore. port or marine terminal offshore wind subsea power cable or interconnector piles or pile-supported structure high sea wind pty ltd">
 <h4><a href="p/au_epbc-2026-10601.html">High Sea Wind - offshore wind farm Commonwealth component</a></h4>
 <p class="where">Commonwealth Marine, Australia</p>
 <p class="status"><span class="badge tier-badge t-strong">Strong fit</span></p>
@@ -525,7 +528,7 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
 <section class="band band-white curve-top" aria-labelledby="who-h"><div class="wrap">
 <h2 class="band-h" id="who-h">Who this is for</h2>
 <p class="band-sub">Choose your type of work to reorder the list for it.</p>
-<ul class="who-for"><li><a href="projects.html?profile=hard-structure#results"><h3>Reef builders</h3><p>Breakwaters, seawalls and wharves where reef units or eco-engineered blocks could replace plain rock or concrete.</p><span class="go">See 238 projects</span></a></li><li><a href="projects.html?profile=living-shoreline#results"><h3>Living shoreline firms</h3><p>Eroding shores, salt marsh, oyster and mussel work where a living shoreline could be used.</p><span class="go">See 92 projects</span></a></li><li><a href="projects.html?profile=banking#results"><h3>Mitigation banks</h3><p>Projects whose notices mention offsetting, compensation or habitat credits.</p><span class="go">See 3 projects</span></a></li></ul>
+<ul class="who-for"><li><a href="projects.html?profile=hard-structure#results"><h3>Reef builders</h3><p>Breakwaters, seawalls and wharves where reef units or eco-engineered blocks could replace plain rock or concrete.</p><span class="go">See 240 projects</span></a></li><li><a href="projects.html?profile=living-shoreline#results"><h3>Living shoreline firms</h3><p>Eroding shores, salt marsh, oyster and mussel work where a living shoreline could be used.</p><span class="go">See 92 projects</span></a></li><li><a href="projects.html?profile=banking#results"><h3>Mitigation banks</h3><p>Projects whose notices mention offsetting, compensation or habitat credits.</p><span class="go">See 3 projects</span></a></li></ul>
 </div></section>
 </main>
 <footer><div class="wrap foot-grid"><div><a class="brand" href="index.html"><svg class="mark" role="img" aria-hidden="true" focusable="false" viewBox="46 26 88 138"><path d="M90 160C90 160 50 112 50 70A40 40 0 0 1 130 70C130 112 90 160 90 160Z" fill="#1B7F9E"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M90 96Q85.1 86.7 78 79M90 96Q90.6 81 90 66M90 96Q94.9 86.7 102 79" stroke-width="8"/><path d="M78 79Q73.2 73.3 67 69M78 79Q77.7 69.9 75.5 61M90 66Q87.9 58.1 84 51M90 66Q92.1 58.1 96 51M102 79Q102.3 69.9 104.5 61M102 79Q106.8 73.3 113 69" stroke-width="6"/></g><g fill="#fff"><circle cx="67" cy="69" r="4.4"/><circle cx="75.5" cy="61" r="4.4"/><circle cx="84" cy="51" r="4.4"/><circle cx="96" cy="51" r="4.4"/><circle cx="104.5" cy="61" r="4.4"/><circle cx="113" cy="69" r="4.4"/></g></svg><span>MitiMark</span></a><p class="tagline foot-tagline">Coastal projects, found early.</p><p>MitiMark is a prototype. A flag means a project may need marine mitigation. It does not mean that mitigation is required. Always check the official notice. All listings come from public sources.</p><p>Contact: Asa Miller, <a href="mailto:asamiller11@gmail.com">asamiller11@gmail.com</a></p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="projects.html#soon">Public comment deadlines</a><a href="shortlist.html">Hard-structure shortlist</a><a href="about.html">About and method</a><a href="about.html#coverage">Coverage</a><a href="projects.csv">All listed projects (CSV)</a></nav></div></footer>

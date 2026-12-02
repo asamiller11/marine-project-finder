@@ -214,6 +214,8 @@ background:transparent;color:var(--text);cursor:pointer;display:inline-flex;alig
 .toolbar .chip[aria-expanded=true]{background:var(--chip-on-bg);color:var(--chip-on-text)}
 .toolbar .chip .n{color:var(--coral-text);font-weight:700}
 .toolbar .chip[aria-expanded=true] .n{color:var(--chip-on-text)}
+.toolbar #filters-btn{background:transparent;border-color:transparent;color:var(--text);border-radius:999px;font-size:.95rem;font-weight:600;padding:8px 18px}
+.toolbar #filters-btn:hover{background:var(--soft);border-color:transparent}
 .info-panel{margin:20px 0 0;background:var(--card);border-radius:var(--r);padding:28px 32px;box-shadow:var(--shadow);animation:fold-in .28s var(--ease)}
 .info-panel p,.info-panel li{max-width:70ch}
 .info-panel h3{margin:0 0 10px;font-size:1.2rem}
@@ -328,6 +330,7 @@ details.more>summary{display:flex;align-items:center;gap:8px;min-height:44px;col
 .crumbs span:last-child{display:none}
 .page-band h1{color:#fff;margin:0 0 12px;font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:600;max-width:30ch}
 .page-band .place{margin:0;color:var(--on-blue-2);font-size:1.08rem}
+.page-band .orig-title{margin:-4px 0 10px;color:var(--on-blue-2);font-size:.9rem}
 .page-band .status{margin-top:18px}
 .page-band .t-strong{background:#FCEBE6;color:#A9412B}
 .page-band .t-possible{background:#E8F4F8;color:#0B3C5D}
@@ -461,7 +464,7 @@ ol.shortlist .card dl.facts{grid-template-columns:minmax(0,1fr)}}
 <a class="brand" href="index.html"><svg class="mark" role="img" aria-hidden="true" focusable="false" viewBox="46 26 88 138"><path d="M90 160C90 160 50 112 50 70A40 40 0 0 1 130 70C130 112 90 160 90 160Z" fill="#1B7F9E"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M90 96Q85.1 86.7 78 79M90 96Q90.6 81 90 66M90 96Q94.9 86.7 102 79" stroke-width="8"/><path d="M78 79Q73.2 73.3 67 69M78 79Q77.7 69.9 75.5 61M90 66Q87.9 58.1 84 51M90 66Q92.1 58.1 96 51M102 79Q102.3 69.9 104.5 61M102 79Q106.8 73.3 113 69" stroke-width="6"/></g><g fill="#fff"><circle cx="67" cy="69" r="4.4"/><circle cx="75.5" cy="61" r="4.4"/><circle cx="84" cy="51" r="4.4"/><circle cx="96" cy="51" r="4.4"/><circle cx="104.5" cy="61" r="4.4"/><circle cx="113" cy="69" r="4.4"/></g></svg><span>MitiMark</span></a>
 <p class="tagline top-tagline">Coastal projects, found early.</p>
 <nav class="top" aria-label="Main"><a href="projects.html">Projects</a><a href="projects.html#soon"><span class="hide-sm">Public comment deadlines</span><span class="show-sm" hidden>Deadlines</span></a><a href="projects.html#coverage">Coverage</a><a href="about.html">About</a></nav>
-<p class="updated">Updated <time datetime="2026-12-01">Dec 1</time><span class="next-up">Next update <time datetime="2026-12-07T21:00:00-05:00">Dec 7</time><span class="next-in" data-next="2026-12-07T21:00:00-05:00" data-short="1"></span></span></p>
+<p class="updated">Updated <time datetime="2026-12-01">Dec 1</time><span class="next-up">Next update <time datetime="2026-12-08T23:27:00-05:00">Dec 8</time><span class="next-in" data-next="2026-12-08T23:27:00-05:00" data-short="1"></span></span></p>
 </div></header>
 <section class="blue page-head"><div class="wrap">
 <p class="eyebrow">Shortlist &middot; Hard-structure eco-engineering</p>
@@ -613,7 +616,7 @@ or any product is required. Always read the official notice.</p>
 <p class="status"><span>7.</span><span class="badge tier-badge t-strong">Strong fit</span>
 <span class="badge">Under review, decision pending</span></p>
 <p class="note">Profile score 68 out of 100. Listed automatically; not yet checked by a person. Notice in a less tested language (Danish).</p>
-<h4><a href="p/dk_mst-2025-109065.html">2025 - 109065 - Høring - Ansøgning om tilladelse til genopretning af 4 stenrev i Lillebælt, Haderslev, Aabenraa og Sønderborg Kommuner</a></h4>
+<h4><a href="p/dk_mst-2025-109065.html">2025 - 109065 - Consultation - Application for permission to restore 4 stone reefs in Lillebælt, Haderslev, Aabenraa and Sønderborg Municipalities</a></h4>
 <p class="because">Matches because: Shoreline protection, seawall or bulkhead; Eco-engineered or habitat-forming structure; New habitat, enhancement or nature-inclusive design (AI check agrees)</p>
 <p class="general-line">General score 68/100, Strong fit.</p>
 <dl class="facts">
@@ -690,7 +693,7 @@ or any product is required. Always read the official notice.</p>
 <dt>Public comment deadline</dt><dd><span class="countdown">Not published</span></dd>
 </dl>
 <p class="summary">The Department of National Defence proposes new infrastructure at CFB Halifax Wrights Cove in Dartmouth, Nova Scotia, to support the Canadian Patrol Submarine Project, including a jetty, berthing and maintenance facilities on an approximate 90,000 m2 construction area. The work includes dredging and marine works beside the Bedford Basin, so it involves tidal waters and the shoreline. <span class="note">(Summarized automatically from the official notice. Always check the original notice.)</span></p><div class="ai-facts"><p class="note">Key facts, read automatically from the official notice:</p><ul><li><strong>Builder:</strong> Department of National Defence</li><li><strong>Structure:</strong> jetty infrastructure</li><li><strong>Size:</strong> approximately 90,000 m2 construction area</li><li><strong>Comments close:</strong> November 16, 2026</li></ul></div>
-<details class="evidence"><summary>Evidence from the notice (2 quotes)</summary><ul class="quotes"><li>&ldquo;Parkade The construction activities will also involve dredging, vegetation clearing, excavation, demolition, marine works, and the movement of construction equipment and materials.&rdquo;</li><li>&ldquo;The approximate size of the construction area is 90,000 m 2 .&rdquo;</li></ul></details>
+
 <div class="card-foot">
 <div class="actions"><a class="btn primary" href="p/iaac-90841.html">Project page and timeline</a></div>
 <p class="source"><a href="https://iaac-aeic.gc.ca/050/evaluations/proj/90841?culture=en-CA" rel="noopener noreferrer">Official notice</a> (Canadian Impact Assessment Registry)</p>
